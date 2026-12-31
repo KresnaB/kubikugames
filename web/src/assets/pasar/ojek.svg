@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="ojek-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="ojek-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#ojek-bg)"/>
+
+  <!-- Clipped Green Ojek Riding Jacket -->
+  <g clip-path="url(#ojek-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Jacket main green body -->
+    <path d="M16 124 C18 92 36 83 64 83 C92 83 110 92 112 124 Z" fill="#16a34a"/>
+    <!-- Black shoulder panels -->
+    <path d="M18 112 C22 92 36 85 48 84 L42 108 Z" fill="#1e293b"/>
+    <path d="M110 112 C106 92 92 85 80 84 L86 108 Z" fill="#1e293b"/>
+    <!-- High stand collar -->
+    <path d="M46 84 H82 L78 96 H50 Z" fill="#1e293b"/>
+    <!-- Zipper & lime reflective stripes -->
+    <line x1="64" y1="96" x2="64" y2="122" stroke="#0f0b1e" stroke-width="3"/>
+    <line x1="48" y1="106" x2="58" y2="106" stroke="#bef264" stroke-width="4"/>
+    <line x1="70" y1="106" x2="80" y2="106" stroke="#bef264" stroke-width="4"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Chin inside helmet -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="55" y="75" width="18" height="12" rx="5" fill="#c98b5b"/>
+  </g>
+
+  <!-- Iconic Helm Hijau (Big Rounded Green Motorcycle Helmet) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer green helmet shell popping high -->
+    <path d="M29 56 C29 22 44 13 64 13 C84 13 99 22 99 56 C99 71 92 78 84 81 L44 81 C36 78 29 71 29 56 Z" fill="#16a34a"/>
+    <!-- Lime racing center stripe on top of helmet -->
+    <path d="M58 14 H70 V34 H58 Z" fill="#84cc16" stroke-width="2.5"/>
+    <!-- Inner dark foam rim + face opening -->
+    <rect x="41" y="42" width="46" height="40" rx="18" fill="#df9f6c"/>
+    <!-- Chin strap -->
+    <path d="M45 75 Q64 85 83 75" stroke="#1e293b" stroke-width="4.5" fill="none"/>
+    <!-- Raised dark tinted visor on forehead -->
+    <path d="M32 45 C36 31 92 31 96 45 C82 40 46 40 32 45 Z" fill="#1e293b"/>
+    <!-- Visor glossy glare -->
+    <path d="M44 37 Q54 34 62 35" stroke="#38bdf8" stroke-width="3" fill="none"/>
+    <!-- Side visor pivot buttons -->
+    <circle cx="33" cy="48" r="4" fill="#bef264" stroke-width="2.5"/>
+    <circle cx="95" cy="48" r="4" fill="#bef264" stroke-width="2.5"/>
+  </g>
+
+  <!-- Face details (cheerful energetic smile) -->
+  <ellipse cx="49" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="79" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="57" r="3.6" fill="#0f0b1e"/>
+  <circle cx="56.3" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.6" fill="#0f0b1e"/>
+  <circle cx="74.3" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M55 66 Q64 75 73 66 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="flash-outer" cx="60" cy="60" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="65%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </radialGradient>
+    <radialGradient id="flash-mid" cx="60" cy="60" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer neon-arcade fiery starburst centered at (60, 60) -->
+  <path d="M60 6 L72 34 L100 18 L86 46 L114 58 L86 72 L102 100 L72 86 L60 114 L48 86 L18 100 L34 72 L6 58 L34 46 L20 18 L48 34 Z" fill="url(#flash-outer)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Inner bright yellow comic burst -->
+  <path d="M60 22 L68 42 L89 32 L78 52 L98 60 L78 68 L89 88 L68 78 L60 98 L52 78 L31 88 L42 68 L22 60 L42 52 L31 32 L52 42 Z" fill="url(#flash-mid)" stroke="#0f0b1e" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Blazing white core -->
+  <circle cx="60" cy="60" r="14" fill="#f8fafc"/>
+
+  <!-- Radiating cartoon spark dots -->
+  <circle cx="14" cy="34" r="4" fill="#facc15" stroke="#0f0b1e" stroke-width="2.5"/>
+  <circle cx="107" cy="32" r="4" fill="#22d3ee" stroke="#0f0b1e" stroke-width="2.5"/>
+  <circle cx="106" cy="88" r="3.8" fill="#facc15" stroke="#0f0b1e" stroke-width="2.5"/>
+  <circle cx="15" cy="86" r="3.8" fill="#ec4899" stroke="#0f0b1e" stroke-width="2.5"/>
+</svg>

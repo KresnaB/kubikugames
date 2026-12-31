@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="fotografer-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="fotografer-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#fotografer-bg)"/>
+
+  <!-- Clipped Outdoor Photographer Vest/Shirt & Camera Strap -->
+  <g clip-path="url(#fotografer-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#475569"/>
+    <!-- Camera neck strap going down to big camera -->
+    <path d="M45 83 L42 100 M83 83 L86 100" stroke="#f59e0b" stroke-width="5.5"/>
+    <path d="M45 83 L42 100 M83 83 L86 100" stroke="#0f0b1e" stroke-width="2.2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="74" width="14" height="13" rx="5" fill="#deb088"/>
+    <circle cx="42" cy="59" r="5.5" fill="#ecc096"/>
+    <circle cx="86" cy="59" r="5.5" fill="#ecc096"/>
+    <rect x="42" y="38" width="44" height="43" rx="20" fill="#f0c59c"/>
+  </g>
+
+  <!-- Iconic Topi Bucket (Wide Floppy Olive-Teal Bucket Hat!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bucket hat sloped crown -->
+    <path d="M41 37 L46 18 C52 15 76 15 82 18 L87 37 Z" fill="#0d9488"/>
+    <!-- Hat band stripe -->
+    <path d="M42 33 H86" stroke="#facc15" stroke-width="4.5"/>
+    <!-- Wide downward-flared floppy bucket brim -->
+    <path d="M23 47 C27 36 42 33 64 33 C86 33 101 36 105 47 C90 42 38 42 23 47 Z" fill="#14b8a6"/>
+  </g>
+
+  <!-- Friendly Photographer Face -->
+  <ellipse cx="50" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M57 67 Q64 73 71 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Kamera Besar di Depan Dada (Oversized Black DSLR Camera Centered on Chest!) -->
+  <g stroke="#0f0b1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pentaprism / top viewfinder hump -->
+    <path d="M51 90 L55 83 H73 L77 90 Z" fill="#1e293b"/>
+    <!-- Shutter button -->
+    <rect x="79" y="86" width="7" height="5" rx="2" fill="#ef4444" stroke-width="2.4"/>
+    <!-- Main rectangular camera body -->
+    <rect x="34" y="89" width="60" height="33" rx="7" fill="#1e293b"/>
+    <!-- Silver top trim & flash -->
+    <rect x="40" y="94" width="9" height="5" rx="2" fill="#facc15" stroke-width="2"/>
+    <!-- Huge centered round camera lens -->
+    <circle cx="64" cy="106" r="15" fill="#334155"/>
+    <circle cx="64" cy="106" r="10.5" fill="#0ea5e9"/>
+    <circle cx="64" cy="106" r="5" fill="#0f172a"/>
+    <!-- Bright lens reflection -->
+    <circle cx="60" cy="102" r="2.8" fill="#f8fafc" stroke="none"/>
+  </g>
+</svg>

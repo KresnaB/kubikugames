@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="gf-lem-tube" x1="6" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="gf-lem-goo" x1="28" y1="28" x2="43" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9f99d"/>
+      <stop offset="45%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="gf-lem-nozzle" x1="26" y1="24" x2="38" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sticky green glue puddle & stretched drip below nozzle -->
+  <path d="M35.5 31.2 C38.5 33.8 43.2 36.2 43.5 40 C43.8 43.4 40.4 45.2 36.5 45.2 C32.4 45.2 29.8 43.2 30.2 39.8 C30.6 36.8 33.4 34.4 33.2 31.2 Z" fill="url(#gf-lem-goo)" stroke="#0f0b1e" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="34.5" cy="39.5" r="1.8" fill="#fefce8" fill-opacity="0.85"/>
+  <!-- Small secondary sticky droplet -->
+  <circle cx="24.5" cy="41.2" r="3" fill="url(#gf-lem-goo)" stroke="#0f0b1e" stroke-width="2.2"/>
+
+  <!-- Tilted green squeeze glue tube -->
+  <g transform="translate(21.5 20.5) rotate(42)">
+    <!-- Tapered white nozzle tip -->
+    <path d="M9.5 -4.6 L19 -2.1 C20.2 -1.7 20.2 1.7 19 2.1 L9.5 4.6 Z" fill="url(#gf-lem-nozzle)" stroke="#0f0b1e" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Nozzle collar -->
+    <rect x="6" y="-6.6" width="4.6" height="13.2" rx="2" fill="#facc15" stroke="#0f0b1e" stroke-width="2.4"/>
+    <!-- Plump green tube body -->
+    <path d="M-13.5 -9.2 L6.5 -7.2 V7.2 L-13.5 9.2 C-15.2 9.4 -16.5 8.1 -16.5 6.5 V-6.5 C-16.5 -8.1 -15.2 -9.4 -13.5 -9.2 Z" fill="url(#gf-lem-tube)" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Bright yellow label band -->
+    <path d="M-6.5 -8.3 L1.8 -7.6 V7.6 L-6.5 8.3 Z" fill="#fef08a" stroke="#0f0b1e" stroke-width="2"/>
+    <!-- Crimped flat tail end -->
+    <rect x="-18.8" y="-10" width="4.6" height="20" rx="2" fill="#15803d" stroke="#0f0b1e" stroke-width="2.5"/>
+    <!-- Glossy shine along top of tube -->
+    <path d="M-11 -5.2 L3.8 -4.2" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

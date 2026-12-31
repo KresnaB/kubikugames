@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="jamu-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="jamu-bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#jamu-bg)"/>
+
+  <!-- Clipped Kebaya & Kain Gendongan / Selendang -->
+  <g clip-path="url(#jamu-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Emerald green kebaya -->
+    <path d="M18 124 C20 94 38 83 64 83 C90 83 108 94 110 124 Z" fill="#10b981"/>
+    <!-- Kebaya collar V -->
+    <path d="M54 83 L64 102 L74 83" fill="#059669"/>
+    <!-- Iconic Kain Gendongan / Selendang (diagonal orange-gold batik sash) -->
+    <path d="M24 94 L42 83 L96 124 H68 Z" fill="#f59e0b"/>
+    <!-- Bold woven motif stripes on selendang -->
+    <path d="M34 90 L78 122" stroke="#fef08a" stroke-width="4.2" stroke-dasharray="6 6"/>
+    <path d="M40 87 L87 121" stroke="#b45309" stroke-width="2.5"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Traditional single low Javanese konde bun on left behind ear -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="36" cy="58" rx="13" ry="15" fill="#1f2937"/>
+    <!-- Decorative jasmine/gold hair accent on konde -->
+    <circle cx="31" cy="52" r="4.2" fill="#f8fafc" stroke-width="2.4"/>
+    <circle cx="31" cy="52" r="1.5" fill="#facc15" stroke="none"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="74" width="14" height="14" rx="6" fill="#d99b6a"/>
+    <circle cx="42" cy="58" r="5.5" fill="#e5ae80"/>
+    <circle cx="86" cy="58" r="5.5" fill="#e5ae80"/>
+    <!-- Face -->
+    <rect x="42" y="32" width="44" height="48" rx="21" fill="#eab589"/>
+    <!-- Neat parted dark hair -->
+    <path d="M41 51 C40 26 88 26 87 51 C80 41 72 37 64 41 C56 37 48 41 41 51 Z" fill="#1f2937"/>
+  </g>
+
+  <!-- Face details -->
+  <ellipse cx="50" cy="63" rx="4.5" ry="2.7" fill="#ec4899" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="63" rx="4.5" ry="2.7" fill="#ec4899" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Warm welcoming smile -->
+  <path d="M57 67 Q64 73 71 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Botol Jamu Kuning (Bright golden-yellow turmeric jamu bottle) -->
+  <g transform="rotate(10 96 92)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cork stopper -->
+    <rect x="91" y="61" width="10" height="7" rx="2.5" fill="#b45309"/>
+    <!-- Bottle neck -->
+    <rect x="90" y="67" width="12" height="10" rx="3" fill="#fef08a"/>
+    <!-- Bottle body -->
+    <path d="M84 84 C84 78 89 76 96 76 C103 76 108 78 108 84 V109 C108 113 105 115 96 115 C87 115 84 113 84 109 Z" fill="#facc15"/>
+    <!-- Bright liquid shine -->
+    <path d="M89 86 V106" stroke="#fef9c3" stroke-width="3.2"/>
+    <!-- Bottle label band -->
+    <rect x="85.5" y="92" width="21" height="10" rx="2" fill="#f8fafc" stroke-width="2.2"/>
+    <circle cx="96" cy="97" r="3" fill="#10b981" stroke="none"/>
+  </g>
+</svg>

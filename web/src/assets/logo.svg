@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="logo-aura" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="logo-top" x1="26" y1="22" x2="104" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="logo-side" x1="86" y1="28" x2="106" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="logo-front" x1="24" y1="42" x2="86" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Neon arcade ground shadow & subtle back badge ring -->
+  <ellipse cx="64" cy="113" rx="38" ry="8" fill="#8b5cf6" fill-opacity="0.32"/>
+  <circle cx="64" cy="64" r="52" stroke="url(#logo-aura)" stroke-width="4" stroke-opacity="0.35" stroke-dasharray="14 10" stroke-linecap="round"/>
+
+  <!-- Floating arcade sparkles -->
+  <path d="M18 24 L20.5 30 L26.5 32.5 L20.5 35 L18 41 L15.5 35 L9.5 32.5 L15.5 30 Z" fill="#facc15"/>
+  <path d="M111 86 L113 90.5 L117.5 92.5 L113 94.5 L111 99 L109 94.5 L104.5 92.5 L109 90.5 Z" fill="#22d3ee"/>
+  <circle cx="107" cy="24" r="4.5" fill="#ec4899"/>
+  <circle cx="19" cy="96" r="3.8" fill="#34d399"/>
+
+  <!-- Main 3D Rounded Cube Mascot -->
+  <g transform="rotate(-4 64 64)">
+    <g stroke="#0f0b1e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top face -->
+      <path d="M26 45 L42 26 Q46 22 53 22 L94 22 Q102 22 103.5 28.5 L85 46 Z" fill="url(#logo-top)"/>
+      <!-- Right face -->
+      <path d="M85 46 L103.5 28.5 Q105 31 105 36 L105 78 Q105 84 100.5 88.5 L85 103.5 Z" fill="url(#logo-side)"/>
+      <!-- Front face -->
+      <rect x="23" y="43" width="63" height="62" rx="15" fill="url(#logo-front)"/>
+    </g>
+
+    <!-- Glossy edge highlights -->
+    <path d="M32 52 Q32 49 36 49 L54 49" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M48 28 L66 28" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.55"/>
+
+    <!-- Top face pips -->
+    <ellipse cx="52" cy="34" rx="4.6" ry="2.9" fill="#0f0b1e"/>
+    <ellipse cx="75" cy="34" rx="4.6" ry="2.9" fill="#0f0b1e"/>
+
+    <!-- Right face pips (3 diagonal) -->
+    <ellipse cx="95.5" cy="48" rx="2.9" ry="4.1" fill="#0f0b1e"/>
+    <ellipse cx="95.5" cy="64" rx="2.9" ry="4.1" fill="#0f0b1e"/>
+    <ellipse cx="95.5" cy="80" rx="2.9" ry="4.1" fill="#0f0b1e"/>
+
+    <!-- Cute rosy cheeks -->
+    <ellipse cx="36" cy="81" rx="5.8" ry="4.2" fill="#ec4899" fill-opacity="0.5"/>
+    <ellipse cx="73" cy="81" rx="5.8" ry="4.2" fill="#ec4899" fill-opacity="0.5"/>
+
+    <!-- Cheerful arcade eyes -->
+    <circle cx="42.5" cy="69" r="6" fill="#0f0b1e"/>
+    <circle cx="44.3" cy="66.8" r="2.2" fill="#f8fafc"/>
+    <circle cx="40.5" cy="71.2" r="1.1" fill="#22d3ee"/>
+
+    <circle cx="66.5" cy="69" r="6" fill="#0f0b1e"/>
+    <circle cx="68.3" cy="66.8" r="2.2" fill="#f8fafc"/>
+    <circle cx="64.5" cy="71.2" r="1.1" fill="#22d3ee"/>
+
+    <!-- Joyful open smile with tongue highlight -->
+    <path d="M43 80 Q54.5 95 66 80 Z" fill="#ec4899" stroke="#0f0b1e" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M48.5 85.5 Q54.5 89.5 60.5 85.5" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+  </g>
+</svg>

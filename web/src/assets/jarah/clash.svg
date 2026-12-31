@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128" fill="none">
+  <defs>
+    <linearGradient id="jr-cls-cloud-back" x1="20" y1="22" x2="140" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="jr-cls-cloud-front" x1="30" y1="24" x2="130" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="jr-cls-fist" x1="112" y1="42" x2="148" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="jr-cls-star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Swirling Motion Action Arcs Outside Cloud -->
+  <g stroke-linecap="round">
+    <path d="M16 42 Q12 25 27 17" stroke="#22d3ee" stroke-width="4"/>
+    <path d="M144 82 Q149 99 133 109" stroke="#facc15" stroke-width="4"/>
+    <path d="M52 14 Q74 7 96 13" stroke="#f8fafc" stroke-opacity="0.75" stroke-width="3.2"/>
+    <path d="M56 115 Q82 120 105 112" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="3.2"/>
+  </g>
+
+  <!-- Back Outer Rolling Dust Puffs -->
+  <g fill="url(#jr-cls-cloud-back)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round">
+    <circle cx="38" cy="54" r="22"/>
+    <circle cx="118" cy="48" r="21"/>
+    <circle cx="48" cy="86" r="22"/>
+    <circle cx="112" cy="86" r="22"/>
+    <circle cx="80" cy="38" r="24"/>
+  </g>
+
+  <!-- Pirate Boot Kicking Out Left-Bottom -->
+  <g transform="translate(26 84) rotate(-28)" stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-14 -7 H12 V8 Q12 13 5 13 H-14 Q-19 13 -18 7 Q-17 2 -11 1 Z" fill="#475569"/>
+    <rect x="-2" y="-9" width="15" height="7" rx="3" fill="#64748b"/>
+    <path d="M-12 7 Q-8 5 -4 6" stroke="#f8fafc" stroke-opacity="0.75" stroke-width="2"/>
+  </g>
+
+  <!-- Main Billowing Center Fight Dust Cloud -->
+  <path d="M40 78 C24 76 20 55 34 46 C35 30 56 22 70 30 C82 18 106 23 111 40 C128 42 133 64 120 76 C125 92 108 106 91 100 C80 112 56 108 51 94 C39 95 32 86 40 78 Z" fill="url(#jr-cls-cloud-front)" stroke="#0f0b1e" stroke-width="4.4" stroke-linejoin="round"/>
+
+  <!-- Internal Cartoon Cloud Swirls & Scuffle Puff Lines -->
+  <g stroke="#64748b" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M56 54 C48 54 46 66 56 68 C65 70 70 60 63 55"/>
+    <path d="M92 78 C101 77 103 65 94 63 C85 61 81 71 87 76"/>
+    <path d="M68 42 Q79 36 88 44" stroke="#ffffff" stroke-width="3.6"/>
+    <path d="M45 64 Q49 54 57 52" stroke="#ffffff" stroke-width="3"/>
+  </g>
+
+  <!-- Cartoon Punching Fist Poking Out Right -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 49 L136 45 C144 44 148 50 146 58 C145 64 139 67 131 66 L116 64 Z" fill="url(#jr-cls-fist)"/>
+    <!-- Curled knuckles & thumb lines -->
+    <path d="M135 46 V55 M140 47 V56 M127 56 Q135 55 137 61" stroke-width="2.8"/>
+  </g>
+  <!-- Punch impact sparks -->
+  <path d="M148 40 L154 35 M151 54 H157 M148 67 L154 72" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Cartoon Zig-Zag Impact Bolt (Upper Left) -->
+  <path d="M36 24 L47 30 L40 37 L53 43 L40 45 L44 37 L33 32 Z" fill="#f97316" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Bouncing Cartoon Stars Around Clash -->
+  <g stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round">
+    <!-- Top-right star -->
+    <path d="M126 16 L129.5 23 L137 24 L131.5 29.2 L133 36.8 L126 33 L119 36.8 L120.5 29.2 L115 24 L122.5 23 Z" fill="url(#jr-cls-star)"/>
+    <!-- Bottom-right mini star -->
+    <path d="M124 94 L126.5 99.2 L132 100 L128 103.8 L129 109.2 L124 106.5 L119 109.2 L120 103.8 L116 100 L121.5 99.2 Z" fill="#fef08a"/>
+    <!-- Left mini 4-point star -->
+    <path d="M16 56 L19 62 L25 65 L19 68 L16 74 L13 68 L7 65 L13 62 Z" fill="#facc15" stroke-width="2.4"/>
+  </g>
+</svg>

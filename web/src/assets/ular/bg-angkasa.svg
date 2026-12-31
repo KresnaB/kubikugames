@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <clipPath id="ul-ang-clip">
+      <rect x="0" y="0" width="1000" height="1000"/>
+    </clipPath>
+    <linearGradient id="ul-ang-base" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#271f5e"/>
+      <stop offset="50%" stop-color="#222563"/>
+      <stop offset="100%" stop-color="#1b2d69"/>
+    </linearGradient>
+    <radialGradient id="ul-ang-neb1" cx="240" cy="240" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c026d3" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#222563" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ul-ang-neb2" cx="760" cy="300" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#222563" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ul-ang-neb3" cx="310" cy="760" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#3b82f6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#222563" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ul-ang-neb4" cx="770" cy="790" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3"/>
+      <stop offset="58%" stop-color="#ec4899" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1b2d69" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Small coral ringed planet -->
+    <g id="ul-ang-ring-p" stroke="#0f0b1e" stroke-opacity="0.72" stroke-width="2.6">
+      <ellipse cx="0" cy="0" rx="34" ry="10" transform="rotate(-18)" fill="none" stroke="#fde047" stroke-width="5.5"/>
+      <circle cx="0" cy="0" r="18" fill="#fb923c"/>
+      <path d="M-15 -6 Q0 -12 15 -4 M-16 4 Q0 -1 16 6" stroke="#fed7aa" stroke-opacity="0.65" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <circle cx="0" cy="0" r="18" fill="none"/>
+      <path d="M-31 9 A34 10 -18 0 0 31 -9" stroke="#fde047" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- Small cyan ringed planet -->
+    <g id="ul-ang-ring-c" stroke="#0f0b1e" stroke-opacity="0.72" stroke-width="2.6">
+      <ellipse cx="0" cy="0" rx="30" ry="9" transform="rotate(20)" fill="none" stroke="#c4b5fd" stroke-width="5"/>
+      <circle cx="0" cy="0" r="16" fill="#38bdf8"/>
+      <path d="M-13 -4 Q0 -9 13 -2" stroke="#bae6fd" stroke-opacity="0.68" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="0" cy="0" r="16" fill="none"/>
+      <path d="M-28 -9 A30 9 20 0 0 28 9" stroke="#c4b5fd" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- Small lavender cratered moon -->
+    <g id="ul-ang-moon" stroke="#0f0b1e" stroke-opacity="0.72" stroke-width="2.6">
+      <circle cx="0" cy="0" r="16" fill="#c4b5fd"/>
+      <circle cx="-5" cy="-4" r="3.6" fill="#8b5cf6" fill-opacity="0.45" stroke="none"/>
+      <circle cx="5.5" cy="4" r="2.8" fill="#8b5cf6" fill-opacity="0.45" stroke="none"/>
+      <circle cx="3" cy="-7" r="2" fill="#8b5cf6" fill-opacity="0.4" stroke="none"/>
+      <path d="M-9 -9 A12 12 0 0 1 6 -11" stroke="#f5f3ff" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- Tiny asteroid pebble -->
+    <g id="ul-ang-rock" stroke="#0f0b1e" stroke-opacity="0.65" stroke-width="2.2">
+      <path d="M-10 -4 L-3 -10 L9 -7 L12 3 L4 10 L-8 8 Z" fill="#818cf8" fill-opacity="0.72"/>
+      <circle cx="-2" cy="-1" r="2.2" fill="#312e81" fill-opacity="0.45" stroke="none"/>
+      <circle cx="5" cy="3" r="1.6" fill="#312e81" fill-opacity="0.45" stroke="none"/>
+    </g>
+
+    <!-- 4-point cartoon twinkle star -->
+    <path id="ul-ang-spark" d="M0 -11 L2.8 -2.8 L11 0 L2.8 2.8 L0 11 L-2.8 2.8 L-11 0 L-2.8 -2.8 Z"/>
+
+    <!-- Tiny shooting star -->
+    <g id="ul-ang-meteor">
+      <path d="M0 0 L-36 -16" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-4 -2 L-24 -11" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3.5" fill="#fef08a"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#ul-ang-clip)">
+    <!-- Deep twilight purple-blue space base -->
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-ang-base)"/>
+
+    <!-- Soft layered nebula glows (balanced across all 4 quadrants) -->
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-ang-neb1)"/>
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-ang-neb2)"/>
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-ang-neb3)"/>
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-ang-neb4)"/>
+
+    <!-- Subtle cosmic nebula ribbon swirls -->
+    <path d="M-60 320 C160 220 340 420 560 330 C760 250 880 120 1060 210" stroke="#a855f7" stroke-opacity="0.16" stroke-width="120" stroke-linecap="round"/>
+    <path d="M-60 740 C180 650 380 820 620 710 C800 620 920 520 1060 580" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="110" stroke-linecap="round"/>
+
+    <!-- Evenly scattered tiny stars -->
+    <g fill="#fef9c3" fill-opacity="0.82">
+      <circle cx="64" cy="72" r="2.4"/><circle cx="192" cy="54" r="2"/><circle cx="348" cy="88" r="2.6"/><circle cx="512" cy="62" r="2.2"/><circle cx="678" cy="96" r="2.5"/><circle cx="842" cy="58" r="2.1"/><circle cx="944" cy="112" r="2.6"/>
+      <circle cx="118" cy="212" r="2.2"/><circle cx="286" cy="196" r="1.9"/><circle cx="442" cy="232" r="2.5"/><circle cx="614" cy="184" r="2"/><circle cx="776" cy="224" r="2.6"/><circle cx="918" cy="264" r="2.1"/>
+      <circle cx="74" cy="364" r="2.5"/><circle cx="228" cy="342" r="2.1"/><circle cx="388" cy="378" r="2.4"/><circle cx="548" cy="336" r="1.9"/><circle cx="712" cy="382" r="2.6"/><circle cx="868" cy="356" r="2.2"/>
+      <circle cx="144" cy="518" r="2.1"/><circle cx="312" cy="496" r="2.5"/><circle cx="478" cy="534" r="2"/><circle cx="642" cy="508" r="2.4"/><circle cx="808" cy="542" r="2.2"/><circle cx="948" cy="498" r="2.5"/>
+      <circle cx="86" cy="672" r="2.4"/><circle cx="248" cy="648" r="2"/><circle cx="412" cy="686" r="2.6"/><circle cx="578" cy="654" r="2.1"/><circle cx="742" cy="692" r="2.5"/><circle cx="904" cy="662" r="2"/>
+      <circle cx="152" cy="824" r="2.6"/><circle cx="322" cy="798" r="2.1"/><circle cx="488" cy="836" r="2.4"/><circle cx="658" cy="806" r="1.9"/><circle cx="818" cy="842" r="2.5"/><circle cx="952" cy="812" r="2.2"/>
+      <circle cx="78" cy="942" r="2.2"/><circle cx="236" cy="924" r="2.5"/><circle cx="402" cy="952" r="2"/><circle cx="568" cy="928" r="2.6"/><circle cx="734" cy="948" r="2.1"/><circle cx="894" cy="932" r="2.4"/>
+    </g>
+    <g fill="#bae6fd" fill-opacity="0.72">
+      <circle cx="142" cy="134" r="2.2"/><circle cx="418" cy="148" r="2.6"/><circle cx="734" cy="142" r="2"/><circle cx="96" cy="442" r="2.4"/><circle cx="524" cy="428" r="2.2"/><circle cx="886" cy="436" r="2.5"/>
+      <circle cx="198" cy="728" r="2.3"/><circle cx="526" cy="742" r="2.6"/><circle cx="842" cy="756" r="2.1"/><circle cx="324" cy="884" r="2.2"/><circle cx="648" cy="886" r="2.5"/>
+    </g>
+    <g fill="#f9a8d4" fill-opacity="0.72">
+      <circle cx="264" cy="116" r="2.3"/><circle cx="586" cy="118" r="2"/><circle cx="832" cy="294" r="2.4"/><circle cx="176" cy="446" r="2.1"/><circle cx="448" cy="608" r="2.3"/><circle cx="722" cy="604" r="2"/><circle cx="268" cy="868" r="2.4"/><circle cx="792" cy="898" r="2.2"/>
+    </g>
+
+    <!-- 4-point sparkle stars -->
+    <g>
+      <use href="#ul-ang-spark" transform="translate(154 96) scale(0.95)" fill="#fef08a"/>
+      <use href="#ul-ang-spark" transform="translate(476 116) scale(0.85)" fill="#e0f2fe"/>
+      <use href="#ul-ang-spark" transform="translate(886 158) scale(1)" fill="#f9a8d4"/>
+      <use href="#ul-ang-spark" transform="translate(332 288) scale(0.8)" fill="#a5f3fc"/>
+      <use href="#ul-ang-spark" transform="translate(658 268) scale(0.9)" fill="#fef08a"/>
+      <use href="#ul-ang-spark" transform="translate(108 486) scale(0.9)" fill="#e0f2fe"/>
+      <use href="#ul-ang-spark" transform="translate(496 468) scale(0.75)" fill="#f9a8d4"/>
+      <use href="#ul-ang-spark" transform="translate(866 476) scale(0.92)" fill="#fef08a"/>
+      <use href="#ul-ang-spark" transform="translate(278 618) scale(0.85)" fill="#a5f3fc"/>
+      <use href="#ul-ang-spark" transform="translate(696 638) scale(0.88)" fill="#f9a8d4"/>
+      <use href="#ul-ang-spark" transform="translate(136 868) scale(0.95)" fill="#fef08a"/>
+      <use href="#ul-ang-spark" transform="translate(534 862) scale(0.86)" fill="#e0f2fe"/>
+      <use href="#ul-ang-spark" transform="translate(894 878) scale(0.95)" fill="#a5f3fc"/>
+    </g>
+
+    <!-- Shooting stars -->
+    <g>
+      <use href="#ul-ang-meteor" transform="translate(415 192) rotate(12)"/>
+      <use href="#ul-ang-meteor" transform="translate(825 405) rotate(18)"/>
+      <use href="#ul-ang-meteor" transform="translate(245 715) rotate(14)"/>
+      <use href="#ul-ang-meteor" transform="translate(695 895) rotate(10)"/>
+    </g>
+
+    <!-- Small asteroid pebbles -->
+    <g>
+      <use href="#ul-ang-rock" transform="translate(268 395) rotate(18) scale(0.85)"/>
+      <use href="#ul-ang-rock" transform="translate(612 372) rotate(-25) scale(0.8)"/>
+      <use href="#ul-ang-rock" transform="translate(425 745) rotate(32) scale(0.85)"/>
+      <use href="#ul-ang-rock" transform="translate(795 615) rotate(-14) scale(0.8)"/>
+    </g>
+
+    <!-- Small charming planets (kept small & distributed, none blocking the center) -->
+    <g>
+      <use href="#ul-ang-ring-p" transform="translate(132 184) scale(1.02)"/>
+      <use href="#ul-ang-moon" transform="translate(592 146) scale(0.95)"/>
+      <use href="#ul-ang-ring-c" transform="translate(856 232) scale(0.98)"/>
+      <use href="#ul-ang-moon" transform="translate(154 612) scale(0.92)"/>
+      <use href="#ul-ang-ring-p" transform="translate(862 728) scale(0.96)"/>
+      <use href="#ul-ang-ring-c" transform="translate(226 882) scale(0.95)"/>
+      <use href="#ul-ang-moon" transform="translate(646 842) scale(0.88)"/>
+      <use href="#ul-ang-moon" transform="translate(382 478) scale(0.72)"/>
+      <use href="#ul-ang-ring-c" transform="translate(668 486) scale(0.74)"/>
+    </g>
+  </g>
+</svg>

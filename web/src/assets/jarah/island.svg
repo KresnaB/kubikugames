@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="jr-isl-sand" x1="42" y1="54" x2="122" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="jr-isl-sand-rim" x1="20" y1="84" x2="140" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jr-isl-trunk" x1="36" y1="34" x2="54" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="jr-isl-leaf" x1="16" y1="12" x2="84" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="jr-isl-coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sparkling Ocean Lagoon Halo (high contrast on dark background) -->
+  <ellipse cx="80" cy="87" rx="74" ry="27" fill="#06b6d4" fill-opacity="0.28"/>
+  <ellipse cx="80" cy="87" rx="70" ry="24" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="22 10" stroke-linecap="round"/>
+  <ellipse cx="80" cy="86" rx="64" ry="20" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+  <!-- Sandy Island Base (3/4 top-down view) -->
+  <g stroke="#0f0b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wet sand rim underneath -->
+    <path d="M18 82 C18 66 46 56 80 56 C114 56 142 66 142 82 C142 98 114 106 80 106 C46 106 18 98 18 82 Z" fill="url(#jr-isl-sand-rim)"/>
+    <!-- Bright sunny sand plateau -->
+    <path d="M21 78 C21 63 48 54 80 54 C112 54 139 63 139 78 C139 92 112 99 80 99 C48 99 21 92 21 78 Z" fill="url(#jr-isl-sand)"/>
+  </g>
+
+  <!-- Sand highlight & tiny beach pebbles -->
+  <path d="M40 65 Q78 58 118 66" stroke="#fef9c3" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.8"/>
+  <circle cx="34" cy="84" r="2.2" fill="#d97706" fill-opacity="0.6"/>
+  <circle cx="44" cy="91" r="1.8" fill="#d97706" fill-opacity="0.6"/>
+  <circle cx="122" cy="86" r="2.2" fill="#d97706" fill-opacity="0.6"/>
+  <!-- Cute little smooth coastal rock -->
+  <path d="M26 78 Q31 70 40 73 Q44 77 39 81 Q30 82 26 78 Z" fill="#94a3b8" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cute tiny pink starfish -->
+  <path d="M123 73 L125.2 76.5 L129.2 77 L126.2 79.6 L127 83.4 L123 81.4 L119 83.4 L119.8 79.6 L116.8 77 L120.8 76.5 Z" fill="#f472b6" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Soft shadow under palm tree & coin mound -->
+  <ellipse cx="48" cy="76" rx="14" ry="5" fill="#b45309" fill-opacity="0.35"/>
+  <ellipse cx="90" cy="81" rx="28" ry="11" fill="#b45309" fill-opacity="0.35"/>
+
+  <!-- Cute Curved Tropical Palm Tree -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Trunk -->
+    <path d="M41 76 Q38 56 46 34 L55 36 Q48 56 54 76 Q47 79 41 76 Z" fill="url(#jr-isl-trunk)"/>
+    <!-- Trunk segment notches -->
+    <path d="M41 66 Q47 65 52 67 M41 55 Q46 54 50 56 M43 45 Q47 44 51 46" stroke="#0f0b1e" stroke-width="2.4"/>
+    <!-- Back fronds -->
+    <path d="M48 31 Q30 14 14 26 Q28 28 45 36 Z" fill="#22c55e"/>
+    <path d="M52 30 Q68 12 86 24 Q70 28 54 36 Z" fill="#22c55e"/>
+    <!-- Coconuts -->
+    <circle cx="45" cy="37" r="4.8" fill="#78350f"/>
+    <circle cx="54" cy="38" r="4.8" fill="#78350f"/>
+    <!-- Front lush fronds -->
+    <path d="M49 32 Q34 26 20 42 Q35 39 49 37 Z" fill="url(#jr-isl-leaf)"/>
+    <path d="M51 32 Q69 27 81 44 Q66 39 51 37 Z" fill="url(#jr-isl-leaf)"/>
+    <path d="M50 32 Q46 12 58 8 Q57 20 53 32 Z" fill="#4ade80"/>
+  </g>
+  <!-- Coconut shine dots -->
+  <circle cx="43.8" cy="35.6" r="1.2" fill="#fef08a"/>
+  <circle cx="52.8" cy="36.6" r="1.2" fill="#fef08a"/>
+
+  <!-- Gleaming Gold Coin Pile on Island -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round">
+    <!-- Back row coins -->
+    <ellipse cx="74" cy="70" rx="11" ry="6.5" fill="url(#jr-isl-coin)"/>
+    <ellipse cx="92" cy="67" rx="11.5" ry="6.8" fill="url(#jr-isl-coin)"/>
+    <ellipse cx="107" cy="73" rx="10.5" ry="6.2" fill="url(#jr-isl-coin)"/>
+    <!-- Mid stacked coins -->
+    <ellipse cx="78" cy="78" rx="11.5" ry="6.8" fill="url(#jr-isl-coin)"/>
+    <ellipse cx="100" cy="79" rx="11.5" ry="6.8" fill="url(#jr-isl-coin)"/>
+    <!-- Top peak coin stack -->
+    <path d="M77 65 V72 C77 75.5 83 78 90 78 C97 78 103 75.5 103 72 V65 Z" fill="#f59e0b"/>
+    <ellipse cx="90" cy="65" rx="13" ry="7.2" fill="url(#jr-isl-coin)"/>
+    <!-- Front leaning gleaming coin -->
+    <circle cx="88" cy="80" r="9.5" fill="url(#jr-isl-coin)"/>
+    <circle cx="88" cy="80" r="6" stroke="#b45309" stroke-width="1.6"/>
+  </g>
+  <!-- Coin star motif & shines -->
+  <path d="M88 76 L89.2 78.8 L92 80 L89.2 81.2 L88 84 L86.8 81.2 L84 80 L86.8 78.8 Z" fill="#fef9c3"/>
+  <path d="M84 63 Q90 60.5 96 63" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Floating Treasure Sparkles -->
+  <path d="M119 44 L121.5 50 L127.5 52.5 L121.5 55 L119 61 L116.5 55 L110.5 52.5 L116.5 50 Z" fill="#fef08a"/>
+  <path d="M90 36 L91.8 40.5 L96.3 42.3 L91.8 44.1 L90 48.6 L88.2 44.1 L83.7 42.3 L88.2 40.5 Z" fill="#ffffff"/>
+</svg>

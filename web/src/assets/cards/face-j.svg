@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 84" fill="none">
+  <defs>
+    <clipPath id="face-j-clip">
+      <rect x="3.5" y="3.5" width="53" height="77" rx="4.5"/>
+    </clipPath>
+    <linearGradient id="face-j-bg" x1="30" y1="3.5" x2="30" y2="80.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="face-j-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Cream Portrait Backdrop -->
+  <rect x="3.5" y="3.5" width="53" height="77" rx="4.5" fill="url(#face-j-bg)"/>
+
+  <!-- Clipped Half-Body Portrait: Young Ksatria / Punggawa with Blangkon -->
+  <g clip-path="url(#face-j-clip)">
+    <!-- Subtle arch halo behind character -->
+    <circle cx="30" cy="40" r="22" fill="#fbbf24" fill-opacity="0.16"/>
+
+    <!-- Ears -->
+    <circle cx="16.5" cy="37.5" r="3.2" fill="#f2c79b" stroke="#0f0b1e" stroke-width="1.8"/>
+    <circle cx="43.5" cy="37.5" r="3.2" fill="#f2c79b" stroke="#0f0b1e" stroke-width="1.8"/>
+
+    <!-- Neck -->
+    <rect x="25.2" y="47" width="9.6" height="9" rx="3" fill="#e5b384" stroke="#0f0b1e" stroke-width="1.8"/>
+
+    <!-- Ksatria Tunic / Beskap (currentColor!) -->
+    <path d="M9 82 C9 62 17 55 30 55 C43 55 51 62 51 82 Z" fill="currentColor" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Crisp White Inner Collar V-Neck (high contrast for both red & black!) -->
+    <path d="M23 55.5 L30 65 L37 55.5 Z" fill="#ffffff" stroke="#0f0b1e" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Gold Collar Lapel Trim -->
+    <path d="M21 56 L30 67.5 L39 56" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Diagonal Golden Ksatria Sash (Selempang) -->
+    <path d="M16 58 L47 78 L42 82 L12 63 Z" fill="url(#face-j-gold)" stroke="#0f0b1e" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M16 61.5 L42 78.5" stroke="#fef9c3" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- Gold Shoulder Epaulets -->
+    <path d="M12 63 C14 58.5 18 57 21 57.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 63 C46 58.5 42 57 39 57.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Center Gold Chest Medallion -->
+    <circle cx="30" cy="70.5" r="4.2" fill="url(#face-j-gold)" stroke="#0f0b1e" stroke-width="1.5"/>
+    <circle cx="30" cy="70.5" r="1.6" fill="#ffffff"/>
+
+    <!-- Stylized Gold Keris Hilt Peeking at Lower Right -->
+    <g transform="translate(46 72) rotate(16)">
+      <path d="M-2.5 10 L-2 -3 C-2 -6 2 -7 4 -5 C5.5 -3.5 3.5 -1 2.2 0 L2.5 10 Z" fill="url(#face-j-gold)" stroke="#0f0b1e" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="-3.5" y="4" width="7" height="2.4" rx="1" fill="#ffffff" stroke="#0f0b1e" stroke-width="1.2"/>
+    </g>
+
+    <!-- Face -->
+    <rect x="17.5" y="23" width="25" height="27.5" rx="11.5" fill="#f2c79b" stroke="#0f0b1e" stroke-width="2"/>
+    <!-- Dark Hair Tuft Peeking Under Blangkon -->
+    <path d="M17.8 31 C20 26 26 25 30 27.5 C34 25 40 26 42.2 31 C40.5 29 36 28.5 30 29.8 C24 28.5 19.5 29 17.8 31 Z" fill="#1e1b2e"/>
+
+    <!-- Cute Rosy Cheeks -->
+    <ellipse cx="22" cy="41.2" rx="2.6" ry="1.6" fill="#fb7185" fill-opacity="0.45"/>
+    <ellipse cx="38" cy="41.2" rx="2.6" ry="1.6" fill="#fb7185" fill-opacity="0.45"/>
+
+    <!-- Expressive Confident Eyes -->
+    <circle cx="24.5" cy="36.5" r="2.3" fill="#0f0b1e"/>
+    <circle cx="25.3" cy="35.7" r="0.8" fill="#ffffff"/>
+    <circle cx="35.5" cy="36.5" r="2.3" fill="#0f0b1e"/>
+    <circle cx="36.3" cy="35.7" r="0.8" fill="#ffffff"/>
+    <!-- Confident Brows -->
+    <path d="M21.5 32.5 Q24.5 31.2 27.2 32.5" stroke="#0f0b1e" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M32.8 32.5 Q35.5 31.2 38.5 32.5" stroke="#0f0b1e" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Cheerful Young Ksatria Smirk -->
+    <path d="M26.5 43.2 Q30.5 46 34 42.8" stroke="#0f0b1e" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Traditional Javanese Blangkon / Folded Udeng Headwear (currentColor + gold!) -->
+    <!-- Outer cap dome -->
+    <path d="M15.5 28.5 C15.5 16 22 11.5 30 11.5 C38 11.5 44.5 16 44.5 28.5 C40 24.5 20 24.5 15.5 28.5 Z" fill="currentColor" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Gold folded batik band lines across blangkon (clear on red & black!) -->
+    <path d="M17.5 25 C22 21 30 22 30 22 C30 22 38 21 42.5 25" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M19 20.5 C23 17.5 27 18.5 30 20.5 C33 18.5 37 17.5 41 20.5" stroke="#fef08a" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Front Folded Peak & Gold Crest Medallion -->
+    <path d="M30 15.5 L34.2 21 L30 25.5 L25.8 21 Z" fill="url(#face-j-gold)" stroke="#0f0b1e" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="30" cy="20.6" r="1.4" fill="#ffffff"/>
+    <!-- Small side feather/plume accent -->
+    <path d="M43 18 C47 14 48.5 10 46.5 8.5 C44.5 10 42.5 13 41.5 16.5" fill="url(#face-j-gold)" stroke="#0f0b1e" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Crisp Rounded-Rectangle Card Portrait Frame -->
+  <rect x="3" y="3" width="54" height="78" rx="5" stroke="currentColor" stroke-width="2.2"/>
+  <rect x="5.2" y="5.2" width="49.6" height="73.6" rx="3.4" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="0.9"/>
+</svg>

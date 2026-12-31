@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="penjahit-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="penjahit-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#f9a8d4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#penjahit-bg)"/>
+
+  <!-- Clipped Tailored Berry-Plum Cardigan & Crisp Blouse -->
+  <g clip-path="url(#penjahit-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#9d174d"/>
+    <!-- White collared blouse V -->
+    <path d="M47 83 L64 109 L81 83 Z" fill="#f8fafc"/>
+    <!-- Iconic Pita Meteran Kuning (Bright Yellow Measuring Tape Draped Around Neck!) -->
+    <path d="M41 83 C36 96 36 112 37 124 H48 C47 110 47 96 51 84 Z" fill="#facc15"/>
+    <path d="M87 83 C92 96 92 112 91 124 H80 C81 110 81 96 77 84 Z" fill="#facc15"/>
+    <!-- Crisp black ruler hash marks on measuring tape -->
+    <path d="M39 95 H44 M38 103 H43 M38 111 H44 M38 119 H43" stroke="#0f0b1e" stroke-width="2.4"/>
+    <path d="M84 95 H89 M85 103 H90 M84 111 H90 M85 119 H90" stroke="#0f0b1e" stroke-width="2.4"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neat Chin-Length Dark Bob Hair behind head -->
+  <path d="M34 57 C32 28 46 19 64 19 C82 19 96 28 94 57 C95 69 90 77 83 78 L45 78 C38 77 33 69 34 57 Z" fill="#27272a" stroke="#0f0b1e" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d9a074"/>
+    <circle cx="42" cy="58" r="5.5" fill="#e6ae82"/>
+    <circle cx="86" cy="58" r="5.5" fill="#e6ae82"/>
+    <rect x="42" y="34" width="44" height="46" rx="21" fill="#eeb98f"/>
+    <!-- Side-parted sleek bangs -->
+    <path d="M40 50 C41 26 87 26 88 50 C79 39 68 36 58 41 C50 38 44 43 40 50 Z" fill="#27272a"/>
+  </g>
+
+  <!-- Warm Focused Tailor Face -->
+  <ellipse cx="50" cy="64" rx="4.2" ry="2.5" fill="#ec4899" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="64" rx="4.2" ry="2.5" fill="#ec4899" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M57 67 Q64 73 71 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Bantalan Jarum (Red Tomato Pincushion with Colorful Pins on Right!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pin shafts sticking out of cushion -->
+    <line x1="94" y1="90" x2="84" y2="75" stroke="#0f0b1e" stroke-width="3"/>
+    <line x1="100" y1="88" x2="101" y2="70" stroke="#0f0b1e" stroke-width="3"/>
+    <line x1="106" y1="91" x2="117" y2="78" stroke="#0f0b1e" stroke-width="3"/>
+    <!-- Colorful pearl pin heads -->
+    <circle cx="83" cy="73" r="4.5" fill="#38bdf8" stroke-width="2.6"/>
+    <circle cx="101" cy="68" r="4.5" fill="#facc15" stroke-width="2.6"/>
+    <circle cx="118" cy="76" r="4.5" fill="#4ade80" stroke-width="2.6"/>
+    <!-- Plump red pincushion dome -->
+    <ellipse cx="99" cy="100" rx="17" ry="13" fill="#ef4444"/>
+    <!-- Cushion tufted creases & center button -->
+    <path d="M99 88 V112 M88 91 Q99 100 110 91" stroke="#b91c1c" stroke-width="2.4" fill="none"/>
+    <circle cx="99" cy="99" r="3.5" fill="#facc15" stroke-width="2.2"/>
+    <!-- Wristband/base under pincushion -->
+    <rect x="85" y="109" width="28" height="7" rx="3.5" fill="#1e293b"/>
+  </g>
+</svg>

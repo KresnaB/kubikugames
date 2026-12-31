@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" fill="none">
+  <defs>
+    <linearGradient id="mo-du-fill" x1="12" y1="4" x2="48" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3e6c8"/>
+      <stop offset="55%" stop-color="#e7d3a7"/>
+      <stop offset="100%" stop-color="#d5bc89"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Small trailing dust pufflet (far right) -->
+  <circle cx="51" cy="19" r="5" fill="url(#mo-du-fill)" stroke="#7c6348" stroke-opacity="0.72" stroke-width="2"/>
+  <path d="M48.5 16.5 Q51 15 53.5 16.5" stroke="#fffbeb" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Main cartoon 3-lobe overlapping dust puff cloud -->
+  <path d="M12 25
+           C6.5 25 3.5 20.5 5.5 15.8
+           C6.8 12.6 10.2 11.2 13.4 12
+           C14.2 6.8 19.4 3.5 25.2 4.4
+           C29.4 5 32.5 7.8 33.6 11.4
+           C37.2 9.8 42 11.4 43.4 15.2
+           C44.9 19.2 42.4 24.4 37.6 25
+           Z" fill="url(#mo-du-fill)" stroke="#7c6348" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft warm underside shade & top creamy highlights -->
+  <path d="M11 22.5 Q24 24.5 39 22.5 Q37.5 24.8 24 24.8 Q13 24.8 11 22.5 Z" fill="#b89b6a" fill-opacity="0.32"/>
+  <path d="M17.5 9.2 Q22.5 6.4 28.5 8.2" stroke="#fffbeb" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M35.5 13.5 Q38.5 13 40.2 15.2" stroke="#fffbeb" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M8.5 16.5 Q10 14.4 12.6 14.5" stroke="#fffbeb" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+[Unit]
+Description=Kubiku Games
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kubiku
+WorkingDirectory=/opt/kubiku-games
+Environment=ADDR=127.0.0.1:8080
+Environment=DB_PATH=/opt/kubiku-games/kubiku.db
+ExecStart=/opt/kubiku-games/kubiku-games
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/kubiku-games
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

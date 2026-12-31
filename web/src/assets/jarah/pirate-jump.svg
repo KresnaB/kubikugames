@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="jr-pjp-skin" x1="42" y1="20" x2="86" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="55%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="jr-pjp-gold" x1="56" y1="74" x2="72" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="jr-pjp-boot" x1="34" y1="86" x2="94" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ground shadow below jumping character -->
+  <ellipse cx="64" cy="120" rx="22" ry="4.5" fill="#0f0b1e" fill-opacity="0.4"/>
+
+  <!-- Jump motion swoosh arcs -->
+  <path d="M22 96 Q24 106 33 111" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M106 96 Q104 106 95 111" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M58 112 V117 M70 112 V117" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+
+  <g transform="rotate(-4 64 64)">
+    <!-- Bandana fluttering tails streaming back -->
+    <g stroke="#0f0b1e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 24 Q108 18 116 28 Q106 34 92 32 Z" fill="currentColor"/>
+      <path d="M91 30 Q108 34 112 46 Q99 46 89 37 Z" fill="currentColor"/>
+      <path d="M91 30 Q108 34 112 46 Q99 46 89 37 Z" fill="#0f0b1e" fill-opacity="0.18" stroke="none"/>
+    </g>
+
+    <!-- Bent Jumping Boots / Legs -->
+    <g stroke="#0f0b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left tucked knee + boot -->
+      <path d="M46 86 L34 94 Q29 98 32 104 L39 109 Q44 112 49 107 L58 94 Z" fill="url(#jr-pjp-boot)"/>
+      <path d="M43 85 L57 93 L53 99 L39 91 Z" fill="#475569"/>
+      <!-- Right bent kicked boot -->
+      <path d="M82 86 L94 94 Q99 98 96 104 L89 109 Q84 112 79 107 L70 94 Z" fill="url(#jr-pjp-boot)"/>
+      <path d="M85 85 L71 93 L75 99 L89 91 Z" fill="#475569"/>
+    </g>
+    <!-- Boot shine -->
+    <path d="M36 101 Q38 104 42 105" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M92 101 Q90 104 86 105" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Raised Jumping Arms & Hands -->
+    <g stroke="#0f0b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left raised arm -->
+      <path d="M43 66 Q29 61 23 48 Q30 43 38 51 L47 59 Z" fill="currentColor"/>
+      <circle cx="24" cy="45" r="7.5" fill="url(#jr-pjp-skin)"/>
+      <!-- Right raised arm -->
+      <path d="M85 66 Q99 61 105 48 Q98 43 90 51 L81 59 Z" fill="currentColor"/>
+      <circle cx="104" cy="45" r="7.5" fill="url(#jr-pjp-skin)"/>
+    </g>
+
+    <!-- Tunic / Shirt Body (player color) -->
+    <g stroke="#0f0b1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M43 62 H85 L89 87 Q89 93 83 93 H45 Q39 93 39 87 Z" fill="currentColor"/>
+    </g>
+    <!-- Shading overlays on tunic -->
+    <path d="M46 66 L43 87 H50 L52 66 Z" fill="#ffffff" fill-opacity="0.22"/>
+    <path d="M41 86 H87 L86 91 H42 Z" fill="#0f0b1e" fill-opacity="0.18"/>
+
+    <!-- Cream undershirt collar -->
+    <path d="M54 61 L64 73 L74 61 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round"/>
+
+    <!-- Chunky Pirate Belt & Gold Buckle -->
+    <rect x="39" y="77" width="50" height="10" rx="4" fill="#334155" stroke="#0f0b1e" stroke-width="3.6"/>
+    <rect x="56" y="75" width="16" height="14" rx="3.5" fill="url(#jr-pjp-gold)" stroke="#0f0b1e" stroke-width="3.4"/>
+    <rect x="61" y="79.5" width="6" height="5" rx="1.2" fill="#334155"/>
+    <path d="M59 78 H65" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Ears & Gold Hoop Earring -->
+    <circle cx="35" cy="45" r="6.5" fill="#fdba74" stroke="#0f0b1e" stroke-width="3.8"/>
+    <circle cx="93" cy="45" r="6.5" fill="#fdba74" stroke="#0f0b1e" stroke-width="3.8"/>
+    <circle cx="32" cy="52" r="4.5" stroke="#0f0b1e" stroke-width="4.6"/>
+    <circle cx="32" cy="52" r="4.5" stroke="#facc15" stroke-width="2.2"/>
+
+    <!-- Head -->
+    <rect x="36" y="15" width="56" height="51" rx="24" fill="url(#jr-pjp-skin)" stroke="#0f0b1e" stroke-width="4.4"/>
+
+    <!-- Hair tufts peeking under bandana -->
+    <path d="M38 35 Q43 43 48 35 Q53 40 58 32 Q65 38 71 32 Q78 40 84 34 Q88 40 91 34 L90 27 H38 Z" fill="#78350f" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round"/>
+
+    <!-- Pirate Bandana (player color) -->
+    <g stroke="#0f0b1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M35 33 C35 10 93 10 93 33 Q64 27 35 33 Z" fill="currentColor"/>
+      <circle cx="92" cy="28" r="6" fill="currentColor"/>
+    </g>
+    <!-- Bandana highlight & crease shade -->
+    <path d="M44 20 Q57 13 72 16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M38 31 Q64 25 90 31" stroke="#0f0b1e" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round"/>
+    <!-- Cute Gold Star Pin on Bandana -->
+    <path d="M52 15 L54 19.5 L58.5 21.5 L54 23.5 L52 28 L50 23.5 L45.5 21.5 L50 19.5 Z" fill="#fef08a" stroke="#0f0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Rosy Cheeks -->
+    <ellipse cx="45" cy="52" rx="5.2" ry="3.2" fill="#f472b6" fill-opacity="0.58"/>
+    <ellipse cx="83" cy="52" rx="5.2" ry="3.2" fill="#f472b6" fill-opacity="0.58"/>
+
+    <!-- Excited Wide Sparkling Eyes -->
+    <circle cx="53" cy="44.5" r="5.2" fill="#0f0b1e"/>
+    <circle cx="54.9" cy="42.5" r="2.1" fill="#ffffff"/>
+    <circle cx="51.2" cy="46.5" r="0.9" fill="#ffffff"/>
+
+    <circle cx="75" cy="44.5" r="5.2" fill="#0f0b1e"/>
+    <circle cx="76.9" cy="42.5" r="2.1" fill="#ffffff"/>
+    <circle cx="73.2" cy="46.5" r="0.9" fill="#ffffff"/>
+
+    <!-- Raised Excited Brows -->
+    <path d="M47 36 Q53 33 58 36" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M70 36 Q75 33 81 36" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Joyful Open Laughing Mouth -->
+    <path d="M55 52 H73 C73 61 55 61 55 52 Z" fill="#0f0b1e" stroke="#0f0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M59 57 Q64 54.5 69 57 Q64 60 59 57 Z" fill="#f472b6"/>
+  </g>
+</svg>

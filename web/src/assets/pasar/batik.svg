@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="batik-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="batik-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#batik-bg)"/>
+
+  <!-- Clipped Iconic Kemeja Batik (Terracotta/Indigo/Gold Batik Shirt) -->
+  <g clip-path="url(#batik-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rich terracotta-brown batik shirt body -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#b45309"/>
+    <!-- Deep indigo batik diagonal parang bands -->
+    <path d="M24 102 L48 86 L58 96 L28 118 Z" fill="#1e3a8a" stroke="none"/>
+    <path d="M74 96 L96 86 L108 106 L80 122 Z" fill="#1e3a8a" stroke="none"/>
+    <!-- Bold gold batik diamond motifs (readable at 40px!) -->
+    <path d="M40 105 L46 99 L52 105 L46 111 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2"/>
+    <path d="M76 105 L82 99 L88 105 L82 111 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2"/>
+    <path d="M58 114 L64 108 L70 114 L64 120 Z" fill="#fef08a" stroke="#0f0b1e" stroke-width="2"/>
+    <circle cx="32" cy="116" r="3" fill="#fef08a" stroke="none"/>
+    <circle cx="96" cy="116" r="3" fill="#fef08a" stroke="none"/>
+    <!-- Crisp Batik Shirt Collar & Placket -->
+    <path d="M48 83 L64 98 L80 83" fill="#78350f"/>
+    <line x1="64" y1="98" x2="64" y2="124" stroke="#0f0b1e" stroke-width="3"/>
+    <circle cx="64" cy="105" r="2.2" fill="#facc15" stroke="none"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="56" y="75" width="16" height="13" rx="5" fill="#c68856"/>
+    <circle cx="41" cy="60" r="5.5" fill="#d59763"/>
+    <circle cx="87" cy="60" r="5.5" fill="#d59763"/>
+    <rect x="42" y="37" width="44" height="44" rx="20" fill="#de9f6b"/>
+  </g>
+
+  <!-- Iconic Blangkon Cokelat (Traditional Javanese Brown Batik Headdress) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle side pleat wings / mondolan silhouette peeking gently behind -->
+    <circle cx="88" cy="40" r="7" fill="#78350f"/>
+    <!-- Rounded brown blangkon dome -->
+    <path d="M38 47 C36 24 49 17 64 17 C79 17 92 24 90 47 C78 41 50 41 38 47 Z" fill="#92400e"/>
+    <!-- Traditional crisscrossed pleated front brow band (wiron) -->
+    <path d="M38 47 Q53 33 64 41 Q75 33 90 47 Q75 43 64 45 Q53 43 38 47 Z" fill="#b45309"/>
+    <!-- Crisp diagonal gold batik lines on blangkon -->
+    <path d="M46 31 L56 23 M60 32 L72 22 M76 31 L84 25" stroke="#facc15" stroke-width="2.6"/>
+    <!-- Center brow fold detail -->
+    <path d="M58 40 L64 44 L70 40" stroke="#fef08a" stroke-width="2.4" fill="none"/>
+  </g>
+
+  <!-- Warm Welcoming Batik Merchant Face -->
+  <ellipse cx="49" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <ellipse cx="79" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 79 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M56 68 Q64 75 72 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

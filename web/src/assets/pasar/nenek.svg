@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="nenek-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="nenek-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7fee7"/>
+      <stop offset="100%" stop-color="#d9f99d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#nenek-bg)"/>
+
+  <!-- Clipped Gentle Teal Blouse -->
+  <g clip-path="url(#nenek-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 124 C20 94 38 84 64 84 C90 84 108 94 110 124 Z" fill="#14b8a6"/>
+    <!-- Soft cream shawl/collar -->
+    <path d="M46 85 Q64 98 82 85" fill="#fef3c7"/>
+    <!-- Simple floral dots on blouse -->
+    <circle cx="38" cy="105" r="3" fill="#fef08a" stroke="none"/>
+    <circle cx="48" cy="114" r="2.5" fill="#fbcfe8" stroke="none"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Iconic Rambut Putih Disanggul (Fluffy White High Bun) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="64" cy="21" r="14" fill="#f1f5f9"/>
+    <!-- Decorative wooden hairpin -->
+    <line x1="48" y1="21" x2="82" y2="15" stroke="#b45309" stroke-width="3.5"/>
+    <circle cx="83" cy="15" r="3.5" fill="#f59e0b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="6" fill="#d49b6e"/>
+    <circle cx="42" cy="58" r="5.5" fill="#dfa97d"/>
+    <circle cx="86" cy="58" r="5.5" fill="#dfa97d"/>
+    <rect x="42" y="34" width="44" height="46" rx="21" fill="#e5b388"/>
+    <!-- Soft white parted hair framing forehead -->
+    <path d="M40 53 C39 29 89 29 88 53 C81 42 71 39 64 43 C57 39 47 42 40 53 Z" fill="#f8fafc"/>
+  </g>
+
+  <!-- Gentle Happy Grandma Face -->
+  <ellipse cx="50" cy="64" rx="4.5" ry="2.7" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="64" rx="4.5" ry="2.7" fill="#fb7185" fill-opacity="0.45"/>
+  <!-- Happy curved smiling eyes -->
+  <path d="M50 57 Q55 51 60 57" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M68 57 Q73 51 78 57" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Gentle eyebrows -->
+  <path d="M50 48 Q55 46 59 48" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M69 48 Q73 46 78 48" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Warm smile -->
+  <path d="M57 68 Q64 74 71 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Keranjang Daun Sayur (Woven Basket Overflowing with Leafy Greens) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fluffy leafy vegetables (sawi/bayam/brokoli) -->
+    <path d="M68 95 C64 81 76 74 84 84 C88 73 102 74 103 86 C112 83 117 94 108 100 Z" fill="#22c55e"/>
+    <path d="M77 96 C75 86 85 82 91 89 C97 82 106 87 104 97 Z" fill="#4ade80"/>
+    <!-- Bright orange carrot peeking out -->
+    <path d="M74 91 L82 82 L87 92 Z" fill="#f97316"/>
+    <!-- Woven brown basket body -->
+    <path d="M66 95 H114 L108 117 C106 120 74 120 72 117 Z" fill="#b45309"/>
+    <!-- Basket weave stripes -->
+    <line x1="69" y1="104" x2="111" y2="104" stroke="#f59e0b" stroke-width="3"/>
+    <line x1="72" y1="112" x2="108" y2="112" stroke="#f59e0b" stroke-width="3"/>
+    <!-- Basket rim -->
+    <rect x="64" y="93" width="52" height="6" rx="3" fill="#d97706"/>
+  </g>
+</svg>

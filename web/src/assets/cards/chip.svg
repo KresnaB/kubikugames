@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <clipPath id="chip-clip">
+      <circle cx="50" cy="50" r="44"/>
+    </clipPath>
+    <linearGradient id="chip-gloss" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0f0b1e" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Colored Chip Body (CSS currentColor) -->
+  <circle cx="50" cy="50" r="44" fill="currentColor"/>
+
+  <!-- Clipped Edge Stripes & Highlights -->
+  <g clip-path="url(#chip-clip)">
+    <!-- 6 Bold Classic White Edge Stripes/Notches -->
+    <g stroke="#ffffff" stroke-width="11" stroke-linecap="butt">
+      <line x1="50" y1="3" x2="50" y2="19"/>
+      <line x1="50" y1="81" x2="50" y2="97"/>
+      <line x1="9.3" y1="26.5" x2="23.2" y2="34.5"/>
+      <line x1="76.8" y1="65.5" x2="90.7" y2="73.5"/>
+      <line x1="90.7" y1="26.5" x2="76.8" y2="34.5"/>
+      <line x1="23.2" y1="65.5" x2="9.3" y2="73.5"/>
+    </g>
+
+    <!-- Subtle 6 Dark Edge Accent Ticks Between Stripes -->
+    <g stroke="#0f0b1e" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round">
+      <line x1="28" y1="12" x2="31.5" y2="18"/>
+      <line x1="72" y1="12" x2="68.5" y2="18"/>
+      <line x1="6" y1="50" x2="13" y2="50"/>
+      <line x1="87" y1="50" x2="94" y2="50"/>
+      <line x1="28" y1="88" x2="31.5" y2="82"/>
+      <line x1="72" y1="88" x2="68.5" y2="82"/>
+    </g>
+
+    <!-- Subtle Spherical Sheen Overlay -->
+    <circle cx="50" cy="50" r="44" fill="url(#chip-gloss)"/>
+  </g>
+
+  <!-- Outer Dark Ink Outline -->
+  <circle cx="50" cy="50" r="44" stroke="#0f0b1e" stroke-width="5"/>
+
+  <!-- Inner White Ring & Recessed Medallion -->
+  <circle cx="50" cy="50" r="29" stroke="#ffffff" stroke-opacity="0.92" stroke-width="3.2"/>
+  <circle cx="50" cy="50" r="24.5" fill="#ffffff" fill-opacity="0.94" stroke="#0f0b1e" stroke-width="2.6"/>
+  <circle cx="50" cy="50" r="19" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+
+  <!-- Crisp Specular Highlight Arc -->
+  <path d="M21 31 A34 34 0 0 1 46 16.5" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

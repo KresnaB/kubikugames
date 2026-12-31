@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="empty-cube-top" x1="-26" y1="-29" x2="27" y2="-12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="empty-cube-side" x1="14" y1="-24" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="empty-cube-front" x1="-28" y1="-14" x2="15" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="empty-box-front" x1="39" y1="63" x2="121" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5d487"/>
+      <stop offset="100%" stop-color="#dfa944"/>
+    </linearGradient>
+    <linearGradient id="empty-box-flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8e7"/>
+      <stop offset="100%" stop-color="#f3cf7a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft mid-tone ground shadow -->
+  <ellipse cx="80" cy="108" rx="50" ry="7.5" fill="#8f86a8" fill-opacity="0.35"/>
+
+  <!-- Open Cardboard Game Box: Back Flaps & Dark Interior -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Back-left & back-right open flaps -->
+    <path d="M39 63 L29 47 Q28 44 32 44 L58 49 L52 63 Z" fill="#e5b85c"/>
+    <path d="M121 63 L131 47 Q132 44 128 44 L102 49 L108 63 Z" fill="#e5b85c"/>
+    <!-- Box dark interior cavity -->
+    <path d="M39 63 L48 51 H112 L121 63 V71 H39 Z" fill="#8b5e2a"/>
+  </g>
+
+  <!-- Peeking Kubiku Cube Mascot (curious expression, tucked inside box) -->
+  <g transform="translate(80 42) rotate(-5)">
+    <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top cyan face -->
+      <path d="M-26 -13 L-15 -26 Q-12 -29 -7 -29 L21 -29 Q26 -29 27 -24.5 L15 -12.5 Z" fill="url(#empty-cube-top)"/>
+      <!-- Right yellow face -->
+      <path d="M15 -12.5 L27 -24.5 Q28 -22.5 28 -19 L28 10 Q28 14 25 17 L15 27 Z" fill="url(#empty-cube-side)"/>
+      <!-- Front white face -->
+      <rect x="-28" y="-14" width="43" height="42" rx="10" fill="url(#empty-cube-front)"/>
+    </g>
+
+    <!-- Glossy edge highlights -->
+    <path d="M-21 -8 Q-21 -10 -18 -10 L-6 -10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M-11 -24.5 L2 -24.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+
+    <!-- Top face pips (2) -->
+    <ellipse cx="-8.5" cy="-20.5" rx="3.2" ry="2" fill="#0f0b1e"/>
+    <ellipse cx="7.5" cy="-20.5" rx="3.2" ry="2" fill="#0f0b1e"/>
+
+    <!-- Right face pips (visible upper pips) -->
+    <ellipse cx="21.5" cy="-10.5" rx="2" ry="2.9" fill="#0f0b1e"/>
+    <ellipse cx="21.5" cy="1" rx="2" ry="2.9" fill="#0f0b1e"/>
+
+    <!-- Cute rosy cheeks -->
+    <ellipse cx="-19" cy="11.5" rx="4" ry="2.8" fill="#f2624b" fill-opacity="0.42"/>
+    <ellipse cx="6" cy="11.5" rx="4" ry="2.8" fill="#f2624b" fill-opacity="0.42"/>
+
+    <!-- Curious sparkly arcade eyes (glancing slightly toward the sparkle) -->
+    <circle cx="-14.5" cy="3" r="4.4" fill="#0f0b1e"/>
+    <circle cx="-12.8" cy="1.4" r="1.6" fill="#ffffff"/>
+    <circle cx="-15.8" cy="4.6" r="0.9" fill="#22d3ee"/>
+
+    <circle cx="2" cy="3" r="4.4" fill="#0f0b1e"/>
+    <circle cx="3.7" cy="1.4" r="1.6" fill="#ffffff"/>
+    <circle cx="0.7" cy="4.6" r="0.9" fill="#22d3ee"/>
+
+    <!-- Curious little "o" mouth -->
+    <ellipse cx="-6.2" cy="11.5" rx="3.2" ry="3.8" fill="#f2624b" stroke="#0f0b1e" stroke-width="2.4"/>
+  </g>
+
+  <!-- Open Cardboard Game Box: Front Panel & Outward Side Flaps -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left & right folded outer flaps -->
+    <path d="M39 63 L21 71 Q19 72 20 75 L25 85 Q26 87 29 86 L39 79 Z" fill="url(#empty-box-flap)"/>
+    <path d="M121 63 L139 71 Q141 72 140 75 L135 85 Q134 87 131 86 L121 79 Z" fill="url(#empty-box-flap)"/>
+
+    <!-- Main front box panel -->
+    <path d="M39 63 H121 V98 Q121 105 114 105 H46 Q39 105 39 98 Z" fill="url(#empty-box-front)"/>
+  </g>
+
+  <!-- Subtle board-game box emblem on front panel (no letters) -->
+  <rect x="58" y="76" width="44" height="19" rx="5" fill="#5b45e8" stroke="#0f0b1e" stroke-width="2.6"/>
+  <path d="M80 80 L85.5 85.5 L80 91 L74.5 85.5 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="67" cy="85.5" r="2.6" fill="#22d3ee" stroke="#0f0b1e" stroke-width="1.8"/>
+  <circle cx="93" cy="85.5" r="2.6" fill="#f2624b" stroke="#0f0b1e" stroke-width="1.8"/>
+
+  <!-- Two tiny stubby mascot hands gripping the top rim of the box -->
+  <g fill="#fff8e7" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round">
+    <rect x="49" y="58" width="13" height="10" rx="5" transform="rotate(-6 55.5 63)"/>
+    <rect x="89" y="58" width="13" height="10" rx="5" transform="rotate(6 95.5 63)"/>
+  </g>
+
+  <!-- One Sparkle (outlined in #0f0b1e so it pops on light & dark) -->
+  <path d="M128 16 L131 23 L138 26 L131 29 L128 36 L125 29 L118 26 L125 23 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

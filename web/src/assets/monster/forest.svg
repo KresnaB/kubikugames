@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <!-- Night sky gradient: deep indigo to twilight teal -->
+    <linearGradient id="mo-for-sky" x1="800" y1="0" x2="800" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1026"/>
+      <stop offset="42%" stop-color="#122442"/>
+      <stop offset="78%" stop-color="#193b52"/>
+      <stop offset="100%" stop-color="#225261"/>
+    </linearGradient>
+
+    <!-- Soft moonlight & forest mist -->
+    <radialGradient id="mo-for-moonglow" cx="340" cy="122" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.45"/>
+      <stop offset="42%" stop-color="#fde047" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#225261" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mo-for-moon" x1="292" y1="74" x2="388" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="55%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="mo-for-mist" x1="800" y1="260" x2="800" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#2dd4bf" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Calm, moderately light moonlit dirt path (y=430..600) -->
+    <linearGradient id="mo-for-path" x1="800" y1="430" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4c3a7"/>
+      <stop offset="45%" stop-color="#c6b292"/>
+      <stop offset="86%" stop-color="#b29c7b"/>
+      <stop offset="100%" stop-color="#968061"/>
+    </linearGradient>
+
+    <!-- Signpost wood & glowing firefly -->
+    <linearGradient id="mo-for-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b4713a"/>
+      <stop offset="55%" stop-color="#8b5124"/>
+      <stop offset="100%" stop-color="#613615"/>
+    </linearGradient>
+    <radialGradient id="mo-for-ff" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#bef264" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#bef264" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Reusable chunky cartoon pine tree (midground) -->
+    <g id="mo-for-pine">
+      <rect x="-11" y="-58" width="22" height="62" rx="4" fill="#1b182e" stroke="#0f0b1e" stroke-width="3.5"/>
+      <path d="M-56 -48 L0 -126 L56 -48 Q0 -34 -56 -48 Z" fill="#103645" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-46 -94 L0 -174 L46 -94 Q0 -80 -46 -94 Z" fill="#134152" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-34 -142 L0 -216 L34 -142 Q0 -130 -34 -142 Z" fill="#174d5e" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Soft moonlit rim on left edge -->
+      <path d="M-3 -204 L-26 -148 M-3 -162 L-37 -100 M-3 -114 L-45 -54" stroke="#5eead4" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reusable whimsical leafy canopy tree -->
+    <g id="mo-for-oak">
+      <path d="M-15 4 L-11 -98 Q-2 -106 11 -98 L15 4 Z" fill="#231c36" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-10 -56 L-34 -82 M10 -66 L32 -90" stroke="#231c36" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-64 -116 C-74 -142 -52 -168 -26 -166 C-16 -196 26 -198 38 -168 C64 -166 78 -136 62 -112 C68 -90 46 -74 22 -80 C4 -72 -24 -72 -38 -82 C-62 -78 -72 -98 -64 -116 Z" fill="#133d4d" stroke="#0f0b1e" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M-48 -144 Q-26 -162 -6 -156 M-12 -176 Q10 -184 26 -170" stroke="#5eead4" stroke-opacity="0.2" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reusable chunky rounded forest bush -->
+    <g id="mo-for-bush">
+      <path d="M-58 4 C-62 -16 -46 -32 -28 -28 C-20 -46 12 -48 24 -30 C44 -34 62 -18 58 4 Z" fill="#114b4f" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-40 -14 Q-28 -26 -14 -22 M-8 -30 Q8 -38 20 -26" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reusable glowing firefly -->
+    <g id="mo-for-firefly">
+      <circle cx="0" cy="0" r="18" fill="url(#mo-for-ff)"/>
+      <circle cx="0" cy="0" r="3.4" fill="#fef9c3"/>
+    </g>
+
+    <!-- Reusable tiny glowing mushroom cluster -->
+    <g id="mo-for-mush">
+      <rect x="-4" y="-12" width="8" height="14" rx="3" fill="#e2e8f0" stroke="#0f0b1e" stroke-width="2.4"/>
+      <path d="M-13 -10 C-13 -24 13 -24 13 -10 Z" fill="#2dd4bf" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="-4" cy="-16" r="2" fill="#ccfbf1"/>
+      <circle cx="5" cy="-14" r="1.6" fill="#ccfbf1"/>
+      <rect x="11" y="-8" width="6" height="10" rx="2.2" fill="#e2e8f0" stroke="#0f0b1e" stroke-width="2"/>
+      <path d="M6 -7 C6 -16 22 -16 22 -7 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- 1. Opaque Night Sky -->
+  <rect x="0" y="0" width="1600" height="445" fill="url(#mo-for-sky)"/>
+
+  <!-- Twinkling Stars -->
+  <g fill="#fef9c3">
+    <circle cx="84" cy="56" r="2.2" fill-opacity="0.85"/>
+    <circle cx="176" cy="92" r="1.8" fill-opacity="0.7"/>
+    <circle cx="242" cy="42" r="2.6" fill-opacity="0.9"/>
+    <circle cx="485" cy="64" r="2.2" fill-opacity="0.8"/>
+    <circle cx="564" cy="112" r="1.8" fill-opacity="0.65"/>
+    <circle cx="652" cy="48" r="2.5" fill-opacity="0.85"/>
+    <circle cx="774" cy="88" r="2" fill-opacity="0.75"/>
+    <circle cx="892" cy="40" r="2.6" fill-opacity="0.9"/>
+    <circle cx="988" cy="96" r="1.8" fill-opacity="0.7"/>
+    <circle cx="1095" cy="52" r="2.4" fill-opacity="0.85"/>
+    <circle cx="1218" cy="84" r="2" fill-opacity="0.75"/>
+    <circle cx="1326" cy="44" r="2.5" fill-opacity="0.9"/>
+    <circle cx="1442" cy="76" r="2.2" fill-opacity="0.8"/>
+    <circle cx="1538" cy="54" r="2.4" fill-opacity="0.85"/>
+  </g>
+  <!-- Cute 4-point sparkle stars -->
+  <g fill="#fef08a" fill-opacity="0.85">
+    <path d="M132 132 L134.5 138.5 L141 141 L134.5 143.5 L132 150 L129.5 143.5 L123 141 L129.5 138.5 Z"/>
+    <path d="M612 82 L614.2 87.8 L620 90 L614.2 92.2 L612 98 L609.8 92.2 L604 90 L609.8 87.8 Z"/>
+    <path d="M1044 114 L1046.5 120.5 L1053 123 L1046.5 125.5 L1044 132 L1041.5 125.5 L1035 123 L1041.5 120.5 Z"/>
+    <path d="M1388 118 L1390 123 L1395 125 L1390 127 L1388 132 L1386 127 L1381 125 L1386 123 Z"/>
+  </g>
+
+  <!-- 2. Big Glowing Full Moon -->
+  <circle cx="340" cy="122" r="190" fill="url(#mo-for-moonglow)"/>
+  <circle cx="340" cy="122" r="84" fill="#fef08a" fill-opacity="0.16"/>
+  <circle cx="340" cy="122" r="64" fill="url(#mo-for-moon)" stroke="#0f0b1e" stroke-width="4.2"/>
+  <!-- Soft moon craters -->
+  <circle cx="318" cy="104" r="13" fill="#eab308" fill-opacity="0.32"/>
+  <circle cx="362" cy="96" r="8.5" fill="#eab308" fill-opacity="0.32"/>
+  <circle cx="352" cy="144" r="10.5" fill="#eab308" fill-opacity="0.28"/>
+  <circle cx="314" cy="140" r="6" fill="#eab308" fill-opacity="0.26"/>
+  <path d="M294 102 A52 52 0 0 1 352 74" stroke="#ffffff" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Drifting soft night clouds -->
+  <g fill="#1b3a54" fill-opacity="0.65">
+    <path d="M110 170 C110 154 128 148 144 152 C156 138 186 138 198 152 C216 150 228 160 224 172 H112 Z"/>
+    <path d="M425 148 C425 135 442 130 456 134 C468 120 496 120 508 134 C524 132 536 142 532 152 H428 Z"/>
+    <path d="M840 132 C840 116 862 108 882 114 C898 96 938 98 952 116 C974 114 988 126 984 138 H844 Z"/>
+    <path d="M1240 162 C1240 148 1258 142 1274 146 C1288 132 1318 134 1330 148 C1348 146 1360 156 1356 166 H1244 Z"/>
+  </g>
+
+  <!-- 3. Far Silhouette Rolling Hills & Distant Tree Line -->
+  <path d="M0 326 Q180 264 380 308 Q590 350 820 282 Q1060 242 1300 296 Q1460 328 1600 286 V440 H0 Z" fill="#122c40"/>
+  <!-- Far pine silhouette band -->
+  <path d="M0 358 L28 292 L58 354 L94 274 L132 348 L174 288 L210 344 L256 266 L296 346 L348 296 L388 352 L442 272 L488 344 L536 286 L578 348 L628 264 L676 342 L724 282 L768 344 L824 268 L874 342 L926 280 L972 346 L1028 264 L1076 344 L1128 286 L1174 348 L1228 270 L1278 344 L1334 284 L1382 348 L1436 266 L1488 344 L1542 284 L1582 346 L1600 320 V440 H0 Z" fill="#0f2537"/>
+
+  <!-- Soft teal forest mist between far and mid trees -->
+  <rect x="0" y="260" width="1600" height="176" fill="url(#mo-for-mist)"/>
+
+  <!-- 4. Midground Layered Trees (Pines & Whimsical Oaks) -->
+  <use href="#mo-for-oak" transform="translate(86 432) scale(1.06)"/>
+  <use href="#mo-for-pine" transform="translate(212 434) scale(1.12)"/>
+  <use href="#mo-for-pine" transform="translate(310 432) scale(0.86)"/>
+  <use href="#mo-for-oak" transform="translate(464 434) scale(1.16)"/>
+  <use href="#mo-for-pine" transform="translate(604 434) scale(1.02)"/>
+  <use href="#mo-for-pine" transform="translate(718 432) scale(1.22)"/>
+  <use href="#mo-for-oak" transform="translate(868 434) scale(1.08)"/>
+  <use href="#mo-for-pine" transform="translate(1010 434) scale(0.95)"/>
+  <use href="#mo-for-oak" transform="translate(1264 434) scale(1.15)"/>
+  <use href="#mo-for-pine" transform="translate(1394 434) scale(1.18)"/>
+  <use href="#mo-for-pine" transform="translate(1502 432) scale(0.94)"/>
+  <use href="#mo-for-oak" transform="translate(1584 434) scale(1.05)"/>
+
+  <!-- 5. Old Wooden Signpost (around x=1140) -->
+  <g transform="translate(1140 434)">
+    <!-- Vertical wooden post (slightly tilted) -->
+    <g transform="rotate(-3)">
+      <path d="M-11 4 L-9 -122 Q0 -130 9 -122 L11 4 Z" fill="url(#mo-for-wood)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-3 -114 V-12 M4 -94 V-28" stroke="#451a03" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- Upper arrow board pointing LEFT -->
+    <g transform="translate(-4 -96) rotate(-5)">
+      <path d="M-66 0 L-44 -17 H52 Q58 -17 58 -10 V10 Q58 17 52 17 H-44 Z" fill="url(#mo-for-wood)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Carved wood grain & arrow chevron (no text) -->
+      <path d="M-36 -7 H36 M-28 6 H42" stroke="#451a03" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-40 -7 L-51 0 L-40 7" stroke="#fef08a" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-5" r="2.6" fill="#0f0b1e"/>
+      <circle cx="0" cy="6" r="2.6" fill="#0f0b1e"/>
+    </g>
+    <!-- Lower arrow board pointing RIGHT -->
+    <g transform="translate(8 -56) rotate(4)">
+      <path d="M-46 -14 H40 L60 0 L40 14 H-46 Q-52 14 -52 8 V-8 Q-52 -14 -46 -14 Z" fill="url(#mo-for-wood)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-34 -5 H28 M-26 5 H32" stroke="#451a03" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="-6" cy="0" r="2.6" fill="#0f0b1e"/>
+    </g>
+    <!-- Cute moss cap & toadstool at signpost base -->
+    <path d="M-20 4 Q-12 -8 0 -4 Q12 -10 22 4 Z" fill="#15803d" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 6. Foreground Bush & Fern Border along Path Edge (y≈430) -->
+  <use href="#mo-for-bush" transform="translate(46 434) scale(1.15)"/>
+  <use href="#mo-for-bush" transform="translate(158 435) scale(0.88)"/>
+  <use href="#mo-for-bush" transform="translate(362 435) scale(1.05)"/>
+  <use href="#mo-for-bush" transform="translate(534 434) scale(0.92)"/>
+  <use href="#mo-for-bush" transform="translate(668 435) scale(1.12)"/>
+  <use href="#mo-for-bush" transform="translate(804 434) scale(0.86)"/>
+  <use href="#mo-for-bush" transform="translate(952 435) scale(1.08)"/>
+  <use href="#mo-for-bush" transform="translate(1066 435) scale(0.82)"/>
+  <use href="#mo-for-bush" transform="translate(1228 435) scale(0.95)"/>
+  <use href="#mo-for-bush" transform="translate(1338 434) scale(1.14)"/>
+  <use href="#mo-for-bush" transform="translate(1466 435) scale(0.9)"/>
+  <use href="#mo-for-bush" transform="translate(1568 434) scale(1.06)"/>
+
+  <!-- Cute glowing forest mushrooms tucked beside bushes -->
+  <use href="#mo-for-mush" transform="translate(262 432) scale(0.95)"/>
+  <use href="#mo-for-mush" transform="translate(760 432) scale(0.85)"/>
+  <use href="#mo-for-mush" transform="translate(1182 433) scale(0.92)"/>
+  <use href="#mo-for-mush" transform="translate(1418 432) scale(0.88)"/>
+
+  <!-- 7. Glowing Fireflies Drifting in the Night Forest -->
+  <use href="#mo-for-firefly" transform="translate(154 316)"/>
+  <use href="#mo-for-firefly" transform="translate(274 268) scale(0.85)"/>
+  <use href="#mo-for-firefly" transform="translate(418 344) scale(1.1)"/>
+  <use href="#mo-for-firefly" transform="translate(566 292) scale(0.9)"/>
+  <use href="#mo-for-firefly" transform="translate(702 356)"/>
+  <use href="#mo-for-firefly" transform="translate(836 276) scale(0.8)"/>
+  <use href="#mo-for-firefly" transform="translate(968 334) scale(1.08)"/>
+  <use href="#mo-for-firefly" transform="translate(1098 294) scale(0.92)"/>
+  <use href="#mo-for-firefly" transform="translate(1214 352)"/>
+  <use href="#mo-for-firefly" transform="translate(1364 282) scale(0.88)"/>
+  <use href="#mo-for-firefly" transform="translate(1494 338) scale(1.05)"/>
+
+  <!-- 8. Calm, Moderately Light Dirt Path Band (y=430 to y=600) -->
+  <rect x="0" y="432" width="1600" height="168" fill="url(#mo-for-path)"/>
+  <!-- Soft grassy shoulder trim at y=430 -->
+  <path d="M0 430 Q120 426 240 431 Q380 435 520 430 Q680 426 840 431 Q1000 435 1160 430 Q1340 426 1480 431 Q1550 433 1600 430 V438 H0 Z" fill="#134e4a" stroke="#0f0b1e" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Soft shadow cast onto top shoulder of dirt path -->
+  <rect x="0" y="438" width="1600" height="14" fill="#0f0b1e" fill-opacity="0.1"/>
+
+  <!-- Gentle calm moonlit sandy patches (keeps running lane uncluttered) -->
+  <g fill="#e8dbc4" fill-opacity="0.34">
+    <ellipse cx="220" cy="496" rx="135" ry="18"/>
+    <ellipse cx="590" cy="522" rx="165" ry="20"/>
+    <ellipse cx="980" cy="494" rx="150" ry="18"/>
+    <ellipse cx="1360" cy="518" rx="160" ry="20"/>
+  </g>
+  <g fill="#9e8767" fill-opacity="0.2">
+    <ellipse cx="390" cy="552" rx="115" ry="14"/>
+    <ellipse cx="810" cy="560" rx="130" ry="14"/>
+    <ellipse cx="1210" cy="554" rx="120" ry="14"/>
+  </g>
+
+  <!-- Subtle smooth pebbles near top & bottom borders only -->
+  <g fill="#8c7557" fill-opacity="0.45">
+    <ellipse cx="134" cy="452" rx="9" ry="3.6"/>
+    <ellipse cx="156" cy="457" rx="5.5" ry="2.4"/>
+    <ellipse cx="478" cy="449" rx="8" ry="3.2"/>
+    <ellipse cx="892" cy="453" rx="9.5" ry="3.8"/>
+    <ellipse cx="1294" cy="450" rx="8" ry="3.2"/>
+    <ellipse cx="298" cy="582" rx="11" ry="4"/>
+    <ellipse cx="696" cy="586" rx="9" ry="3.6"/>
+    <ellipse cx="1084" cy="580" rx="11" ry="4.2"/>
+    <ellipse cx="1474" cy="584" rx="10" ry="3.8"/>
+  </g>
+
+  <!-- Subtle bottom edge depth shading -->
+  <rect x="0" y="578" width="1600" height="22" fill="#0f0b1e" fill-opacity="0.14"/>
+</svg>

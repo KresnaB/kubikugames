@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="mahasiswa-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="mahasiswa-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#mahasiswa-bg)"/>
+
+  <!-- Clipped Backpack Peeking Behind & Bright Yellow Almamater Blazer -->
+  <g clip-path="url(#mahasiswa-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Navy backpack body peeking behind shoulders -->
+    <rect x="20" y="75" width="88" height="44" rx="16" fill="#1e3a8a"/>
+    <!-- Bright yellow Jaket Almamater -->
+    <path d="M18 124 C20 93 38 83 64 83 C90 83 108 93 110 124 Z" fill="#facc15"/>
+    <!-- Crisp white shirt & navy tie V -->
+    <path d="M49 83 L64 112 L79 83 Z" fill="#f8fafc"/>
+    <path d="M61 87 H67 L66 108 L64 112 L62 108 Z" fill="#1e3a8a" stroke-width="2.2"/>
+    <!-- Almamater lapels -->
+    <path d="M45 84 L55 104 L60 99 L51 83 Z" fill="#eab308"/>
+    <path d="M83 84 L73 104 L68 99 L77 83 Z" fill="#eab308"/>
+    <!-- University crest patch on left chest -->
+    <circle cx="80" cy="105" r="5.5" fill="#1e3a8a" stroke-width="2.4"/>
+    <circle cx="80" cy="105" r="2.2" fill="#facc15" stroke="none"/>
+    <!-- Chunky Navy Backpack Straps over both shoulders -->
+    <path d="M32 87 C29 100 28 112 29 124 H40 C39 112 40 100 42 86 Z" fill="#1e3a8a"/>
+    <path d="M96 87 C99 100 100 112 99 124 H88 C89 112 88 100 86 86 Z" fill="#1e3a8a"/>
+    <!-- Backpack strap buckles -->
+    <rect x="30" y="108" width="9" height="5" rx="1.5" fill="#cbd5e1" stroke-width="2"/>
+    <rect x="89" y="108" width="9" height="5" rx="1.5" fill="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="74" width="14" height="13" rx="5" fill="#d79f73"/>
+    <circle cx="41" cy="58" r="5.5" fill="#e4ad82"/>
+    <circle cx="87" cy="58" r="5.5" fill="#e4ad82"/>
+    <rect x="42" y="34" width="44" height="46" rx="20" fill="#ecb78c"/>
+    <!-- Youthful parted student hair -->
+    <path d="M39 50 C37 25 53 18 68 20 C83 22 91 31 89 50 C81 40 72 36 60 39 C51 41 44 43 39 50 Z" fill="#1e1b4b"/>
+    <!-- Little cowlick tuft -->
+    <path d="M62 20 Q67 13 73 19" stroke="#0f0b1e" stroke-width="3.2" fill="#1e1b4b"/>
+  </g>
+
+  <!-- Friendly Smart Student Face -->
+  <ellipse cx="49" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="79" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="54" cy="56" r="3.2" fill="#0f0b1e"/>
+  <circle cx="55.1" cy="54.9" r="1.1" fill="#f8fafc"/>
+  <circle cx="74" cy="56" r="3.2" fill="#0f0b1e"/>
+  <circle cx="75.1" cy="54.9" r="1.1" fill="#f8fafc"/>
+  <path d="M49 48 Q54 45 59 48" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M69 48 Q74 45 79 48" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Iconic Kacamata Kotak (Bold Thick-Framed Square Glasses!) -->
+  <g stroke="#0f0b1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="43" y="49" width="19" height="14" rx="3" fill="#e0f2fe" fill-opacity="0.4"/>
+    <rect x="66" y="49" width="19" height="14" rx="3" fill="#e0f2fe" fill-opacity="0.4"/>
+    <line x1="62" y1="55" x2="66" y2="55"/>
+    <!-- Lens glint -->
+    <line x1="47" y1="52" x2="50" y2="55" stroke="#f8fafc" stroke-width="2"/>
+    <line x1="70" y1="52" x2="73" y2="55" stroke="#f8fafc" stroke-width="2"/>
+  </g>
+
+  <!-- Cheerful smile -->
+  <path d="M57 69 Q64 75 71 69" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

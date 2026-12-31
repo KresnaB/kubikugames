@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none">
+  <defs>
+    <linearGradient id="mo-r1b-skin" x1="36" y1="24" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="60%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="mo-r1b-shirt" x1="38" y1="68" x2="82" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="40%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="mo-r1b-cap" x1="34" y1="12" x2="88" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="55%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="145.5" rx="25" ry="4.2" fill="#0f0b1e" fill-opacity="0.35"/>
+
+  <!-- Back arm (swinging back-right behind torso) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 80 Q86 82 95 91 Q91 97 83 94 L69 89 Z" fill="#dc2626"/>
+    <circle cx="96" cy="92" r="6.5" fill="url(#mo-r1b-skin)"/>
+  </g>
+
+  <!-- Back leg (striding forward-left, foot lifted off the ground) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 102 L29 111 L37 122 L58 110 Z" fill="#1e293b"/>
+    <path d="M31 114 L31 129 L41 129 L40 117 Z" fill="url(#mo-r1b-skin)"/>
+    <!-- Forward lifted sneaker -->
+    <path d="M31 126 L43 127 L43 135 Q42 139 36 139 L19 135 Q13 134 16 128 Q20 123 31 126 Z" fill="#ef4444"/>
+    <path d="M16 132 L43 136 L42 139 L19 135 Q15 134 16 132 Z" fill="#f8fafc" stroke-width="2.4"/>
+    <path d="M24 128 L31 129" stroke="#ffffff" stroke-width="2.2"/>
+  </g>
+
+  <!-- Front leg (pushing off back-right, foot touching y=146) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 104 L64 123 L77 119 L68 103 Z" fill="#1e293b"/>
+    <path d="M66 120 L74 136 L84 134 L76 118 Z" fill="url(#mo-r1b-skin)"/>
+    <!-- Grounded push-off sneaker resting on y=146 -->
+    <path d="M73 133 L86 132 L89 140 Q90 144 84 145 L63 146 Q57 146 59 140 Q62 134 73 133 Z" fill="#ef4444"/>
+    <path d="M59 143 L89 141 L89 144 L63 146 Q59 146 59 143 Z" fill="#f8fafc" stroke-width="2.4"/>
+    <path d="M66 137 L74 137" stroke="#ffffff" stroke-width="2.2"/>
+  </g>
+
+  <!-- Torso: bright red sporty shirt leaning left -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 71 Q59 67 74 73 L78 103 Q77 109 69 109 H46 Q40 109 41 102 Z" fill="url(#mo-r1b-shirt)"/>
+  </g>
+  <!-- White sport stripe & collar accent -->
+  <path d="M46 74 L44 104 H49 L51 74 Z" fill="#ffffff" fill-opacity="0.28"/>
+  <path d="M49 71 Q59 77 69 72" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  <path d="M43 102 H76 L75 107 H44 Z" fill="#0f0b1e" fill-opacity="0.16"/>
+
+  <!-- Front arm (pumping forward-left across torso) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 79 Q67 93 56 96 Q44 97 31 87 Q30 81 36 80 Q46 86 53 86 Q58 85 59 78 Z" fill="#ef4444"/>
+    <path d="M41 83 L40 91" stroke="#f8fafc" stroke-width="2.6"/>
+    <circle cx="29" cy="83" r="6.5" fill="url(#mo-r1b-skin)"/>
+  </g>
+
+  <!-- Neck -->
+  <rect x="52" y="64" width="12" height="10" rx="4" fill="#fdba74" stroke="#0f0b1e" stroke-width="3.2"/>
+
+  <!-- Head (turned looking back RIGHT over shoulder) -->
+  <g>
+    <!-- Back ear on left -->
+    <circle cx="36" cy="48" r="6" fill="#fdba74" stroke="#0f0b1e" stroke-width="3.4"/>
+    <!-- Head shape -->
+    <rect x="37" y="21" width="46" height="46" rx="22" fill="url(#mo-r1b-skin)" stroke="#0f0b1e" stroke-width="3.8"/>
+
+    <!-- Spiky hair tufts peeking under backwards cap -->
+    <path d="M36 42 Q32 34 38 29 Q45 37 52 33 Q60 39 68 33 Q75 39 81 33 L82 28 H37 Z" fill="#78350f" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Backwards Red Baseball Cap (brim pointing RIGHT!) -->
+    <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Cap brim sticking out to the right -->
+      <path d="M78 26 Q96 24 103 31 Q97 36 80 34 Z" fill="#dc2626"/>
+      <!-- Cap dome -->
+      <path d="M35 34 C35 12 83 12 83 34 Q59 29 35 34 Z" fill="url(#mo-r1b-cap)"/>
+      <!-- Cap top button -->
+      <circle cx="58" cy="14" r="3.2" fill="#f8fafc" stroke-width="2.6"/>
+    </g>
+    <!-- Cap shine & white front patch -->
+    <path d="M44 21 Q56 16 69 19" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="52" cy="54" rx="4.5" ry="2.8" fill="#f472b6" fill-opacity="0.5"/>
+    <ellipse cx="78" cy="54" rx="3.8" ry="2.6" fill="#f472b6" fill-opacity="0.5"/>
+
+    <!-- Scared-funny eyes looking RIGHT -->
+    <g>
+      <circle cx="58" cy="46" r="6.4" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.8"/>
+      <circle cx="60.8" cy="46" r="2.7" fill="#0f0b1e"/>
+      <circle cx="61.6" cy="44.8" r="1" fill="#ffffff"/>
+
+      <circle cx="74.5" cy="46" r="5.6" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.8"/>
+      <circle cx="77" cy="46" r="2.4" fill="#0f0b1e"/>
+      <circle cx="77.7" cy="44.8" r="0.9" fill="#ffffff"/>
+    </g>
+
+    <!-- Raised worried eyebrows -->
+    <path d="M51 37 Q56 33 62 36" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M70 36 Q75 33 80 37" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Comical wide scared "O" mouth -->
+    <ellipse cx="68" cy="58" rx="5.5" ry="6.2" fill="#0f0b1e"/>
+    <ellipse cx="68" cy="61" rx="3.5" ry="2.3" fill="#f472b6"/>
+    <path d="M65 54 H71" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flying cartoon sweat drop -->
+  <path d="M27 32 Q21 26 24 22 Q29 24 31 30 Q30 33 27 32 Z" fill="#38bdf8" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

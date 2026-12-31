@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <radialGradient id="gf-hantu-body" cx="18" cy="14" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="62%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ghostly aura halo -->
+  <circle cx="24" cy="23" r="19" fill="#bae6fd" fill-opacity="0.22"/>
+
+  <!-- Plump ghost golf ball with wavy floating tail -->
+  <path d="M8 23.5 C8 12.2 15.2 4.5 24.5 4.5 C33.8 4.5 40.5 12.2 40.5 23.5 C40.5 29.8 41.2 35.8 39 40.2 C37.2 43.8 33.4 42.8 31.2 39.6 C29.5 37.2 27.6 38.2 26 41.2 C24.4 44.2 21.4 44.4 19.6 41.2 C18 38.4 16 37.8 14 40.4 C11.6 43.5 8 42.6 7.5 38.4 C7 34.4 8 29.5 8 23.5 Z" fill="url(#gf-hantu-body)" stroke="#0f0b1e" stroke-width="2.7" stroke-linejoin="round"/>
+
+  <!-- Subtle golf ball dimples on forehead -->
+  <circle cx="21" cy="10.2" r="1.7" fill="#94a3b8" fill-opacity="0.45"/>
+  <circle cx="27.2" cy="9.4" r="1.7" fill="#94a3b8" fill-opacity="0.45"/>
+  <circle cx="32.4" cy="12.8" r="1.6" fill="#94a3b8" fill-opacity="0.4"/>
+
+  <!-- Glossy crown shine -->
+  <path d="M12.5 17.5 A12.5 12.5 0 0 1 18.2 9.4" stroke="#ffffff" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Cute expressive ghost eyes -->
+  <ellipse cx="18.5" cy="22.5" rx="3.2" ry="4" fill="#0f0b1e"/>
+  <circle cx="17.5" cy="21" r="1.2" fill="#ffffff"/>
+  <ellipse cx="30" cy="22.5" rx="3.2" ry="4" fill="#0f0b1e"/>
+  <circle cx="29" cy="21" r="1.2" fill="#ffffff"/>
+
+  <!-- Rosy blush cheeks & tiny cute "o" ghost mouth -->
+  <ellipse cx="13.5" cy="27.2" rx="2.5" ry="1.5" fill="#f472b6" fill-opacity="0.55"/>
+  <ellipse cx="34.8" cy="27.2" rx="2.5" ry="1.5" fill="#f472b6" fill-opacity="0.55"/>
+  <ellipse cx="24.2" cy="28.6" rx="2.4" ry="3" fill="#0f0b1e"/>
+</svg>

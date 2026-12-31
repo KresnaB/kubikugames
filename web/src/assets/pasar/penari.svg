@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="penari-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="penari-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="100%" stop-color="#d8b4fe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#penari-bg)"/>
+
+  <!-- Clipped Traditional Maroon Velvet Dance Outfit & Gold Collar -->
+  <g clip-path="url(#penari-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Deep maroon traditional kemben/bodice -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#881337"/>
+    <!-- Ornate golden traditional collar (kace) -->
+    <path d="M36 88 Q64 114 92 88 L83 83 Q64 98 45 83 Z" fill="#facc15"/>
+    <path d="M46 92 Q64 106 82 92" stroke="#b45309" stroke-width="2.5" fill="none"/>
+    <!-- Ruby center medallion -->
+    <circle cx="64" cy="99" r="4.5" fill="#ef4444" stroke-width="2.2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Graceful Flowing Selendang (Turquoise Silk Dance Shawl Billowing on Right & Left!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left fluttering silk shawl ribbon -->
+    <path d="M35 90 C23 86 12 91 10 100 C17 104 23 102 28 109 C32 104 34 97 35 90 Z" fill="#06b6d4"/>
+    <path d="M16 97 Q25 94 32 98" stroke="#facc15" stroke-width="2.4" fill="none"/>
+    <!-- Dramatic S-curved flowing silk dance selendang on right -->
+    <path d="M84 92 C95 82 112 75 122 83 C117 91 109 93 114 102 C119 109 112 118 101 119 C100 111 94 108 86 105 Z" fill="#06b6d4"/>
+    <!-- Gold shimmer border along selendang -->
+    <path d="M89 96 C99 88 108 86 115 86 M103 101 C108 106 108 112 104 116" stroke="#facc15" stroke-width="2.8" fill="none"/>
+  </g>
+
+  <!-- Sleek Dark Hair Bun Behind Crown -->
+  <path d="M35 60 C33 34 47 26 64 26 C81 26 95 34 93 60 C92 70 87 74 82 74 L46 74 C41 74 36 70 35 60 Z" fill="#1c1917" stroke="#0f0b1e" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d9a074"/>
+    <circle cx="42" cy="60" r="5.5" fill="#e6ae82"/>
+    <circle cx="86" cy="60" r="5.5" fill="#e6ae82"/>
+    <!-- Gold drop earrings -->
+    <circle cx="41" cy="68" r="3.6" fill="#facc15" stroke-width="2.4"/>
+    <circle cx="87" cy="68" r="3.6" fill="#facc15" stroke-width="2.4"/>
+    <rect x="42" y="37" width="44" height="44" rx="20" fill="#eeb98f"/>
+    <!-- Smooth traditional hair sweep -->
+    <path d="M41 51 C42 32 86 32 87 51 C79 42 70 40 64 43 C58 40 49 42 41 51 Z" fill="#1c1917"/>
+  </g>
+
+  <!-- Iconic Hiasan Kepala Emas Berbentuk Mahkota (Ornate Sweeping Golden Traditional Crown!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wide sculpted golden crown peaks popping dramatically above circle -->
+    <path d="M29 44 C26 30 33 17 44 24 L52 12 L64 5 L76 12 L84 24 C95 17 102 30 99 44 C85 37 43 37 29 44 Z" fill="#facc15"/>
+    <!-- Inner golden filigree arch -->
+    <path d="M40 37 C46 25 56 17 64 14 C72 17 82 25 88 37" stroke="#d97706" stroke-width="2.6" fill="none"/>
+    <!-- Crown base band -->
+    <path d="M36 43 Q64 36 92 43" stroke="#f59e0b" stroke-width="4" fill="none"/>
+    <!-- Ruby & turquoise jewels -->
+    <circle cx="64" cy="24" r="5" fill="#ef4444" stroke-width="2.4"/>
+    <circle cx="46" cy="30" r="3.4" fill="#06b6d4" stroke-width="2"/>
+    <circle cx="82" cy="30" r="3.4" fill="#06b6d4" stroke-width="2"/>
+  </g>
+
+  <!-- Graceful Traditional Dancer Face -->
+  <ellipse cx="50" cy="65" rx="4.5" ry="2.6" fill="#ec4899" fill-opacity="0.48"/>
+  <ellipse cx="78" cy="65" rx="4.5" ry="2.6" fill="#ec4899" fill-opacity="0.48"/>
+  <circle cx="55" cy="57" r="3.4" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 54 L52 55" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="73" cy="57" r="3.4" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M79 54 L76 55" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M50 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 78 50" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Serene warm smile -->
+  <path d="M57 68 Q64 74 71 68" stroke="#be123c" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

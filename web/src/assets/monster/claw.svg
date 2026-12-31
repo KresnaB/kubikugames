@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <g fill="currentColor">
+    <!-- Top-left diagonal slime claw streak -->
+    <path d="M8 28 C20 19 36 12 52 7 C55 6 56 9 53 11 C40 19 29 27 20 38 C16 42 12 40 13 36 C10 34 6 31 8 28 Z"/>
+    <!-- Middle hero diagonal slime claw streak with organic bulge -->
+    <path d="M10 62 C25 47 46 32 76 15 C82 12 85 16 80 21 C63 37 46 53 31 73 C25 80 18 79 19 72 C14 73 7 67 10 62 Z"/>
+    <!-- Bottom-right diagonal slime claw streak -->
+    <path d="M36 86 C52 70 69 55 89 41 C93 38 96 42 92 46 C77 62 63 77 48 92 C43 96 37 94 38 89 C36 89 35 87 36 86 Z"/>
+    <!-- Detached slime splatter droplets -->
+    <circle cx="64" cy="11" r="3.4"/>
+    <circle cx="88" cy="27" r="4"/>
+    <circle cx="15" cy="48" r="2.8"/>
+    <circle cx="77" cy="76" r="3.2"/>
+    <path d="M56 88 C58 84 63 85 62 90 C61 94 55 93 56 88 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="jr-cno-gold" x1="8" y1="10" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="52%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jr-cno-side" x1="6" y1="18" x2="30" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back-Left Open Stack of 3 Coins -->
+  <g stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round">
+    <!-- Coin 1 (bottom) -->
+    <path d="M6 31 V36 C6 39.2 11.2 41.5 17.5 41.5 C23.8 41.5 29 39.2 29 36 V31 Z" fill="url(#jr-cno-side)"/>
+    <ellipse cx="17.5" cy="31" rx="11.5" ry="5.5" fill="url(#jr-cno-gold)"/>
+    <!-- Coin 2 (middle) -->
+    <path d="M7 24 V29 C7 32.2 12.2 34.5 18.5 34.5 C24.8 34.5 30 32.2 30 29 V24 Z" fill="url(#jr-cno-side)"/>
+    <ellipse cx="18.5" cy="24" rx="11.5" ry="5.5" fill="url(#jr-cno-gold)"/>
+    <!-- Coin 3 (top) -->
+    <path d="M6 17 V22 C6 25.2 11.2 27.5 17.5 27.5 C23.8 27.5 29 25.2 29 22 V17 Z" fill="url(#jr-cno-side)"/>
+    <ellipse cx="17.5" cy="17" rx="11.5" ry="5.5" fill="url(#jr-cno-gold)"/>
+  </g>
+  <!-- Top stack shine -->
+  <path d="M11.5 15.8 Q17.5 13.5 23.5 15.8" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Front-Right Standing Gleaming Coin -->
+  <g stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round">
+    <circle cx="31.5" cy="31" r="11.5" fill="url(#jr-cno-gold)"/>
+    <circle cx="31.5" cy="31" r="7.5" stroke="#b45309" stroke-width="1.6"/>
+  </g>
+  <!-- Star motif on front coin -->
+  <path d="M31.5 25.5 L33.2 29.3 L37 31 L33.2 32.7 L31.5 36.5 L29.8 32.7 L26 31 L29.8 29.3 Z" fill="#fef9c3"/>
+  <path d="M24.5 25.5 A9 9 0 0 1 29.5 22.5" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bright Open-Loot Sparkles -->
+  <path d="M37 6 L38.8 10.2 L43 12 L38.8 13.8 L37 18 L35.2 13.8 L31 12 L35.2 10.2 Z" fill="#fef08a"/>
+  <circle cx="7" cy="9" r="2.2" fill="#ffffff" fill-opacity="0.9"/>
+</svg>

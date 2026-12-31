@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="barista-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="barista-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf6ec"/>
+      <stop offset="100%" stop-color="#e8d0b3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#barista-bg)"/>
+
+  <!-- Clipped Dark Tee & Iconic Apron Cokelat (Brown Coffee Apron) -->
+  <g clip-path="url(#barista-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Charcoal dark barista tee -->
+    <path d="M18 124 C20 94 38 84 64 84 C90 84 108 94 110 124 Z" fill="#334155"/>
+    <!-- Brown canvas barista apron -->
+    <path d="M35 91 H93 L97 124 H31 Z" fill="#854d0e"/>
+    <!-- Apron shoulder straps -->
+    <path d="M43 85 V95 M85 85 V95" stroke="#d97706" stroke-width="6"/>
+    <path d="M43 85 V95 M85 85 V95" stroke="#0f0b1e" stroke-width="2.5"/>
+    <!-- Brass apron rings -->
+    <circle cx="43" cy="94" r="3.5" fill="#facc15" stroke-width="2.2"/>
+    <circle cx="85" cy="94" r="3.5" fill="#facc15" stroke-width="2.2"/>
+    <!-- Apron chest pocket -->
+    <rect x="43" y="103" width="19" height="12" rx="2.5" fill="#713f12" stroke-width="2.4"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d49e72"/>
+    <circle cx="42" cy="59" r="5.5" fill="#e3ae80"/>
+    <circle cx="86" cy="59" r="5.5" fill="#e3ae80"/>
+    <rect x="42" y="36" width="44" height="45" rx="20" fill="#e8b68b"/>
+  </g>
+
+  <!-- Iconic Rambut Jambul (Bold Tall Sculpted Quiff/Pompadour Popping Above Circle!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 50 C34 34 39 14 63 8 C84 4 100 16 93 33 C90 40 87 46 85 50 C81 40 72 37 59 38 C49 39 44 43 40 50 Z" fill="#292524"/>
+    <!-- Quiff crest highlight -->
+    <path d="M51 22 Q67 13 82 19" stroke="#a8a29e" stroke-width="3.2" fill="none"/>
+  </g>
+
+  <!-- Cool Friendly Barista Face -->
+  <ellipse cx="50" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <ellipse cx="78" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 78 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M57 68 Q64 74 71 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Cangkir Kopi (Steaming Coffee Cup held up front-right) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Visible warm coffee steam wisps -->
+    <path d="M87 77 Q84 70 88 65" stroke="#92400e" stroke-width="2.8" fill="none"/>
+    <path d="M98 75 Q95 68 99 63" stroke="#92400e" stroke-width="2.8" fill="none"/>
+    <!-- Cup handle -->
+    <path d="M107 91 C116 91 116 105 107 105" fill="none" stroke="#0f0b1e" stroke-width="5"/>
+    <path d="M107 91 C116 91 116 105 107 105" fill="none" stroke="#f8fafc" stroke-width="2.2"/>
+    <!-- Cup body -->
+    <path d="M77 84 H108 L104 114 C103 117 82 117 81 114 Z" fill="#f8fafc"/>
+    <!-- Coffee cup sleeve -->
+    <path d="M79 94 H106 L105 105 H80 Z" fill="#d97706" stroke-width="2.4"/>
+    <!-- Tiny coffee bean icon on sleeve -->
+    <circle cx="92.5" cy="99.5" r="3" fill="#451a03" stroke="none"/>
+    <!-- Lid rim -->
+    <rect x="75" y="81" width="35" height="6" rx="3" fill="#f8fafc"/>
+  </g>
+</svg>

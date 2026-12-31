@@ -1,0 +1,14 @@
+{
+  "id": "salju-01", "name": "Rem Tumpukan Salju", "theme": "salju", "par": 3,
+  "desc": "Es tanpa pagar, untung ada tumpukan salju. Gigi mundur tidak tersedia.",
+  "start": [0,6,0], "goal": [18.5,6,-19], "rute": [[0,6,-4],[0,6,-21.7],[13.5,6,-21.7]],
+  "isi": [
+    {"k":"lantai","a":[-2.5,-4],"b":[2.5,3],"y":6,"rel":"swe"},
+    {"k":"lantai","a":[-2.5,-18],"b":[2.5,-4],"y":6,"s":"es"},
+    {"k":"bemper","p":[0,-11],"y":6,"r":0.7},
+    {"k":"lantai","a":[-2.5,-25],"b":[2.5,-18],"y":6,"s":"lem","rel":"nw"},
+    {"k":"lantai","a":[2.5,-23],"b":[13,-20.4],"y":6,"s":"es"},
+    {"k":"lantai","a":[13,-26],"b":[21.5,-16.5],"y":6},
+    {"k":"kotak","p":[19.5,6,-24.5]}
+  ]
+}

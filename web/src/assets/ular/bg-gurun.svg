@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <clipPath id="ul-grn-clip">
+      <rect x="0" y="0" width="1000" height="1000"/>
+    </clipPath>
+    <linearGradient id="ul-grn-base" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5ba6e"/>
+      <stop offset="50%" stop-color="#e99d4b"/>
+      <stop offset="100%" stop-color="#d98537"/>
+    </linearGradient>
+
+    <!-- Cute cartoon saguaro cactus -->
+    <g id="ul-grn-cactus" stroke="#0f0b1e" stroke-opacity="0.62" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="4" cy="24" rx="18" ry="6.5" fill="#0f0b1e" fill-opacity="0.16" stroke="none"/>
+      <!-- Left arm -->
+      <path d="M-8 6 H-17 C-22 6 -25 3 -25 -2 V-12 C-25 -17 -16 -17 -16 -12 V-3 H-8 Z" fill="#2ea854"/>
+      <!-- Right arm -->
+      <path d="M8 -2 H17 C22 -2 25 -5 25 -10 V-18 C25 -23 16 -23 16 -18 V-11 H8 Z" fill="#2ea854"/>
+      <!-- Main trunk -->
+      <rect x="-9" y="-28" width="18" height="52" rx="9" fill="#3cc464"/>
+      <!-- Vertical cactus rib highlight -->
+      <path d="M-2 -22 V18" stroke="#86efac" stroke-opacity="0.6" stroke-width="2.6" fill="none"/>
+      <!-- Tiny desert blossom on top -->
+      <circle cx="1" cy="-29" r="4.2" fill="#f472b6" stroke-width="2"/>
+    </g>
+
+    <!-- Small round barrel cactus (top-down) -->
+    <g id="ul-grn-barrel" stroke="#0f0b1e" stroke-opacity="0.6" stroke-width="2.6">
+      <ellipse cx="3" cy="6" rx="18" ry="15" fill="#0f0b1e" fill-opacity="0.14" stroke="none"/>
+      <circle cx="0" cy="0" r="16" fill="#34b358"/>
+      <path d="M0 -15 V15 M-15 0 H15 M-11 -11 L11 11 M11 -11 L-11 11" stroke="#1e7a3b" stroke-opacity="0.48" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="5" fill="#fde047" stroke-width="2"/>
+    </g>
+
+    <!-- Warm desert sandstone rock cluster -->
+    <g id="ul-grn-rock" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.6" stroke-linejoin="round">
+      <ellipse cx="3" cy="11" rx="24" ry="9" fill="#0f0b1e" fill-opacity="0.14" stroke="none"/>
+      <path d="M-22 8 C-24 -6 -10 -15 4 -12 C18 -9 24 2 18 10 C8 14 -16 14 -22 8 Z" fill="#c76b36"/>
+      <path d="M-14 -4 Q0 -10 10 -4" stroke="#f2b279" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <ellipse cx="18" cy="10" rx="9.5" ry="6.5" fill="#d9854a"/>
+    </g>
+
+    <!-- Small dry desert grass tuft -->
+    <path id="ul-grn-shrub" d="M-8 6 Q-12 -3 -7 -9 M0 7 Q0 -4 2 -11 M8 6 Q12 -2 9 -8" stroke="#7ea144" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Soft desert footprint trail segment (jejak) -->
+    <g id="ul-grn-track" fill="#9c4e18" fill-opacity="0.32">
+      <ellipse cx="-24" cy="-5" rx="6" ry="3.5" transform="rotate(-8 -24 -5)"/>
+      <ellipse cx="-8" cy="5" rx="6" ry="3.5" transform="rotate(6 -8 5)"/>
+      <ellipse cx="10" cy="-4" rx="6" ry="3.5" transform="rotate(-5 10 -4)"/>
+      <ellipse cx="26" cy="5" rx="6" ry="3.5" transform="rotate(8 26 5)"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#ul-grn-clip)">
+    <!-- Warm orange desert sand base -->
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-grn-base)"/>
+
+    <!-- Smooth sweeping sand dune bands (calm medium contrast) -->
+    <path d="M-40 165 Q210 95 450 175 Q710 260 1040 155 V320 Q760 400 470 305 Q210 220 -40 310 Z" fill="#f7c886" fill-opacity="0.52"/>
+    <path d="M-40 420 Q230 340 500 430 Q770 520 1040 415 V595 Q770 675 490 580 Q220 490 -40 575 Z" fill="#d98134" fill-opacity="0.34"/>
+    <path d="M-40 690 Q240 615 515 705 Q780 790 1040 685 V855 Q760 935 480 845 Q210 760 -40 845 Z" fill="#f7c886" fill-opacity="0.46"/>
+    <path d="M-40 895 Q280 835 580 915 Q820 975 1040 905 V1040 H-40 Z" fill="#ce742b" fill-opacity="0.3"/>
+
+    <!-- Soft sunlit dune ridge highlights & gentle wind-blown sand ripples -->
+    <g stroke="#fde6b8" stroke-opacity="0.48" stroke-width="5" stroke-linecap="round">
+      <path d="M-20 165 Q210 95 450 175 Q710 260 1020 155"/>
+      <path d="M-20 420 Q230 340 500 430 Q770 520 1020 415"/>
+      <path d="M-20 690 Q240 615 515 705 Q780 790 1020 685"/>
+    </g>
+    <g stroke="#b85d1d" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round">
+      <path d="M110 245 Q170 232 230 245 M650 285 Q715 270 780 285 M280 515 Q345 500 410 515 M760 545 Q825 532 890 545 M150 775 Q215 760 280 775 M580 805 Q645 792 710 805 M320 935 Q390 920 460 935"/>
+    </g>
+
+    <!-- Winding desert footprints (jejak) across dunes -->
+    <g>
+      <use href="#ul-grn-track" transform="translate(215 190) rotate(-10)"/>
+      <use href="#ul-grn-track" transform="translate(310 175) rotate(12)"/>
+      <use href="#ul-grn-track" transform="translate(615 350) rotate(22)"/>
+      <use href="#ul-grn-track" transform="translate(705 385) rotate(16)"/>
+      <use href="#ul-grn-track" transform="translate(260 615) rotate(-14)"/>
+      <use href="#ul-grn-track" transform="translate(355 595) rotate(-8)"/>
+      <use href="#ul-grn-track" transform="translate(595 745) rotate(14)"/>
+      <use href="#ul-grn-track" transform="translate(690 770) rotate(8)"/>
+      <use href="#ul-grn-track" transform="translate(465 925) rotate(-6)"/>
+    </g>
+
+    <!-- Dry desert shrubs scattered evenly -->
+    <g>
+      <use href="#ul-grn-shrub" transform="translate(155 110)"/>
+      <use href="#ul-grn-shrub" transform="translate(495 105) scale(0.95)"/>
+      <use href="#ul-grn-shrub" transform="translate(815 130)"/>
+      <use href="#ul-grn-shrub" transform="translate(115 320) scale(0.9)"/>
+      <use href="#ul-grn-shrub" transform="translate(395 295)"/>
+      <use href="#ul-grn-shrub" transform="translate(745 275) scale(0.95)"/>
+      <use href="#ul-grn-shrub" transform="translate(925 365)"/>
+      <use href="#ul-grn-shrub" transform="translate(195 495) scale(0.95)"/>
+      <use href="#ul-grn-shrub" transform="translate(535 485) scale(0.9)"/>
+      <use href="#ul-grn-shrub" transform="translate(835 520)"/>
+      <use href="#ul-grn-shrub" transform="translate(125 695)"/>
+      <use href="#ul-grn-shrub" transform="translate(445 695) scale(0.95)"/>
+      <use href="#ul-grn-shrub" transform="translate(795 695) scale(0.9)"/>
+      <use href="#ul-grn-shrub" transform="translate(225 885)"/>
+      <use href="#ul-grn-shrub" transform="translate(625 895) scale(0.95)"/>
+      <use href="#ul-grn-shrub" transform="translate(895 865)"/>
+    </g>
+
+    <!-- Sandstone desert rocks -->
+    <g>
+      <use href="#ul-grn-rock" transform="translate(265 110) scale(0.92)"/>
+      <use href="#ul-grn-rock" transform="translate(685 125) scale(0.95)"/>
+      <use href="#ul-grn-rock" transform="translate(905 235) scale(0.9)"/>
+      <use href="#ul-grn-rock" transform="translate(155 415) scale(0.88)"/>
+      <use href="#ul-grn-rock" transform="translate(515 365) scale(0.82)"/>
+      <use href="#ul-grn-rock" transform="translate(775 465) scale(0.88)"/>
+      <use href="#ul-grn-rock" transform="translate(345 735) scale(0.86)"/>
+      <use href="#ul-grn-rock" transform="translate(115 845) scale(0.95)"/>
+      <use href="#ul-grn-rock" transform="translate(555 865) scale(0.9)"/>
+      <use href="#ul-grn-rock" transform="translate(845 915) scale(0.95)"/>
+    </g>
+
+    <!-- Plump barrel cactuses -->
+    <g>
+      <use href="#ul-grn-barrel" transform="translate(415 185) scale(0.85)"/>
+      <use href="#ul-grn-barrel" transform="translate(835 325) scale(0.88)"/>
+      <use href="#ul-grn-barrel" transform="translate(265 445) scale(0.82)"/>
+      <use href="#ul-grn-barrel" transform="translate(635 585) scale(0.8)"/>
+      <use href="#ul-grn-barrel" transform="translate(185 755) scale(0.88)"/>
+      <use href="#ul-grn-barrel" transform="translate(745 845) scale(0.88)"/>
+    </g>
+
+    <!-- Cute small saguaro cactuses distributed calmly across map -->
+    <g>
+      <use href="#ul-grn-cactus" transform="translate(92 125) scale(0.95)"/>
+      <use href="#ul-grn-cactus" transform="translate(575 145) scale(0.88)"/>
+      <use href="#ul-grn-cactus" transform="translate(918 118) scale(0.96)"/>
+      <use href="#ul-grn-cactus" transform="translate(195 295) scale(0.82)"/>
+      <use href="#ul-grn-cactus" transform="translate(735 235) scale(0.84)"/>
+      <use href="#ul-grn-cactus" transform="translate(86 555) scale(0.95)"/>
+      <use href="#ul-grn-cactus" transform="translate(445 535) scale(0.76)"/>
+      <use href="#ul-grn-cactus" transform="translate(915 585) scale(0.95)"/>
+      <use href="#ul-grn-cactus" transform="translate(315 865) scale(0.92)"/>
+      <use href="#ul-grn-cactus" transform="translate(885 785) scale(0.9)"/>
+      <use href="#ul-grn-cactus" transform="translate(104 915) scale(0.98)"/>
+      <use href="#ul-grn-cactus" transform="translate(675 925) scale(0.92)"/>
+    </g>
+  </g>
+</svg>

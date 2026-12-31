@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="koki-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="koki-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fee2e2"/>
+      <stop offset="100%" stop-color="#fca5a5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#koki-bg)"/>
+
+  <!-- Clipped Crisp White Double-Breasted Chef Coat (Kerah Double-Breasted) -->
+  <g clip-path="url(#koki-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pure white chef jacket -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#f8fafc"/>
+    <!-- Red chef neckerchief tucked at collar -->
+    <path d="M47 83 Q64 98 81 83 L74 96 Q64 102 54 96 Z" fill="#dc2626"/>
+    <!-- Double-breasted crossover front panel -->
+    <path d="M46 95 L79 95 L82 124 H46 Z" fill="#f1f5f9"/>
+    <path d="M51 95 L79 102" stroke="#0f0b1e" stroke-width="2.6"/>
+    <!-- Two classic parallel rows of chef buttons -->
+    <circle cx="54" cy="105" r="2.8" fill="#1e293b" stroke="none"/>
+    <circle cx="74" cy="105" r="2.8" fill="#1e293b" stroke="none"/>
+    <circle cx="54" cy="115" r="2.8" fill="#1e293b" stroke="none"/>
+    <circle cx="74" cy="115" r="2.8" fill="#1e293b" stroke="none"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="76" width="14" height="12" rx="5" fill="#d9a176"/>
+    <circle cx="42" cy="62" r="5.5" fill="#e6b085"/>
+    <circle cx="86" cy="62" r="5.5" fill="#e6b085"/>
+    <rect x="42" y="42" width="44" height="41" rx="19" fill="#efbc93"/>
+  </g>
+
+  <!-- Iconic Topi Koki Putih Tinggi (Towering Billowy Puffy White Chef Toque!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Giant fluffy cloud-like toque crown popping high above circle -->
+    <path d="M40 36 C28 32 28 14 43 13 C48 4 80 4 85 13 C100 14 100 32 88 36 Z" fill="#f8fafc"/>
+    <!-- Soft toque puff pleats -->
+    <path d="M52 17 Q54 25 53 33 M64 13 V33 M76 17 Q74 25 75 33" stroke="#cbd5e1" stroke-width="2.8"/>
+    <!-- Crisp white hatband -->
+    <rect x="39" y="34" width="50" height="11" rx="4" fill="#f8fafc"/>
+    <path d="M42 40 H86" stroke="#e2e8f0" stroke-width="2.5"/>
+  </g>
+
+  <!-- Jolly Master Chef Face -->
+  <ellipse cx="49" cy="67" rx="4.5" ry="2.6" fill="#fb7185" fill-opacity="0.5"/>
+  <ellipse cx="79" cy="67" rx="4.5" ry="2.6" fill="#fb7185" fill-opacity="0.5"/>
+  <circle cx="55" cy="59" r="3.4" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="57.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="59" r="3.4" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="57.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 52 Q55 49 60 52" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 52 Q73 49 78 52" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Curled chef mustache & warm smile -->
+  <path d="M64 67 C59 64 51 67 48 64 C49 71 57 72 64 69 C71 72 79 71 80 64 C77 67 69 64 64 67 Z" fill="#292524" stroke="#0f0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M58 75 Q64 79 70 75" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

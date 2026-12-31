@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="gorengan-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="gorengan-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#gorengan-bg)"/>
+
+  <!-- Clipped Warm Brown Shirt & Iconic Celemek Kuning (Bright Yellow Apron) -->
+  <g clip-path="url(#gorengan-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Terracotta-brown shirt -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#9a3412"/>
+    <!-- Bright yellow apron body -->
+    <path d="M35 91 H93 L97 124 H31 Z" fill="#facc15"/>
+    <!-- Yellow apron straps -->
+    <path d="M43 84 V94 M85 84 V94" stroke="#facc15" stroke-width="6"/>
+    <path d="M43 84 V94 M85 84 V94" stroke="#0f0b1e" stroke-width="2.5"/>
+    <!-- Apron front pocket -->
+    <rect x="46" y="104" width="36" height="14" rx="3" fill="#eab308" stroke-width="2.6"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Friendly Wavy Short Hair behind head -->
+  <path d="M37 54 C35 28 49 20 64 20 C79 20 93 28 91 54 C92 61 88 67 83 68 L45 68 C40 67 36 61 37 54 Z" fill="#27272a" stroke="#0f0b1e" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#cf9364"/>
+    <circle cx="42" cy="58" r="5.5" fill="#dda172"/>
+    <circle cx="86" cy="58" r="5.5" fill="#dda172"/>
+    <rect x="42" y="34" width="44" height="46" rx="21" fill="#e5ab7d"/>
+    <!-- Side-swept dark bangs -->
+    <path d="M41 48 C43 27 85 27 87 48 C77 37 60 36 41 48 Z" fill="#27272a"/>
+  </g>
+
+  <!-- Cheerful Gorengan Vendor Face -->
+  <ellipse cx="50" cy="64" rx="4.5" ry="2.6" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="64" rx="4.5" ry="2.6" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M56 67 Q64 75 72 67 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic Serokan / Spatula Penggorengan (Wire-Mesh Skimmer on Left!) -->
+  <g transform="rotate(-24 25 84)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Long wooden-grip handle -->
+    <rect x="22" y="88" width="7" height="34" rx="3" fill="#b45309"/>
+    <!-- Metallic wire-mesh round scoop -->
+    <circle cx="25.5" cy="73" r="16" fill="#cbd5e1"/>
+    <circle cx="25.5" cy="73" r="11" fill="#e2e8f0" stroke-width="2.2"/>
+    <!-- Mesh grid -->
+    <path d="M16 73 H35 M25.5 63 V83 M19 67 L32 79 M32 67 L19 79" stroke="#475569" stroke-width="2"/>
+  </g>
+
+  <!-- Iconic Pisang Goreng Renyah (Crispy Golden Fried Banana Fan on Right!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hot steam curls -->
+    <path d="M94 74 Q91 68 95 64" stroke="#f8fafc" stroke-width="2.8" fill="none"/>
+    <path d="M107 76 Q104 70 108 66" stroke="#f8fafc" stroke-width="2.8" fill="none"/>
+    <!-- Paper wrapper cone at base -->
+    <path d="M84 102 L113 102 L106 121 H91 Z" fill="#f8fafc"/>
+    <!-- Golden crispy pisang goreng kipas (fanned fried banana) -->
+    <path d="M82 103 C77 92 81 82 88 80 C92 75 101 75 105 81 C113 82 117 92 112 103 Z" fill="#d97706"/>
+    <!-- Crispy golden batter ridges -->
+    <path d="M88 101 L89 85 M98 101 L98 81 M107 101 L106 86" stroke="#fef08a" stroke-width="3"/>
+    <circle cx="92" cy="91" r="2.2" fill="#facc15" stroke="none"/>
+    <circle cx="103" cy="93" r="2.2" fill="#facc15" stroke="none"/>
+  </g>
+</svg>

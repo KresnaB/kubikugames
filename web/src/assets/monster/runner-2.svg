@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none">
+  <defs>
+    <linearGradient id="mo-r2-skin" x1="36" y1="24" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef0d8"/>
+      <stop offset="60%" stop-color="#f7cfa3"/>
+      <stop offset="100%" stop-color="#ebb07a"/>
+    </linearGradient>
+    <linearGradient id="mo-r2-shirt" x1="38" y1="68" x2="82" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="42%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="145.5" rx="27" ry="4.5" fill="#0f0b1e" fill-opacity="0.35"/>
+
+  <!-- Left pigtail flying back-left behind head -->
+  <g stroke="#0f0b1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 32 Q24 24 18 35 Q24 44 38 41 Z" fill="#1e1b4b"/>
+    <circle cx="38" cy="36" r="4.2" fill="#facc15"/>
+  </g>
+
+  <!-- Back arm reaching left -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 78 Q29 72 20 82 Q21 88 28 89 L45 87 Z" fill="#2563eb"/>
+    <circle cx="19" cy="84" r="6.2" fill="url(#mo-r2-skin)"/>
+  </g>
+
+  <!-- Back leg kicking right -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 104 L85 113 L80 123 L62 113 Z" fill="#334155"/>
+    <path d="M81 117 L95 127 L89 134 L76 124 Z" fill="url(#mo-r2-skin)"/>
+    <path d="M89 125 L101 120 Q108 121 106 129 L97 140 Q92 144 87 139 L83 132 Z" fill="#3b82f6"/>
+    <path d="M98 139 L106 128 L102 126 L92 138 Z" fill="#f8fafc" stroke-width="2.4"/>
+  </g>
+
+  <!-- Front leg striding left, foot touching y=146 -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 103 L37 119 L50 124 L61 108 Z" fill="#334155"/>
+    <path d="M40 120 L43 135 L53 135 L50 121 Z" fill="url(#mo-r2-skin)"/>
+    <path d="M42 133 H55 V142 Q55 146 49 146 H31 Q25 146 27 140 Q30 134 42 133 Z" fill="#3b82f6"/>
+    <path d="M27 143 H55 V146 H31 Q27 146 27 143 Z" fill="#f8fafc" stroke-width="2.4"/>
+    <path d="M35 137 H43" stroke="#ffffff" stroke-width="2.2"/>
+  </g>
+
+  <!-- Hoodie flap flopping back right -->
+  <path d="M72 72 Q91 66 94 79 Q87 86 73 84 Z" fill="#2563eb" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Torso: bright blue hoodie -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 71 Q59 67 74 73 L79 103 Q78 109 70 109 H45 Q39 109 40 102 Z" fill="url(#mo-r2-shirt)"/>
+    <!-- Front kangaroo pocket -->
+    <path d="M47 93 H69 L71 104 H45 Z" fill="#2563eb" stroke-width="2.6"/>
+  </g>
+  <!-- Hoodie highlight & drawstrings -->
+  <path d="M46 74 L43 102 H48 L51 74 Z" fill="#ffffff" fill-opacity="0.28"/>
+  <path d="M55 74 L53 86 M64 74 L65 86" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Front arm pumping back-right -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 78 Q82 81 91 92 Q86 98 79 93 L64 87 Z" fill="#3b82f6"/>
+    <circle cx="91" cy="94" r="6.2" fill="url(#mo-r2-skin)"/>
+  </g>
+
+  <!-- Neck -->
+  <rect x="52" y="64" width="12" height="10" rx="4" fill="#ebb07a" stroke="#0f0b1e" stroke-width="3.2"/>
+
+  <!-- Right pigtail streaming RIGHT -->
+  <g stroke="#0f0b1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 34 Q99 22 106 34 Q101 47 82 42 Z" fill="#1e1b4b"/>
+    <circle cx="83" cy="36" r="4.2" fill="#facc15"/>
+  </g>
+
+  <!-- Head -->
+  <g>
+    <circle cx="37" cy="48" r="5.8" fill="#ebb07a" stroke="#0f0b1e" stroke-width="3.4"/>
+    <rect x="38" y="21" width="46" height="46" rx="22" fill="url(#mo-r2-skin)" stroke="#0f0b1e" stroke-width="3.8"/>
+
+    <!-- Dark sleek hair dome & curved bangs -->
+    <path d="M36 44 C34 17 85 16 84 42 Q76 31 66 35 Q58 29 48 36 Q41 35 36 44 Z" fill="#1e1b4b" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M47 24 Q58 19 71 23" stroke="#6366f1" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="51" cy="55" rx="4.2" ry="2.6" fill="#f472b6" fill-opacity="0.5"/>
+    <ellipse cx="79" cy="55" rx="3.6" ry="2.4" fill="#f472b6" fill-opacity="0.5"/>
+
+    <!-- Big round cartoon glasses with wide scared eyes looking RIGHT -->
+    <g>
+      <!-- Glasses bridge -->
+      <path d="M64.5 46 H69" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Left lens -->
+      <circle cx="57" cy="46" r="7.8" fill="#ffffff" stroke="#0f0b1e" stroke-width="3"/>
+      <circle cx="60" cy="46" r="2.8" fill="#0f0b1e"/>
+      <circle cx="60.9" cy="44.7" r="1" fill="#ffffff"/>
+      <path d="M52 42 L55 40" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+      <!-- Right lens -->
+      <circle cx="75.5" cy="46" r="7.2" fill="#ffffff" stroke="#0f0b1e" stroke-width="3"/>
+      <circle cx="78.2" cy="46" r="2.6" fill="#0f0b1e"/>
+      <circle cx="79" cy="44.8" r="0.9" fill="#ffffff"/>
+      <path d="M71 42 L74 40" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Worried eyebrows above glasses -->
+    <path d="M50 35 Q56 32 62 35" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M70 35 Q75 32 80 35" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Squiggly scared mouth -->
+    <path d="M59 58 Q63 54 67 58 Q71 54 75 58 Q71 64 67 62 Q63 64 59 58 Z" fill="#0f0b1e" stroke="#0f0b1e" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="67" cy="60.2" rx="3" ry="1.6" fill="#f472b6"/>
+  </g>
+
+  <!-- Sweat drop -->
+  <path d="M27 25 Q22 19 25 15 Q30 17 31 23 Q30 26 27 25 Z" fill="#38bdf8" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

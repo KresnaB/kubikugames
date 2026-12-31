@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" fill="none">
+  <defs>
+    <linearGradient id="jr-cho-wood" x1="14" y1="38" x2="82" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="55%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="jr-cho-lid-in" x1="16" y1="8" x2="80" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="jr-cho-gold" x1="14" y1="10" x2="82" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jr-cho-cavity" x1="48" y1="28" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1338"/>
+      <stop offset="100%" stop-color="#090514"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="48" cy="73" rx="37" ry="5.5" fill="#0f0b1e" fill-opacity="0.45"/>
+
+  <!-- Raised Open Chest Lid (flipped back) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer top rim of raised lid -->
+    <path d="M12 22 C12 9 25 6 48 6 C71 6 84 9 84 22 L80 34 H16 Z" fill="url(#jr-cho-gold)"/>
+    <!-- Shaded inner underside of lid -->
+    <path d="M17 24 C17 14 27 12 48 12 C69 12 79 14 79 24 L76 34 H20 Z" fill="url(#jr-cho-lid-in)"/>
+    <!-- Lid inner wooden plank line -->
+    <path d="M20 22 H76" stroke="#0f0b1e" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- Inner golden strap ribs on raised lid -->
+    <rect x="24" y="12" width="7" height="22" fill="url(#jr-cho-gold)" stroke-width="2.6"/>
+    <rect x="65" y="12" width="7" height="22" fill="url(#jr-cho-gold)" stroke-width="2.6"/>
+    <!-- Top lid latch tongue -->
+    <rect x="43" y="8" width="10" height="9" rx="2.5" fill="url(#jr-cho-gold)" stroke-width="2.8"/>
+  </g>
+  <!-- Top gold rim highlight -->
+  <path d="M26 9.5 H68" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Dark Empty Hollow Interior Cavity (space for character to hop inside!) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linejoin="round">
+    <path d="M13 36 L17 29 H79 L83 36 L80 44 H16 Z" fill="url(#jr-cho-gold)"/>
+    <path d="M18 37 L21 31 H75 L78 37 L75 43 H21 Z" fill="url(#jr-cho-cavity)" stroke-width="2.8"/>
+  </g>
+
+  <!-- Lower Chest Box Front (matches chest-closed.svg exactly) -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 39 H82 L79 68 Q78.5 72 74 72 H22 Q17.5 72 17 68 Z" fill="url(#jr-cho-wood)"/>
+    <!-- Wood plank seams -->
+    <path d="M16 51 H80 M17 62 H79" stroke="#0f0b1e" stroke-opacity="0.45" stroke-width="2.2"/>
+    <!-- Left & Right Golden Vertical Straps -->
+    <path d="M14 39 H25 L26 72 H21 Q17.5 72 17 68 Z" fill="url(#jr-cho-gold)" stroke-width="3.2"/>
+    <path d="M71 39 H82 L79 68 Q78.5 72 75 72 H70 Z" fill="url(#jr-cho-gold)" stroke-width="3.2"/>
+    <!-- Bottom gold trim -->
+    <rect x="24" y="65" width="48" height="7" fill="url(#jr-cho-gold)" stroke-width="3"/>
+    <!-- Front Rim Lip -->
+    <rect x="12" y="37" width="72" height="7" rx="2.5" fill="url(#jr-cho-gold)" stroke-width="3.2"/>
+    <!-- Center Clasp Plate -->
+    <rect x="41" y="40" width="14" height="14" rx="3.5" fill="url(#jr-cho-gold)" stroke-width="3"/>
+    <circle cx="48" cy="47" r="2.2" fill="#0f0b1e" stroke="none"/>
+  </g>
+
+  <!-- Specular highlights & corner rivets -->
+  <path d="M17 40 H36" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="20.5" cy="54" r="1.8" fill="#0f0b1e"/>
+  <circle cx="75.5" cy="54" r="1.8" fill="#0f0b1e"/>
+</svg>

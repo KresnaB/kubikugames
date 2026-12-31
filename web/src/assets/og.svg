@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <!-- Brand purple background gradient -->
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5b45e8"/>
+      <stop offset="52%" stop-color="#513fd8"/>
+      <stop offset="100%" stop-color="#4638c4"/>
+    </linearGradient>
+
+    <!-- Soft atmospheric lighting -->
+    <radialGradient id="og-glow-hero" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#7c6cff" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#6a59f5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5b45e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-glow-left" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6a59f5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5b45e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-glow-teal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#0b7a65" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#4638c4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle geometric background dot pattern -->
+    <pattern id="og-bg-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="22" cy="22" r="2.2" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+
+    <!-- Logo badge & cube gradients (adapted from logo.svg) -->
+    <linearGradient id="og-badge-fill" x1="80" y1="104" x2="192" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="og-logo-top" x1="26" y1="22" x2="104" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="og-logo-side" x1="86" y1="28" x2="106" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe07d"/>
+      <stop offset="100%" stop-color="#ffc94a"/>
+    </linearGradient>
+    <linearGradient id="og-logo-front" x1="24" y1="42" x2="86" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+
+    <!-- Mascot & game prop gradients (adapted from hero-mascot.svg & ludo.svg) -->
+    <linearGradient id="og-cube-top" x1="-46" y1="-82" x2="76" y2="-46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="og-cube-side" x1="46" y1="-76" x2="82" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe07d"/>
+      <stop offset="100%" stop-color="#ffc94a"/>
+    </linearGradient>
+    <linearGradient id="og-cube-front" x1="-52" y1="-52" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="og-hand" x1="-12" y1="-14" x2="14" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="og-mouth" x1="0" y1="10" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d61f69"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="og-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c6aff"/>
+      <stop offset="100%" stop-color="#5b45e8"/>
+    </linearGradient>
+    <linearGradient id="og-coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7f6e"/>
+      <stop offset="100%" stop-color="#f0614f"/>
+    </linearGradient>
+    <linearGradient id="og-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe07d"/>
+      <stop offset="100%" stop-color="#ffc94a"/>
+    </linearGradient>
+    <linearGradient id="og-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3efff"/>
+    </linearGradient>
+    <linearGradient id="og-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22b599"/>
+      <stop offset="100%" stop-color="#0b7a65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed brand purple canvas -->
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+
+  <!-- Atmospheric glows & subtle geometric pattern -->
+  <circle cx="180" cy="140" r="300" fill="url(#og-glow-left)"/>
+  <circle cx="908" cy="312" r="350" fill="url(#og-glow-hero)"/>
+  <circle cx="1110" cy="580" r="240" fill="url(#og-glow-teal)"/>
+  <rect width="1200" height="630" fill="url(#og-bg-dots)"/>
+
+  <!-- Subtle low-opacity geometric background shapes -->
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="3">
+    <rect x="-42" y="458" width="170" height="170" rx="38" transform="rotate(-14 43 543)"/>
+    <rect x="498" y="-58" width="128" height="128" rx="30" transform="rotate(18 562 6)"/>
+    <circle cx="908" cy="312" r="218" stroke-opacity="0.14" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round"/>
+    <circle cx="908" cy="312" r="264" stroke-opacity="0.06" stroke-width="2.5"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.05">
+    <rect x="612" y="534" width="54" height="54" rx="14" transform="rotate(24 639 561)"/>
+    <circle cx="386" cy="118" r="28"/>
+    <path d="M558 178 L572 192 L558 206 L544 192 Z"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT COLUMN (~55% width): Logo Badge + Brand Typography               -->
+  <!-- ===================================================================== -->
+  <g>
+    <!-- Frosted brand badge for the 3D cube logo -->
+    <rect x="82" y="108" width="112" height="112" rx="28" fill="#1e1568" fill-opacity="0.34"/>
+    <rect x="80" y="104" width="112" height="112" rx="28" fill="url(#og-badge-fill)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5"/>
+
+    <!-- Reused 3D Cube Logo from logo.svg -->
+    <g transform="translate(136 160) scale(0.92) translate(-64 -63)">
+      <g transform="rotate(-4 64 64)">
+        <!-- Cream sticker contour behind logo cube -->
+        <g fill="#f7f3ea" stroke="#f7f3ea" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 45 L42 26 Q46 22 53 22 L94 22 Q102 22 103.5 28.5 L85 46 Z"/>
+          <path d="M85 46 L103.5 28.5 Q105 31 105 36 L105 78 Q105 84 100.5 88.5 L85 103.5 Z"/>
+          <rect x="23" y="43" width="63" height="62" rx="15"/>
+        </g>
+
+        <!-- Main cube faces -->
+        <g stroke="#15141b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 45 L42 26 Q46 22 53 22 L94 22 Q102 22 103.5 28.5 L85 46 Z" fill="url(#og-logo-top)"/>
+          <path d="M85 46 L103.5 28.5 Q105 31 105 36 L105 78 Q105 84 100.5 88.5 L85 103.5 Z" fill="url(#og-logo-side)"/>
+          <rect x="23" y="43" width="63" height="62" rx="15" fill="url(#og-logo-front)"/>
+        </g>
+
+        <!-- Glossy highlights -->
+        <path d="M32 52 Q32 49 36 49 L54 49" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9"/>
+        <path d="M48 28 L66 28" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.55"/>
+
+        <!-- Top & side pips -->
+        <ellipse cx="52" cy="34" rx="4.6" ry="2.9" fill="#15141b"/>
+        <ellipse cx="75" cy="34" rx="4.6" ry="2.9" fill="#15141b"/>
+        <ellipse cx="95.5" cy="48" rx="2.9" ry="4.1" fill="#15141b"/>
+        <ellipse cx="95.5" cy="64" rx="2.9" ry="4.1" fill="#15141b"/>
+        <ellipse cx="95.5" cy="80" rx="2.9" ry="4.1" fill="#15141b"/>
+
+        <!-- Cheeks, eyes & smile -->
+        <ellipse cx="36" cy="81" rx="5.8" ry="4.2" fill="#ec4899" fill-opacity="0.5"/>
+        <ellipse cx="73" cy="81" rx="5.8" ry="4.2" fill="#ec4899" fill-opacity="0.5"/>
+
+        <circle cx="42.5" cy="69" r="6" fill="#15141b"/>
+        <circle cx="44.3" cy="66.8" r="2.2" fill="#f8fafc"/>
+        <circle cx="40.5" cy="71.2" r="1.1" fill="#22d3ee"/>
+
+        <circle cx="66.5" cy="69" r="6" fill="#15141b"/>
+        <circle cx="68.3" cy="66.8" r="2.2" fill="#f8fafc"/>
+        <circle cx="64.5" cy="71.2" r="1.1" fill="#22d3ee"/>
+
+        <path d="M43 80 Q54.5 95 66 80 Z" fill="#ec4899" stroke="#15141b" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M48.5 85.5 Q54.5 89.5 60.5 85.5" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+      </g>
+    </g>
+
+    <!-- Primary Title, Tagline, Accent Divider & Value Prop -->
+    <text x="80" y="328" font-family="Fredoka, sans-serif" font-size="88" font-weight="700" fill="#ffffff">Kubiku Games</text>
+    <text x="80" y="400" font-family="Fredoka, sans-serif" font-size="48" font-weight="600" fill="#ffc94a">Kumpul makin seru</text>
+
+    <!-- Playful minimal brand accent bar -->
+    <rect x="80" y="432" width="58" height="7" rx="3.5" fill="#ffc94a"/>
+    <rect x="148" y="432" width="22" height="7" rx="3.5" fill="#22d3ee"/>
+    <circle cx="183.5" cy="435.5" r="3.5" fill="#22b599"/>
+
+    <text x="80" y="492" font-family="Fredoka, sans-serif" font-size="28" font-weight="500" fill="#ffffff" fill-opacity="0.88">Tanpa daftar · Bagikan kode · Langsung main</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT COLUMN: Kubiku Hero Mascot + Floating Party Game Props          -->
+  <!-- ===================================================================== -->
+  <g>
+    <!-- Soft ground shadow beneath mascot shoes -->
+    <ellipse cx="908" cy="466" rx="116" ry="18" fill="#1e1568" fill-opacity="0.44"/>
+
+    <!-- Floating Sparkles & Confetti Accents -->
+    <g>
+      <!-- Sticker contours -->
+      <g fill="#f7f3ea" stroke="#f7f3ea" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M926 88 L930.5 99 L941.5 103.5 L930.5 108 L926 119 L921.5 108 L910.5 103.5 L921.5 99 Z"/>
+        <path d="M1116 394 L1119.5 402.5 L1128 406 L1119.5 409.5 L1116 418 L1112.5 409.5 L1104 406 L1112.5 402.5 Z"/>
+        <path d="M694 334 L697.5 342.5 L706 346 L697.5 349.5 L694 358 L690.5 349.5 L682 346 L690.5 342.5 Z"/>
+        <rect x="-12" y="-5" width="24" height="10" rx="5" transform="translate(888 530) rotate(-14)"/>
+        <path d="M0 -11 L10 0 L0 11 L-10 0 Z" transform="translate(706 202) rotate(-18)"/>
+      </g>
+      <!-- Outlined sparkles & confetti -->
+      <g stroke="#15141b" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M926 88 L930.5 99 L941.5 103.5 L930.5 108 L926 119 L921.5 108 L910.5 103.5 L921.5 99 Z" fill="#ffc94a"/>
+        <path d="M1116 394 L1119.5 402.5 L1128 406 L1119.5 409.5 L1116 418 L1112.5 409.5 L1104 406 L1112.5 402.5 Z" fill="#22d3ee"/>
+        <path d="M694 334 L697.5 342.5 L706 346 L697.5 349.5 L694 358 L690.5 349.5 L682 346 L690.5 342.5 Z" fill="#ec4899"/>
+        <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffc94a" transform="translate(888 530) rotate(-14)"/>
+        <path d="M0 -11 L10 0 L0 11 L-10 0 Z" fill="#0b7a65" transform="translate(706 202) rotate(-18)"/>
+      </g>
+      <!-- Tiny ambient star dots -->
+      <circle cx="998" cy="112" r="5" fill="#ffffff" fill-opacity="0.7"/>
+      <circle cx="1124" cy="242" r="4.5" fill="#ffc94a" fill-opacity="0.85"/>
+      <circle cx="836" cy="530" r="4.5" fill="#22d3ee" fill-opacity="0.85"/>
+      <circle cx="972" cy="534" r="5" fill="#f7f3ea" fill-opacity="0.65"/>
+    </g>
+
+    <!-- Prop 1: Tumbling Coral-Red 3D Die (Upper-Left of Mascot) -->
+    <g transform="translate(780 132) rotate(-16) scale(1.16)">
+      <!-- Soft drop shadow -->
+      <path d="M-13 22 L13 22 A9 9 0 0 0 19.36 19.36 L32.36 6.36 A9 9 0 0 0 35 0 L35 -26 A9 9 0 0 0 26 -35 L0 -35 A9 9 0 0 0 -6.36 -32.36 L-19.36 -19.36 A9 9 0 0 0 -22 -13 L-22 13 A9 9 0 0 0 -13 22 Z" fill="#1e1568" fill-opacity="0.34" stroke="#1e1568" stroke-opacity="0.34" stroke-width="12" stroke-linejoin="round" transform="translate(4 7)"/>
+      <!-- Cream sticker contour -->
+      <path d="M-13 22 L13 22 A9 9 0 0 0 19.36 19.36 L32.36 6.36 A9 9 0 0 0 35 0 L35 -26 A9 9 0 0 0 26 -35 L0 -35 A9 9 0 0 0 -6.36 -32.36 L-19.36 -19.36 A9 9 0 0 0 -22 -13 L-22 13 A9 9 0 0 0 -13 22 Z" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="12" stroke-linejoin="round"/>
+      <!-- 3D faces -->
+      <path d="M-19.36 -19.36 L-6.36 -32.36 A9 9 0 0 1 0 -35 L26 -35 A9 9 0 0 1 32.36 -32.36 L19.36 -19.36 L13 -13 L-13 -13 Z" fill="#ff9687"/>
+      <path d="M19.36 -19.36 L32.36 -32.36 A9 9 0 0 1 35 -26 L35 0 A9 9 0 0 1 32.36 6.36 L19.36 19.36 L13 13 L13 -13 Z" fill="#d84a39"/>
+      <rect x="-22" y="-22" width="44" height="44" rx="9" fill="url(#og-coral)" stroke="#15141b" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-19.36 -19.36 L-6.36 -32.36 A9 9 0 0 1 0 -35 L26 -35 A9 9 0 0 1 35 -26 L35 0 A9 9 0 0 1 32.36 6.36 L19.36 19.36" stroke="#15141b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.36 -19.36 L32.36 -32.36" stroke="#15141b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M-14 -15 H-2" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#ffffff">
+        <circle cx="-10" cy="-10" r="4"/>
+        <circle cx="0" cy="0" r="4"/>
+        <circle cx="10" cy="10" r="4"/>
+        <ellipse cx="0" cy="-28.5" rx="3.6" ry="2.2"/>
+        <ellipse cx="17" cy="-28.5" rx="3.6" ry="2.2"/>
+        <ellipse cx="28.5" cy="-8" rx="2.3" ry="3.6"/>
+      </g>
+    </g>
+
+    <!-- Prop 2: Gold Speech Bubble with Exclamation Mark (Upper-Right of Mascot) -->
+    <g transform="translate(1062 142) rotate(8) scale(1.16)">
+      <!-- Soft drop shadow -->
+      <path d="M-28 -27 H28 Q42 -27 42 -13 V13 Q42 27 28 27 H-8 L-24 41 L-20 27 H-28 Q-42 27 -42 13 V-13 Q-42 -27 -28 -27 Z" fill="#1e1568" fill-opacity="0.34" stroke="#1e1568" stroke-opacity="0.34" stroke-width="12" stroke-linejoin="round" transform="translate(4 7)"/>
+      <!-- Cream sticker contour -->
+      <path d="M-28 -27 H28 Q42 -27 42 -13 V13 Q42 27 28 27 H-8 L-24 41 L-20 27 H-28 Q-42 27 -42 13 V-13 Q-42 -27 -28 -27 Z" fill="#f7f3ea" stroke="#f7f3ea" stroke-width="12" stroke-linejoin="round"/>
+      <!-- Bubble body -->
+      <path d="M-28 -27 H28 Q42 -27 42 -13 V13 Q42 27 28 27 H-8 L-24 41 L-20 27 H-28 Q-42 27 -42 13 V-13 Q-42 -27 -28 -27 Z" fill="url(#og-gold)" stroke="#15141b" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-28 -18 H-6" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Exclamation mark -->
+      <path d="M-5.5 -17 H5.5 C7 -17 7.5 -15 6.8 -12.5 L4 1 C3.5 3.2 2 4 0 4 C-2 4 -3.5 3.2 -4 1 L-6.8 -12.5 C-7.5 -15 -7 -17 -5.5 -17 Z" fill="#f0614f" stroke="#15141b" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="0" cy="13.5" r="4.8" fill="#f0614f" stroke="#15141b" stroke-width="3.2"/>
+    </g>
+
+    <!-- Prop 3: Fanned Pair of Playing Cards (Lower-Left of Mascot) -->
+    <g transform="translate(758 476) scale(0.96)">
+      <!-- Soft drop shadow -->
+      <g fill="#1e1568" fill-opacity="0.34" stroke="#1e1568" stroke-opacity="0.34" stroke-width="12" stroke-linejoin="round" transform="translate(4 8)">
+        <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(-24 -8) rotate(-18)"/>
+        <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(22 10) rotate(12)"/>
+      </g>
+      <!-- Unified cream sticker contour -->
+      <g fill="#f7f3ea" stroke="#f7f3ea" stroke-width="12" stroke-linejoin="round">
+        <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(-24 -8) rotate(-18)"/>
+        <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(22 10) rotate(12)"/>
+      </g>
+
+      <!-- Back Card: Black Spade -->
+      <g transform="translate(-24 -8) rotate(-18)">
+        <rect x="-30" y="-42" width="60" height="84" rx="10" fill="url(#og-card)" stroke="#15141b" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-19 -33 C-19.8 -31 -23.6 -27.8 -23.6 -25.4 C-23.6 -23.5 -21.6 -22.8 -20 -24 C-20.1 -22.6 -20.8 -21.6 -21.7 -20.8 H-16.3 C-17.2 -21.6 -17.9 -22.6 -18 -24 C-16.4 -22.8 -14.4 -23.5 -14.4 -25.4 C-14.4 -27.8 -18.2 -31 -19 -33 Z" fill="#15141b"/>
+        <path d="M0 -17 C-2 -12 -13 -3 -13 4 C-13 9.5 -7.5 11.5 -3 8 C-3.2 12 -5 15 -7.5 17 H7.5 C5 15 3.2 12 3 8 C7.5 11.5 13 9.5 13 4 C13 -3 2 -12 0 -17 Z" fill="#15141b"/>
+        <path d="M-6.5 3.5 C-6.8 0 -4 -4 -1.5 -7" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Front Card: Coral-Red Heart -->
+      <g transform="translate(22 10) rotate(12)">
+        <rect x="-30" y="-42" width="60" height="84" rx="10" fill="url(#og-card)" stroke="#15141b" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-19 -29.5 C-18 -32.6 -13.8 -32.4 -13.8 -28.7 C-13.8 -25.7 -17.3 -23.4 -19 -22 C-20.7 -23.4 -24.2 -25.7 -24.2 -28.7 C-24.2 -32.4 -20 -32.6 -19 -29.5 Z" fill="#f0614f"/>
+        <path d="M19 29.5 C18 32.6 13.8 32.4 13.8 28.7 C13.8 25.7 17.3 23.4 19 22 C20.7 23.4 24.2 25.7 24.2 28.7 C24.2 32.4 20 32.6 19 29.5 Z" fill="#f0614f"/>
+        <path d="M0 -7 C3 -16 15.5 -15.5 15.5 -4.5 C15.5 4.5 5 11.5 0 16 C-5 11.5 -15.5 4.5 -15.5 -4.5 C-15.5 -15.5 -3 -16 0 -7 Z" fill="#f0614f"/>
+        <path d="M-8.5 -5.5 C-8.5 -9.2 -5 -10.2 -3 -7.8" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Prop 4: Emerald Board Game Pawn / Bidak (Lower-Right of Mascot, inspired by ludo.svg) -->
+    <g transform="translate(1062 496) rotate(12) scale(1.26)">
+      <!-- Soft drop shadow -->
+      <g fill="#1e1568" fill-opacity="0.34" stroke="#1e1568" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 6)">
+        <path d="M-18 -4 C-18 -14 -10 -25 -7 -35 H7 C10 -25 18 -14 18 -4 C18 2 12 5 0 5 C-12 5 -18 2 -18 -4 Z"/>
+        <circle cx="0" cy="-45" r="14.5"/>
+      </g>
+      <!-- Cream sticker contour -->
+      <g fill="#f7f3ea" stroke="#f7f3ea" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-18 -4 C-18 -14 -10 -25 -7 -35 H7 C10 -25 18 -14 18 -4 C18 2 12 5 0 5 C-12 5 -18 2 -18 -4 Z"/>
+        <circle cx="0" cy="-45" r="14.5"/>
+      </g>
+      <!-- Pawn body & head -->
+      <g fill="url(#og-green)" stroke="#15141b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-18 -4 C-18 -14 -10 -25 -7 -35 H7 C10 -25 18 -14 18 -4 C18 2 12 5 0 5 C-12 5 -18 2 -18 -4 Z"/>
+        <circle cx="0" cy="-45" r="14.5"/>
+      </g>
+      <!-- Glossy highlights -->
+      <path d="M-6 -51 Q-3.5 -54.5 1 -54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-8.5" cy="-45.5" r="1.9" fill="#ffffff"/>
+      <path d="M-9 -22 Q-12 -13 -11 -6" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.82"/>
+    </g>
+
+    <!-- CENTER HERO: Kubiku Cube Mascot (adapted from hero-mascot.svg) -->
+    <g transform="translate(616 74) scale(1.26)">
+      <!-- Soft offset drop shadow behind mascot silhouette -->
+      <g fill="#1e1568" fill-opacity="0.34" stroke="#1e1568" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 9)">
+        <path d="M206 234 Q198 258 198 282" fill="none" stroke-width="18"/>
+        <path d="M258 230 Q266 256 266 282" fill="none" stroke-width="18"/>
+        <path d="M172 306 H208 C216 306 218 295 214 287 C210 280 204 277 196 278 C185 279 178 285 171 289 C161 294 162 306 172 306 Z" stroke-width="12.5"/>
+        <path d="M292 306 H256 C248 306 246 295 250 287 C254 280 260 277 268 278 C279 279 286 285 293 289 C303 294 302 306 292 306 Z" stroke-width="12.5"/>
+        <path d="M186 192 Q152 188 140 154" fill="none" stroke-width="18"/>
+        <path d="M298 176 Q318 206 336 212" fill="none" stroke-width="18"/>
+        <path d="M-8 10 C-13 5 -13 -7 -6 -12 C0 -16 8 -13 10 -6 C11 -2 11 0 14 -2 C17 -4 20 0 17 5 C14 9 9 11 6 11 C2 13 -5 13 -8 10 Z" stroke-width="12" transform="translate(136 144) rotate(-20)"/>
+        <path d="M-30 52 L30 52 A22 22 0 0 0 45.56 45.56 L75.56 15.56 A22 22 0 0 0 82 0 L82 -60 A22 22 0 0 0 60 -82 L0 -82 A22 22 0 0 0 -15.56 -75.56 L-45.56 -45.56 A22 22 0 0 0 -52 -30 L-52 30 A22 22 0 0 0 -30 52 Z" stroke-width="13" transform="translate(232 184) rotate(-5)"/>
+        <g transform="translate(364 194) rotate(-14)">
+          <path d="M-18 -17 H18 C29 -17 36 -8 34 8 C33 18 25 22 18 18 L11 11 H-11 L-18 18 C-25 22 -33 18 -34 8 C-36 -8 -29 -17 -18 -17 Z" stroke-width="11.5"/>
+          <path d="M-36 4 C-38 -2 -31 -6 -25 -3 C-21 -1 -21 5 -23 11 C-25 17 -32 19 -36 15 C-39 12 -38 7 -36 4 Z" stroke-width="11.5"/>
+        </g>
+      </g>
+
+      <!-- Layer 1: Unified cream sticker contour -->
+      <g fill="#f7f3ea" stroke="#f7f3ea" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M206 234 Q198 258 198 282" fill="none" stroke-width="19"/>
+        <path d="M258 230 Q266 256 266 282" fill="none" stroke-width="19"/>
+        <path d="M172 306 H208 C216 306 218 295 214 287 C210 280 204 277 196 278 C185 279 178 285 171 289 C161 294 162 306 172 306 Z" stroke-width="13"/>
+        <path d="M292 306 H256 C248 306 246 295 250 287 C254 280 260 277 268 278 C279 279 286 285 293 289 C303 294 302 306 292 306 Z" stroke-width="13"/>
+        <path d="M186 192 Q152 188 140 154" fill="none" stroke-width="19"/>
+        <path d="M298 176 Q318 206 336 212" fill="none" stroke-width="19"/>
+        <path d="M-8 10 C-13 5 -13 -7 -6 -12 C0 -16 8 -13 10 -6 C11 -2 11 0 14 -2 C17 -4 20 0 17 5 C14 9 9 11 6 11 C2 13 -5 13 -8 10 Z" stroke-width="12.5" transform="translate(136 144) rotate(-20)"/>
+        <rect x="-6.5" y="-2.75" width="13" height="5.5" rx="2.75" stroke-width="9.5" transform="translate(110 130) rotate(28)"/>
+        <rect x="-5.5" y="-2.6" width="11" height="5.2" rx="2.6" stroke-width="9.5" transform="translate(106 148) rotate(-8)"/>
+        <path d="M-30 52 L30 52 A22 22 0 0 0 45.56 45.56 L75.56 15.56 A22 22 0 0 0 82 0 L82 -60 A22 22 0 0 0 60 -82 L0 -82 A22 22 0 0 0 -15.56 -75.56 L-45.56 -45.56 A22 22 0 0 0 -52 -30 L-52 30 A22 22 0 0 0 -30 52 Z" stroke-width="13.5" transform="translate(232 184) rotate(-5)"/>
+        <g transform="translate(364 194) rotate(-14)">
+          <path d="M-18 -17 H18 C29 -17 36 -8 34 8 C33 18 25 22 18 18 L11 11 H-11 L-18 18 C-25 22 -33 18 -34 8 C-36 -8 -29 -17 -18 -17 Z" stroke-width="12"/>
+          <path d="M-36 4 C-38 -2 -31 -6 -25 -3 C-21 -1 -21 5 -23 11 C-25 17 -32 19 -36 15 C-39 12 -38 7 -36 4 Z" stroke-width="12"/>
+        </g>
+      </g>
+
+      <!-- Layer 2: Dark-Ink Rounded Limbs -->
+      <g stroke="#15141b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M206 234 Q198 258 198 282"/>
+        <path d="M258 230 Q266 256 266 282"/>
+        <path d="M186 192 Q152 188 140 154"/>
+        <path d="M298 176 Q318 206 336 212"/>
+      </g>
+
+      <!-- Layer 3: Matching Planted Violet Shoes -->
+      <g stroke="#15141b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M172 306 H208 C216 306 218 295 214 287 C210 280 204 277 196 278 C185 279 178 285 171 289 C161 294 162 306 172 306 Z" fill="url(#og-violet)"/>
+        <path d="M173 299 H207" stroke="#ffffff" stroke-width="3.6"/>
+        <path d="M176 290 Q183 285 190 285" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.6"/>
+        <path d="M292 306 H256 C248 306 246 295 250 287 C254 280 260 277 268 278 C279 279 286 285 293 289 C303 294 302 306 292 306 Z" fill="url(#og-violet)"/>
+        <path d="M257 299 H291" stroke="#ffffff" stroke-width="3.6"/>
+        <path d="M288 290 Q281 285 274 285" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.6"/>
+      </g>
+
+      <!-- Layer 4: Left Waving Mitten Hand & Wave Ticks -->
+      <g transform="translate(136 144) rotate(-20)">
+        <path d="M-8 10 C-13 5 -13 -7 -6 -12 C0 -16 8 -13 10 -6 C11 -2 11 0 14 -2 C17 -4 20 0 17 5 C14 9 9 11 6 11 C2 13 -5 13 -8 10 Z" fill="url(#og-hand)" stroke="#15141b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-6 -6 Q-2 -9 2 -7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g stroke="#15141b" stroke-width="3" stroke-linejoin="round">
+        <rect x="-6.5" y="-2.75" width="13" height="5.5" rx="2.75" fill="#ffc94a" transform="translate(110 130) rotate(28)"/>
+        <rect x="-5.5" y="-2.6" width="11" height="5.2" rx="2.6" fill="#22d3ee" transform="translate(106 148) rotate(-8)"/>
+      </g>
+
+      <!-- Layer 5: 3D Rounded Cube Body -->
+      <g transform="translate(232 184) rotate(-5)">
+        <path d="M-45.56 -45.56 L-15.56 -75.56 A22 22 0 0 1 0 -82 L60 -82 A22 22 0 0 1 75.56 -75.56 L45.56 -45.56 L30 -30 L-30 -30 Z" fill="url(#og-cube-top)"/>
+        <path d="M45.56 -45.56 L75.56 -75.56 A22 22 0 0 1 82 -60 L82 0 A22 22 0 0 1 75.56 15.56 L45.56 45.56 L30 30 L30 -30 Z" fill="url(#og-cube-side)"/>
+        <rect x="-52" y="-52" width="104" height="104" rx="22" fill="url(#og-cube-front)" stroke="#15141b" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M-45.56 -45.56 L-15.56 -75.56 A22 22 0 0 1 0 -82 L60 -82 A22 22 0 0 1 82 -60 L82 0 A22 22 0 0 1 75.56 15.56 L45.56 45.56" stroke="#15141b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M45.56 -45.56 L75.56 -75.56" stroke="#15141b" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- Glossy edge highlights -->
+        <path d="M-38 -36 Q-38 -41 -31 -41 L-4 -41" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+        <path d="M-6 -74 L24 -74" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.58"/>
+
+        <!-- Top cyan face pips -->
+        <ellipse cx="0" cy="-67" rx="8" ry="4.5" fill="#15141b"/>
+        <ellipse cx="38" cy="-67" rx="8" ry="4.5" fill="#15141b"/>
+
+        <!-- Right gold face pips -->
+        <ellipse cx="67" cy="-43" rx="4.6" ry="7" fill="#15141b"/>
+        <ellipse cx="67" cy="-20" rx="4.6" ry="7" fill="#15141b"/>
+        <ellipse cx="67" cy="3" rx="4.6" ry="7" fill="#15141b"/>
+
+        <!-- Rosy cheeks -->
+        <ellipse cx="-31" cy="12" rx="9.5" ry="6.2" fill="#ec4899" fill-opacity="0.48"/>
+        <ellipse cx="31" cy="12" rx="9.5" ry="6.2" fill="#ec4899" fill-opacity="0.48"/>
+
+        <!-- Cheerful glossy eyes -->
+        <circle cx="-20" cy="-6" r="10.5" fill="#15141b"/>
+        <circle cx="-16.8" cy="-9.8" r="3.8" fill="#ffffff"/>
+        <circle cx="-23.5" cy="-2" r="2" fill="#22d3ee"/>
+
+        <circle cx="20" cy="-6" r="10.5" fill="#15141b"/>
+        <circle cx="23.2" cy="-9.8" r="3.8" fill="#ffffff"/>
+        <circle cx="16.5" cy="-2" r="2" fill="#22d3ee"/>
+
+        <!-- Joyful open smile -->
+        <path d="M-19 10 Q0 12.5 19 10 C17 33 -17 33 -19 10 Z" fill="url(#og-mouth)" stroke="#15141b" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Layer 6: Violet Game Controller Held in Right Hand -->
+      <g transform="translate(364 194) rotate(-14)">
+        <path d="M-18 -17 H18 C29 -17 36 -8 34 8 C33 18 25 22 18 18 L11 11 H-11 L-18 18 C-25 22 -33 18 -34 8 C-36 -8 -29 -17 -18 -17 Z" fill="url(#og-violet)" stroke="#15141b" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-15 -10 H15" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-12.7 -9 H-8.3 V-5.2 H-4.5 V-0.8 H-8.3 V3 H-12.7 V-0.8 H-16.5 V-5.2 H-12.7 Z" fill="#ffffff" stroke="#15141b" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="15" cy="-6.5" r="3.6" fill="#ffc94a" stroke="#15141b" stroke-width="2.2"/>
+        <circle cx="22.5" cy="0" r="3.6" fill="#f0614f" stroke="#15141b" stroke-width="2.2"/>
+        <circle cx="15" cy="6.5" r="3.6" fill="#22d3ee" stroke="#15141b" stroke-width="2.2"/>
+        <circle cx="7.5" cy="0" r="3.6" fill="#ec4899" stroke="#15141b" stroke-width="2.2"/>
+        <path d="M-36 4 C-38 -2 -31 -6 -25 -3 C-21 -1 -21 5 -23 11 C-25 17 -32 19 -36 15 C-39 12 -38 7 -36 4 Z" fill="url(#og-hand)" stroke="#15141b" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-30 1 Q-26 3 -27 8" stroke="#15141b" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

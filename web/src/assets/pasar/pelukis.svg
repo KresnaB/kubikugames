@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="pelukis-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="pelukis-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#faf5ff"/>
+      <stop offset="100%" stop-color="#e9d5ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#pelukis-bg)"/>
+
+  <!-- Clipped Artist Smock with Paint Splatters -->
+  <g clip-path="url(#pelukis-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cream artist smock/shirt -->
+    <path d="M18 124 C20 94 38 84 64 84 C90 84 108 94 110 124 Z" fill="#f8fafc"/>
+    <!-- Dark artistic scarf/collar -->
+    <path d="M47 85 Q64 98 81 85 L75 99 Q64 104 53 99 Z" fill="#6d28d9"/>
+    <!-- Bold Paint Splatters (Cipratan Cat) on smock -->
+    <circle cx="38" cy="107" r="6" fill="#ec4899" stroke="none"/>
+    <circle cx="46" cy="113" r="3" fill="#ec4899" stroke="none"/>
+    <circle cx="54" cy="109" r="5" fill="#facc15" stroke="none"/>
+    <circle cx="76" cy="111" r="5.5" fill="#22d3ee" stroke="none"/>
+    <circle cx="85" cy="105" r="3" fill="#22d3ee" stroke="none"/>
+    <circle cx="45" cy="99" r="3.5" fill="#34d399" stroke="none"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Wavy artist hair behind ears -->
+  <path d="M36 56 C33 38 45 28 64 28 C83 28 95 38 92 56 C94 64 90 71 84 72 L44 72 C38 71 34 64 36 56 Z" fill="#2e1065" stroke="#0f0b1e" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="6" fill="#d9a176"/>
+    <circle cx="42" cy="59" r="5.5" fill="#e5b085"/>
+    <circle cx="86" cy="59" r="5.5" fill="#e5b085"/>
+    <rect x="42" y="35" width="44" height="46" rx="21" fill="#ebb88f"/>
+  </g>
+
+  <!-- Iconic Baret Ungu (Jaunty Tilted Purple Artist Beret) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Little beret stem -->
+    <path d="M57 17 L61 11" stroke-width="4"/>
+    <!-- Big puffy tilted beret popping top-left -->
+    <path d="M27 36 C25 18 52 12 75 18 C92 22 95 33 88 42 C72 37 46 37 36 44 C30 43 28 40 27 36 Z" fill="#7c3aed"/>
+    <!-- Beret highlight -->
+    <path d="M40 25 Q54 19 69 22" stroke="#a78bfa" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Face details + Cute paint dab on cheek -->
+  <ellipse cx="78" cy="64" rx="4.2" ry="2.5" fill="#ec4899" fill-opacity="0.45"/>
+  <!-- Cute cyan paint splatter on left cheek -->
+  <circle cx="49" cy="64" r="3.8" fill="#22d3ee"/>
+  <circle cx="53.5" cy="67" r="1.8" fill="#facc15"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Creative warm grin -->
+  <path d="M56 68 Q64 74 72 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Kuas (Chunky Paintbrush with Bright Paint Tip) -->
+  <g transform="rotate(22 98 86)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wooden handle -->
+    <path d="M94 84 H103 L101 120 Q98.5 123 96 120 Z" fill="#d97706"/>
+    <!-- Silver ferrule -->
+    <rect x="93" y="75" width="11" height="10" rx="2" fill="#cbd5e1"/>
+    <!-- Paint-dipped bristles -->
+    <path d="M93 75 C91 65 95 57 98.5 53 C102 57 106 65 104 75 Z" fill="#ec4899"/>
+    <path d="M96 63 Q98.5 56 101 63" fill="#facc15" stroke="none"/>
+  </g>
+  <!-- Floating paint droplets near brush tip -->
+  <circle cx="113" cy="56" r="3.2" fill="#22d3ee"/>
+  <circle cx="106" cy="46" r="2.6" fill="#facc15"/>
+</svg>

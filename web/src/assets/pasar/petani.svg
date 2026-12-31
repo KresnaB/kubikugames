@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="petani-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="petani-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#petani-bg)"/>
+
+  <!-- Clipped Earthy Farmer Shirt & Shoulder Towel -->
+  <g clip-path="url(#petani-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#4d7c0f"/>
+    <!-- Open collar -->
+    <path d="M51 83 L64 98 L77 83" fill="#fef3c7"/>
+    <line x1="64" y1="98" x2="64" y2="122" stroke="#0f0b1e" stroke-width="3"/>
+    <!-- Woven red-white towel draped over left shoulder -->
+    <path d="M27 89 C33 85 41 84 47 85 L43 122 H24 Z" fill="#f8fafc"/>
+    <path d="M31 94 H44 M29 104 H44 M27 114 H43" stroke="#ef4444" stroke-width="3.2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Warm Sun-Tanned Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#bd7d4e"/>
+    <circle cx="42" cy="60" r="5.5" fill="#ca8b5b"/>
+    <circle cx="86" cy="60" r="5.5" fill="#ca8b5b"/>
+    <rect x="42" y="39" width="44" height="43" rx="20" fill="#d69766"/>
+    <!-- Caping chin cord -->
+    <path d="M42 54 C42 74 52 84 64 84 C76 84 86 74 86 54" stroke="#78350f" stroke-width="2.8" fill="none"/>
+  </g>
+
+  <!-- Iconic Caping Kerucut Lebar (Huge Wide Woven Conical Bamboo Hat!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Underside shadow rim of wide caping -->
+    <ellipse cx="64" cy="45" rx="55" ry="9" fill="#92400e"/>
+    <!-- Massive wide triangular woven cone -->
+    <path d="M8 45 L64 8 L120 45 Q64 38 8 45 Z" fill="#eab308"/>
+    <!-- Woven bamboo radial ribs & horizontal rings -->
+    <path d="M64 10 L35 42 M64 10 L51 40 M64 10 L77 40 M64 10 L93 42" stroke="#b45309" stroke-width="2.4"/>
+    <path d="M36 27 Q64 23 92 27" stroke="#fef08a" stroke-width="2.6" fill="none"/>
+    <path d="M22 36 Q64 31 106 36" stroke="#b45309" stroke-width="2.4" fill="none"/>
+    <!-- Cone tip knob -->
+    <circle cx="64" cy="8" r="3.8" fill="#92400e" stroke-width="2.6"/>
+  </g>
+
+  <!-- Gentle Warm Farmer Face -->
+  <ellipse cx="50" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <ellipse cx="78" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <!-- Happy warm smiling eyes -->
+  <path d="M50 58 Q55 52 60 58" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M68 58 Q73 52 78 58" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M56 68 Q64 74 72 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Ikat Padi (Golden Bundle of Harvested Rice Stalks on Right!) -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stalk stems -->
+    <path d="M90 120 L95 85 M97 120 L99 82 M104 120 L105 86" stroke="#ca8a04" stroke-width="4"/>
+    <path d="M90 120 L95 85 M97 120 L99 82 M104 120 L105 86" stroke="#0f0b1e" stroke-width="1.8"/>
+    <!-- Drooping golden rice grain panicles -->
+    <ellipse cx="87" cy="80" rx="6" ry="12" transform="rotate(-26 87 80)" fill="#facc15"/>
+    <ellipse cx="99" cy="76" rx="6.5" ry="13" fill="#fde047"/>
+    <ellipse cx="111" cy="82" rx="6" ry="12" transform="rotate(28 111 82)" fill="#facc15"/>
+    <!-- Red ribbon tie binding the rice sheaf -->
+    <rect x="88" y="99" width="19" height="7" rx="3" fill="#dc2626"/>
+  </g>
+</svg>

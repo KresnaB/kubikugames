@@ -1,0 +1,59 @@
+// node test/audio.mjs : cocokkan tabel suara dengan berkas mp3 dan pemanggilnya (butuh ffprobe)
+import assert from 'node:assert'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+const web = new URL('../web/src/', import.meta.url), read = (f) => readFileSync(new URL(f, web), 'utf8')
+const list = (d) => readdirSync(new URL(d, web)).filter((f) => f.endsWith('.svelte')).map((f) => d + f)
+const dur = (u) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fileURLToPath(u)])
+const names = (js, k, re) => [...js.split(`const ${k} = {`)[1].split('\n}')[0].split(k === 'SONGS' ? '}' : '\n}')[0].matchAll(re)]
+
+function check(js, folder, ids, calls, extra = []) {
+  const dir = new URL(folder, web), has = (k) => existsSync(new URL(k + '.mp3', dir))
+  const loops = names(js, 'SONGS', /(\w+): ([\d.]+)/g).map((m) => ['m-' + m[1], +m[2]]).concat(extra)
+  // loop harus muat di berkas berikut bantalan 0,1 dtk di kedua ujung, kalau tidak sambungannya terdengar
+  for (const [k, d] of loops) { const x = dur(new URL(k + '.mp3', dir)) - d; assert(x > 0.19 && x < 0.4, `${k}: sisa ${x}`) }
+  for (const id of ids) assert(loops.some(([k]) => k === 'm-' + id), `lagu ${id}`)
+  const fx = names(js, 'SFX', /(\w+): \[[\d.]+, \d+(?:, (\d))?\]/g).map((m) => [m[1], +(m[2] ?? 1)])
+  const files = fx.flatMap(([k, n]) => (n > 1 ? Array.from({ length: n }, (_, i) => k + (i + 1)) : [k]))
+  for (const f of files) assert(has(f), f)
+  for (const [src, re] of calls) for (const c of src.matchAll(re)) for (const m of c[1].matchAll(/(?:^|[?:] )'(\w+)'/g)) assert(fx.some(([k]) => k === m[1]), `efek ${m[1]}`)
+  for (const f of readdirSync(dir)) if (f.endsWith('.mp3')) assert([...files, ...loops.map(([k]) => k)].includes(f.slice(0, -4)), `tak terpakai: ${f}`)
+  console.log('ok', folder, loops.length, 'loop,', fx.length, 'efek')
+}
+const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
+const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
+assert.equal(games.length, 25)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+// tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
+const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
+const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
+const cat = [...read('lib/catalog.js').split("{ k: 'track'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(1).map((m) => m[1] + m[2])
+assert.deepEqual([...rs].sort(), specs.map((t) => t.id).sort())
+assert.deepEqual(cat.sort(), specs.map((t) => t.id + t.name).sort())
+for (const id of rs) assert(new RegExp(`(^  |, )${id}(,|: \\{)`, 'm').test(read('games/kartThemes.js').split('THEMES = {')[1]), `tema ${id}`)
+const tracks = [...new Set(specs.map((t) => t.song))]
+check(read('games/kartSound.js'), 'assets/kart/audio/', tracks, pages.map((p) => [p, /ksfx\((.*?)\)/g]), [['e1', 4], ['e2', 4], ['e3', 4]])
+// Gelinding Nekat: lagu dipinjam dari Kubiku Kart; tiap papan punya tema dan nomor urut; wasm harus sebaru fisikanya
+const { sidik, tersimpan } = await import('../web/wasm/build.mjs')
+assert.equal(sidik(), tersimpan(), 'gundu.wasm usang: jalankan node web/wasm/build.mjs')
+const pdir = new URL('../src/games/gundu_peta/', import.meta.url), papan = readdirSync(pdir).map((f) => [f, JSON.parse(readFileSync(new URL(f, pdir), 'utf8'))])
+const tema = read('games/gunduTema.js').split('TEMA = {')[1].split('\n}')[0]
+for (const [f, m] of papan) { assert.equal(f, m.id + '.json'); assert(new RegExp(`^  ${m.theme}: `, 'm').test(tema), `tema ${m.theme}`); assert(m.name.length <= 22 && m.desc.length <= 90, `teks ${f}`) }
+for (const [, l] of tema.matchAll(/song: '(\w+)'/g)) assert(tracks.includes(l), `lagu ${l}`)
+for (const t of [1, 2, 3]) assert.deepEqual(papan.filter(([, m]) => m.tier === t).map(([, m]) => m.no).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], `nomor papan tingkat ${t}`)
+const gjs = read('games/gunduSound.js')
+for (const f of readdirSync(new URL('assets/gundu/audio/', web))) if (f.endsWith('.mp3')) assert(new RegExp(`\\b${f.slice(0, -4)}\\b`).test(gjs), `tak terpakai: gundu/${f}`)
+console.log('ok gundu', papan.length, 'papan')
+// Golf Kacau: tiap lubang punya lapangan yang bertema dan tercantum di lobi
+const gdir = new URL('../src/games/golf_peta/', import.meta.url), lubang = readdirSync(gdir).map((f) => [f, JSON.parse(readFileSync(new URL(f, gdir), 'utf8'))])
+const { LAPANGAN } = await import('../web/src/games/golfTema.js')
+const pilih = [...read('lib/catalog.js').split("{ k: 'course'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(2).map((m) => m[1] + m[2])
+assert.deepEqual(pilih, Object.entries(LAPANGAN).map(([k, l]) => k + l.nama))
+for (const [f, m] of lubang) { assert.equal(f, m.id + '.json'); assert(LAPANGAN[m.theme] && m.id.startsWith(m.theme + '-'), `lapangan ${f}`); assert(m.name.length <= 22 && m.desc.length <= 90, `teks ${f}`) }
+for (const k in LAPANGAN) assert.equal(lubang.filter(([, m]) => m.theme === k).length, 10, `jumlah lubang ${k}`)
+assert.equal(new Set(lubang.map(([, m]) => m.name)).size, lubang.length, 'nama lubang kembar')
+console.log('ok golf', lubang.length, 'lubang')
+// Mahyong: dua lagu meja bergantian; efek dipanggil dari mesin (sfx, bunyi, tiba) dan dari halamannya
+const mj = read('games/mahyongEngine.js')
+check(read('games/mahyongSound.js'), 'assets/mahyong/audio/', ['meja1', 'meja2'], [[read('games/Mahyong.svelte'), /msfx\((.*?)\)/g], [mj, /sfx\?\.\((.*?)\)/g], [mj.replace(/(?:bunyi|tiba): ('\w+')/g, 'EF($1)'), /EF\((.*?)\)/g]])

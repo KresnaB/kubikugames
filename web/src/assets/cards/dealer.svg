@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="dealer-skin" x1="90" y1="42" x2="108" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde0c2"/>
+      <stop offset="65%" stop-color="#f2c79b"/>
+      <stop offset="100%" stop-color="#e5ae7a"/>
+    </linearGradient>
+    <linearGradient id="dealer-vest" x1="40" y1="120" x2="148" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="dealer-visor" x1="46" y1="42" x2="146" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="dealer-bowtie" x1="72" y1="126" x2="118" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="dealer-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful Arcade Sparkles -->
+  <path d="M24 44 L26.8 50.2 L33 53 L26.8 55.8 L24 62 L21.2 55.8 L15 53 L21.2 50.2 Z" fill="#facc15"/>
+  <path d="M174 36 L176.2 41 L181 43 L176.2 45 L174 50 L171.8 45 L167 43 L171.8 41 Z" fill="#22d3ee"/>
+  <circle cx="28" cy="112" r="4" fill="#34d399"/>
+
+  <!-- Subtle Ground / Bust Shadow -->
+  <ellipse cx="98" cy="190" rx="68" ry="7.5" fill="#0f0b1e" fill-opacity="0.42"/>
+
+  <!-- Bust / Casino Dealer Torso -->
+  <g>
+    <!-- White Dress Shirt Sleeves & Shoulders -->
+    <path d="M32 186 C32 142 54 126 95 126 C136 126 158 142 158 186 C158 190 152 192 145 192 H45 C38 192 32 190 32 186 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Dark Casino Waistcoat / Vest -->
+    <path d="M49 134 C58 128 74 126 95 126 C116 126 132 128 141 134 L148 192 H42 Z" fill="url(#dealer-vest)" stroke="#0f0b1e" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Crisp White Shirt V-Front -->
+    <path d="M74 127 L95 162 L116 127 Z" fill="#ffffff" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Shirt Collar Flaps -->
+    <path d="M73 126 L86 142 L95 134 L104 142 L117 126" fill="#ffffff" stroke="#0f0b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Vest Lapel Highlights & Gold Buttons -->
+    <path d="M58 148 L56 184" stroke="#64748b" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="95" cy="171" r="4" fill="#fbbf24" stroke="#0f0b1e" stroke-width="2.4"/>
+    <circle cx="95" cy="183" r="4" fill="#fbbf24" stroke="#0f0b1e" stroke-width="2.4"/>
+    <!-- Red Pocket Square Accent -->
+    <path d="M114 166 L122 157 L129 166 Z" fill="#e11d48" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+    <line x1="112" y1="166" x2="132" y2="166" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Cheerful Red Bow Tie -->
+    <g transform="translate(95 137)">
+      <path d="M-4 0 L-22 -11 C-25 -12 -26 12 -22 11 L-4 0 Z" fill="url(#dealer-bowtie)" stroke="#0f0b1e" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M4 0 L22 -11 C25 -12 26 12 22 11 L4 0 Z" fill="url(#dealer-bowtie)" stroke="#0f0b1e" stroke-width="4.2" stroke-linejoin="round"/>
+      <rect x="-6.5" y="-6.5" width="13" height="13" rx="4.5" fill="#fb7185" stroke="#0f0b1e" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Neck -->
+  <rect x="82" y="108" width="26" height="22" rx="8" fill="#e5ae7a" stroke="#0f0b1e" stroke-width="5"/>
+
+  <!-- Head & Hair -->
+  <g>
+    <!-- Cute Rounded Ears -->
+    <circle cx="51" cy="84" r="10" fill="url(#dealer-skin)" stroke="#0f0b1e" stroke-width="5"/>
+    <circle cx="139" cy="84" r="10" fill="url(#dealer-skin)" stroke="#0f0b1e" stroke-width="5"/>
+
+    <!-- Cartoon Hair Crown (above visor) -->
+    <path d="M53 68 C52 34 70 20 95 20 C120 20 138 34 137 68 Z" fill="#2d2346" stroke="#0f0b1e" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Playful Hair Shine & Tuft -->
+    <path d="M74 30 Q94 23 114 31" stroke="#6366f1" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Friendly Rounded Cartoon Face -->
+    <rect x="55" y="48" width="80" height="72" rx="32" fill="url(#dealer-skin)" stroke="#0f0b1e" stroke-width="5.5"/>
+
+    <!-- Side Hair Sideburns -->
+    <path d="M55 72 C55 62 60 58 65 58 L62 76 Z" fill="#2d2346"/>
+    <path d="M135 72 C135 62 130 58 125 58 L128 76 Z" fill="#2d2346"/>
+
+    <!-- Warm Rosy Cheeks -->
+    <ellipse cx="69" cy="95" rx="7" ry="4.5" fill="#fb7185" fill-opacity="0.48"/>
+    <ellipse cx="121" cy="95" rx="7" ry="4.5" fill="#fb7185" fill-opacity="0.48"/>
+
+    <!-- Friendly Bright Cartoon Eyes -->
+    <circle cx="79" cy="84" r="6.2" fill="#0f0b1e"/>
+    <circle cx="81.2" cy="81.8" r="2.2" fill="#ffffff"/>
+    <circle cx="111" cy="84" r="6.2" fill="#0f0b1e"/>
+    <circle cx="113.2" cy="81.8" r="2.2" fill="#ffffff"/>
+
+    <!-- Cheerful Eyebrows -->
+    <path d="M71 73 Q79 69 86 73" stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M104 73 Q111 69 119 73" stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- Welcoming Confident Dealer Smile -->
+    <path d="M82 99 Q95 110 108 99" stroke="#0f0b1e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M86 101 Q95 107 104 101" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iconic Green Casino Dealer Visor -->
+  <g>
+    <!-- Crisp White Visor Headband -->
+    <path d="M51 58 C60 44 130 44 139 58 L139 67 C128 57 62 57 51 67 Z" fill="#ffffff" stroke="#0f0b1e" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Green Glossy Visor Brim (bold translucent casino peak) -->
+    <path d="M40 62 C58 49 132 49 150 62 C155 67 149 79 136 77 C118 69 72 69 54 77 C41 79 35 67 40 62 Z" fill="url(#dealer-visor)" fill-opacity="0.9" stroke="#0f0b1e" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Visor Glossy Highlight -->
+    <path d="M56 61 Q95 54 132 61" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M62 67 Q76 64 90 65" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Gold Visor Center Button -->
+    <circle cx="95" cy="50" r="4.5" fill="#fbbf24" stroke="#0f0b1e" stroke-width="2.6"/>
+  </g>
+
+  <!-- Dealer's Hand Holding Up a Playing Card (Right Side) -->
+  <g transform="translate(165 125) rotate(14)">
+    <!-- Playing Card -->
+    <rect x="-24" y="-34" width="48" height="68" rx="9" fill="#0f0b1e" fill-opacity="0.24" transform="translate(2 4)"/>
+    <rect x="-24" y="-34" width="48" height="68" rx="9" fill="url(#dealer-card)" stroke="#0f0b1e" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Corner A -->
+    <path d="M-16 -17 L-12.5 -26 L-9 -17 M-15 -20 H-10" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Big Center Red Heart -->
+    <path d="M0 -4 C0 -14 14 -14 14 -3 C14 7 0 16 0 16 C0 16 -14 7 -14 -3 C-14 -14 0 -14 0 -4 Z" fill="#e11d48" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-7 -5 C-7 -8 -4 -9 -2.5 -7" stroke="#fecdd3" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Cartoon Hand Holding the Card Bottom -->
+  <g stroke="#0f0b1e" stroke-width="5" stroke-linejoin="round">
+    <!-- White cuff -->
+    <rect x="136" y="156" width="24" height="16" rx="6" transform="rotate(-14 148 164)" fill="#ffffff"/>
+    <!-- Warm cartoon hand/thumb -->
+    <circle cx="152" cy="154" r="13.5" fill="url(#dealer-skin)"/>
+    <ellipse cx="143" cy="147" rx="6.5" ry="5" transform="rotate(-24 143 147)" fill="url(#dealer-skin)"/>
+  </g>
+</svg>

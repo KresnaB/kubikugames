@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Long thin diagonal handle running from bottom-left socket end to top-right -->
+  <path d="M27 48 L93 9" stroke="currentColor" stroke-width="6.8" stroke-linecap="round"/>
+  <!-- Socket collar at handle end -->
+  <rect x="28.5" y="37" width="13" height="12.5" rx="2.8" transform="rotate(-31 35 43.25)" fill="currentColor"/>
+  <!-- Short neck connecting handle socket to top edge of blade -->
+  <path d="M31.5 48.5 H38.5 L40.5 63.5 H29.5 Z" fill="currentColor"/>
+  <!-- Wide 2:1 landscape trapezoid cangkul blade hanging down, wider at bottom cutting edge -->
+  <path d="M12 65.5 C12 63.5 13.6 62 15.6 62 H54.4 C56.4 62 58 63.5 58 65.5 L65 84.5 C65.6 86.7 63.9 88.5 61.6 88.5 H8.4 C6.1 88.5 4.4 86.7 5 84.5 Z" fill="currentColor"/>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="balon-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="balon-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#balon-bg)"/>
+
+  <!-- Balloon strings in background -->
+  <g clip-path="url(#balon-clip)" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round">
+    <path d="M23 50 Q30 78 44 100"/>
+    <path d="M105 46 Q98 76 84 100"/>
+    <path d="M35 30 Q40 66 46 100"/>
+    <path d="M95 30 Q90 66 84 100"/>
+  </g>
+
+  <!-- Clipped Sky-Blue Shirt -->
+  <g clip-path="url(#balon-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 124 C20 94 38 84 64 84 C90 84 108 94 110 124 Z" fill="#0ea5e9"/>
+    <!-- Bright yellow collar & stripe -->
+    <path d="M51 84 Q64 96 77 84" fill="#facc15"/>
+    <path d="M24 108 H104" stroke="#38bdf8" stroke-width="5"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Iconic Balon-Balon Warna di Belakang (4 Glossy Balloons Framing the Portrait!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-left magenta balloon -->
+    <ellipse cx="26" cy="36" rx="14" ry="17" transform="rotate(-14 26 36)" fill="#ec4899"/>
+    <path d="M21 29 Q23 24 27 24" stroke="#f8fafc" stroke-width="2.6" fill="none"/>
+    <!-- Mid-left green balloon -->
+    <ellipse cx="19" cy="60" rx="13" ry="16" transform="rotate(-8 19 60)" fill="#22c55e"/>
+    <path d="M15 54 Q17 49 20 49" stroke="#f8fafc" stroke-width="2.5" fill="none"/>
+    <!-- Top-right red balloon -->
+    <ellipse cx="102" cy="35" rx="14" ry="17" transform="rotate(14 102 35)" fill="#ef4444"/>
+    <path d="M97 27 Q100 23 104 24" stroke="#f8fafc" stroke-width="2.6" fill="none"/>
+    <!-- Mid-right purple balloon -->
+    <ellipse cx="109" cy="59" rx="13" ry="16" transform="rotate(8 109 59)" fill="#a855f7"/>
+    <path d="M105 53 Q107 48 110 49" stroke="#f8fafc" stroke-width="2.5" fill="none"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="76" width="14" height="12" rx="5" fill="#cc8f5e"/>
+    <circle cx="42" cy="60" r="5.5" fill="#dda06d"/>
+    <circle cx="86" cy="60" r="5.5" fill="#dda06d"/>
+    <rect x="42" y="38" width="44" height="44" rx="20" fill="#e5aa78"/>
+  </g>
+
+  <!-- Iconic Topi Pet Kuning (Bright Yellow Baseball/Newsboy Cap) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Yellow cap crown -->
+    <path d="M39 44 C39 23 89 23 89 44 Z" fill="#facc15"/>
+    <!-- Top button -->
+    <circle cx="64" cy="24" r="3.5" fill="#f97316" stroke-width="2.5"/>
+    <!-- White front panel accent -->
+    <path d="M53 42 C53 31 75 31 75 42 Z" fill="#fef9c3" stroke-width="2.5"/>
+    <!-- Wide curved yellow cap visor/brim -->
+    <path d="M35 45 Q64 36 95 45 Q66 53 35 45 Z" fill="#eab308"/>
+  </g>
+
+  <!-- Cheerful Face -->
+  <ellipse cx="50" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="58" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="56.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="58" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="56.8" r="1.2" fill="#f8fafc"/>
+  <!-- Big happy grin -->
+  <path d="M56 68 Q64 76 72 68 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="cukur-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="cukur-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#cukur-bg)"/>
+
+  <!-- Clipped Crisp White Barbershop Jacket & Iconic Sisir di Saku (Comb in Pocket!) -->
+  <g clip-path="url(#cukur-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp white barber smock/coat -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#f8fafc"/>
+    <!-- Clean Barbershop Red & Blue V-neck Trim -->
+    <path d="M51 84 L64 98 L77 84" fill="#1e293b"/>
+    <path d="M48 85 L64 102 L80 85" stroke="#ef4444" stroke-width="4" fill="none"/>
+    <!-- Iconic Sisir di Saku (Bold Blue Comb Sticking High Out of Left Chest Pocket!) -->
+    <g transform="rotate(-14 39 102)">
+      <rect x="33" y="81" width="13" height="28" rx="3" fill="#2563eb" stroke="#0f0b1e" stroke-width="2.8"/>
+      <!-- Bold crisp comb teeth -->
+      <line x1="40" y1="86" x2="46" y2="86" stroke="#f8fafc" stroke-width="2.2"/>
+      <line x1="40" y1="91" x2="46" y2="91" stroke="#f8fafc" stroke-width="2.2"/>
+      <line x1="40" y1="96" x2="46" y2="96" stroke="#f8fafc" stroke-width="2.2"/>
+      <line x1="40" y1="101" x2="46" y2="101" stroke="#f8fafc" stroke-width="2.2"/>
+    </g>
+    <!-- Breast pocket covering lower part of comb -->
+    <rect x="29" y="103" width="22" height="16" rx="3" fill="#e2e8f0" stroke="#0f0b1e" stroke-width="3"/>
+    <line x1="32" y1="108" x2="48" y2="108" stroke="#ef4444" stroke-width="2.6"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#cf9363"/>
+    <circle cx="42" cy="59" r="5.5" fill="#dda272"/>
+    <circle cx="86" cy="59" r="5.5" fill="#dda272"/>
+    <rect x="42" y="34" width="44" height="47" rx="20" fill="#e5ad7e"/>
+  </g>
+
+  <!-- Iconic Rambut Klimis (Ultra-Slick Glossy Side-Parted Pomaded Hair!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 52 C38 28 49 20 67 20 C84 20 91 31 88 52 C84 42 78 39 71 39 C61 39 54 35 50 32 C46 37 42 42 40 52 Z" fill="#0f172a"/>
+    <!-- Sharp crisp side-part line -->
+    <line x1="49" y1="26" x2="53" y2="33" stroke="#f8fafc" stroke-width="2.4"/>
+    <!-- Glossy pomade specular shine streak -->
+    <path d="M58 26 Q71 24 80 31" stroke="#38bdf8" stroke-width="3.2" fill="none"/>
+  </g>
+
+  <!-- Charismatic Friendly Barber Face -->
+  <ellipse cx="49" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <ellipse cx="79" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 78 50" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M56 68 Q64 75 72 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Gunting (Big Open Silver Barber Scissors held up on right!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper silver blade -->
+    <path d="M98 92 L117 64 L108 61 L93 88 Z" fill="#e2e8f0"/>
+    <!-- Lower silver blade -->
+    <path d="M98 92 L85 60 L94 63 L103 88 Z" fill="#cbd5e1"/>
+    <!-- Center pivot screw -->
+    <circle cx="98" cy="90" r="3.2" fill="#facc15" stroke-width="2.2"/>
+    <!-- Red finger handle rings -->
+    <circle cx="91" cy="105" r="7.5" fill="none" stroke="#0f0b1e" stroke-width="5.5"/>
+    <circle cx="91" cy="105" r="7.5" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+    <circle cx="107" cy="103" r="7.5" fill="none" stroke="#0f0b1e" stroke-width="5.5"/>
+    <circle cx="107" cy="103" r="7.5" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+  </g>
+</svg>

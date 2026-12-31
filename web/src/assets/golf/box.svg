@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="gf-box-gold" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="gf-box-face" x1="8" y1="6" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <linearGradient id="gf-box-rim" x1="6" y1="36" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6b21a8"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floating slightly tilted mystery power-up cube -->
+  <g transform="translate(24 24) rotate(-5)">
+    <!-- 3D bottom depth rim -->
+    <rect x="-19.5" y="-14" width="39" height="36" rx="8.5" fill="url(#gf-box-rim)" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Main golden outer casing -->
+    <rect x="-19.5" y="-20" width="39" height="36.5" rx="8.5" fill="url(#gf-box-gold)" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Inner purple mystery panel -->
+    <rect x="-14.5" y="-15" width="29" height="26.5" rx="5.2" fill="url(#gf-box-face)" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Diagonal glossy sheen -->
+    <path d="M-12 -11 L-1 -12.5 L-12 -1.5 Z" fill="#ffffff" fill-opacity="0.28"/>
+    <path d="M-12 5 L8 -12.5 L12 -12.5 L-12 9 Z" fill="#ffffff" fill-opacity="0.14"/>
+
+    <!-- Corner gold studs -->
+    <circle cx="-16.5" cy="-16.8" r="1.4" fill="#fef9c3"/>
+    <circle cx="16.5" cy="-16.8" r="1.4" fill="#fef9c3"/>
+    <circle cx="-16.5" cy="13.2" r="1.4" fill="#ca8a04"/>
+    <circle cx="16.5" cy="13.2" r="1.4" fill="#ca8a04"/>
+
+    <!-- Big bold white "?" vector mark (shadow + outline + white fill) -->
+    <path d="M-5.2 -6.5 C-5.2 -10.5 -2.2 -12.4 1.2 -12.4 C4.8 -12.4 7.4 -10.3 7.4 -7.1 C7.4 -4.4 5.6 -2.9 3.4 -1.8 C1.6 -0.9 1.1 0.1 1.1 1.8" stroke="#0f0b1e" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/>
+    <circle cx="1.1" cy="8.2" r="3.6" fill="#0f0b1e"/>
+
+    <path d="M-5.2 -6.5 C-5.2 -10.5 -2.2 -12.4 1.2 -12.4 C4.8 -12.4 7.4 -10.3 7.4 -7.1 C7.4 -4.4 5.6 -2.9 3.4 -1.8 C1.6 -0.9 1.1 0.1 1.1 1.8" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1.1" cy="7.6" r="2.3" fill="#ffffff"/>
+  </g>
+
+  <!-- Crisp corner sparkle -->
+  <path d="M41.5 5.5 L42.5 8 L45 9 L42.5 10 L41.5 12.5 L40.5 10 L38 9 L40.5 8 Z" fill="#fef08a"/>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="guru-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="guru-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f1e5"/>
+      <stop offset="100%" stop-color="#dfd0b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#guru-bg)"/>
+
+  <!-- Clipped Iconic Blazer Hijau Tua (Dark Forest-Green Teacher Blazer) -->
+  <g clip-path="url(#guru-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Dark forest-green tailored blazer -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#166534"/>
+    <!-- Soft cream collared blouse V -->
+    <path d="M48 83 L64 114 L80 83 Z" fill="#fef3c7"/>
+    <!-- Neat blazer lapels -->
+    <path d="M41 84 L55 110 L61 104 L49 83 Z" fill="#14532d"/>
+    <path d="M87 84 L73 110 L67 104 L79 83 Z" fill="#14532d"/>
+    <!-- Gold brooch pin on lapel -->
+    <circle cx="48" cy="100" r="3.4" fill="#facc15" stroke-width="2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Iconic Rambut Disanggul Rapi (Sleek Neat Dark Hair Bun on Top!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="64" cy="19" r="12.5" fill="#1c1917"/>
+    <!-- Neat gold hairband / ribbon around bun -->
+    <path d="M52 24 Q64 19 76 24" stroke="#facc15" stroke-width="3.5" fill="none"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d69c70"/>
+    <circle cx="42" cy="58" r="5.5" fill="#e2aa7e"/>
+    <circle cx="86" cy="58" r="5.5" fill="#e2aa7e"/>
+    <rect x="42" y="34" width="44" height="46" rx="21" fill="#eab68b"/>
+    <!-- Smooth neatly parted dark hair -->
+    <path d="M40 52 C39 27 89 27 88 52 C80 41 72 37 64 41 C56 37 48 41 40 52 Z" fill="#1c1917"/>
+  </g>
+
+  <!-- Warm Kind Teacher Face & Stylish Glasses (Kacamata) -->
+  <ellipse cx="50" cy="65" rx="4.2" ry="2.5" fill="#ec4899" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="65" rx="4.2" ry="2.5" fill="#ec4899" fill-opacity="0.45"/>
+  <circle cx="54" cy="56" r="3.2" fill="#0f0b1e"/>
+  <circle cx="55.1" cy="54.9" r="1.1" fill="#f8fafc"/>
+  <circle cx="74" cy="56" r="3.2" fill="#0f0b1e"/>
+  <circle cx="75.1" cy="54.9" r="1.1" fill="#f8fafc"/>
+  <path d="M49 47 Q54 44 59 47" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M69 47 Q74 44 79 47" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Cat-eye / Oval Maroon-Trimmed Teacher Glasses -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="53.5" cy="56" rx="9" ry="7" fill="#e0f2fe" fill-opacity="0.38"/>
+    <ellipse cx="74.5" cy="56" rx="9" ry="7" fill="#e0f2fe" fill-opacity="0.38"/>
+    <path d="M62.5 55 Q64 53 65.5 55"/>
+    <path d="M42 52 L46 53 M86 52 L82 53" stroke="#9f1239" stroke-width="3"/>
+  </g>
+
+  <!-- Gentle encouraging smile -->
+  <path d="M57 68 Q64 74 71 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Buku Pelajaran (Chunky Hardcover Textbook Held Front-Right!) -->
+  <g transform="rotate(-10 96 98)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp white page edge block -->
+    <rect x="77" y="80" width="36" height="39" rx="4" fill="#f8fafc"/>
+    <!-- Burgundy-red hardcover front -->
+    <rect x="74" y="77" width="34" height="39" rx="4" fill="#be123c"/>
+    <!-- Book spine stripe -->
+    <line x1="81" y1="78" x2="81" y2="115" stroke="#881337" stroke-width="3.5"/>
+    <!-- Gold cover emblem & lines -->
+    <rect x="86" y="85" width="16" height="7" rx="2" fill="#facc15" stroke-width="2"/>
+    <line x1="88" y1="99" x2="100" y2="99" stroke="#fecdd3" stroke-width="2.6"/>
+    <!-- Bookmark ribbon hanging below -->
+    <path d="M93 116 V125 L97 122 L101 125 V116 Z" fill="#facc15" stroke-width="2.2"/>
+  </g>
+</svg>

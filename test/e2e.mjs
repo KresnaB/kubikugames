@@ -1,0 +1,804 @@
+// Uji ujung-ke-ujung: beberapa klien WebSocket memainkan keempat game.
+// Pakai: jalankan server (ADDR=127.0.0.1:8080), lalu `node test/e2e.mjs [http://127.0.0.1:8080]`
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const BASE = process.argv[2] || 'http://127.0.0.1:8080'
+const WS = BASE.replace(/^http/, 'ws')
+const seed = JSON.parse(readFileSync(new URL('../seed.json', import.meta.url)))
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const tok = () => crypto.randomUUID()
+
+function client(code, name, token = tok(), pin = '') {
+  const c = { name, token, st: null, evs: [], kicked: false, open: false, autoReady: true, readyAt: 0 }
+  const waiters = new Set()
+  const check = () => waiters.forEach((w) => w())
+  c.connect = () => new Promise((res, rej) => {
+    const q = new URLSearchParams({ token, name, avatar: '🤖', pin })
+    c.ws = new WebSocket(`${WS}/ws/${code}?${q}`)
+    c.ws.onopen = () => { c.open = true; res() }
+    c.ws.onerror = () => rej(new Error('ws gagal: ' + name))
+    c.ws.onclose = () => { c.open = false; check() }
+    c.ws.onmessage = (e) => {
+      const m = JSON.parse(e.data)
+      if (m.t === 'state') {
+        c.st = m
+        // klien uji otomatis menekan Siap di ruang tunggu dan setelah game selesai (bukan host)
+        const want = (m.view === null || m.view.phase === 'over') && m.host !== m.me
+        if (c.autoReady && want && !m.ready.includes(m.me)) c.ws.send(JSON.stringify({ t: 'ready', on: true }))
+      }
+      else if (m.t === 'ev') c.evs.push(m)
+      else if (m.t === 'kicked') c.kicked = true
+      else if (m.t === 'error') { c.evs.push(m); if (process.env.DEBUG) console.log('   [error ' + name + ']', m.msg) }
+      check()
+    }
+  })
+  c.send = (o) => c.ws.send(JSON.stringify(o))
+  c.act = (o) => c.send({ t: 'act', ...o })
+  c.v = () => c.st?.view
+  c.until = (pred, what, ms = 15000) => new Promise((res, rej) => {
+    const t = setTimeout(() => { waiters.delete(w); rej(new Error(`timeout: ${name} menunggu ${what}`)) }, ms)
+    const w = () => { let r; try { r = pred(c) } catch {} if (r) { clearTimeout(t); waiters.delete(w); res(r) } }
+    waiters.add(w); w()
+  })
+  c.ev = (k, pred = () => true, ms) => c.until(() => c.evs.find((e) => e.k === k && pred(e)), `event ${k}`, ms)
+  c.close = () => c.ws.close()
+  return c
+}
+const byId = (cs, id) => cs.find((c) => c.st.me === id)
+// host mulai setelah semua pemain online (selain host) menekan Siap
+async function start(h) {
+  await sleep(200) // tunggu siaran pick/settings (ganti game mereset status siap)
+  await h.until((c) => c.st.players.filter((p) => p.on && !p.bot && p.id !== c.st.host).every((p) => c.st.ready.includes(p.id)), 'semua pemain siap')
+  h.send({ t: 'start' })
+}
+const ok = (m) => console.log('  ✔', m)
+
+// ---------- party ----------
+const { code } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+assert.match(code, /^[A-HJKMNP-Z2-9]{6}$/)
+assert.equal((await fetch(`${BASE}/api/party/${code.toLowerCase()}`).then((r) => r.json())).ok, true)
+assert.equal((await fetch(`${BASE}/api/party/ZZZZZ2`).then((r) => r.json())).ok, false)
+const codes = new Set(await Promise.all(Array.from({ length: 15 }, () => fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json()).then((r) => r.code))))
+assert.equal(codes.size, 15)
+ok(`party ${code} dibuat, 15 kode lain unik`)
+
+const A = client(code, 'Ani'), B = client(code, 'Budi')
+await A.connect(); await B.connect()
+await A.until((c) => c.st?.players.length === 2, '2 pemain')
+assert.equal(A.st.host, A.st.me)
+ok('2 pemain gabung, pembuat pertama jadi host')
+
+// pemain non-host tidak boleh mulai
+B.send({ t: 'start' }); await sleep(200); assert.equal(A.st.view, null)
+
+// ruang tunggu: host tidak bisa mulai sebelum semua pemain menekan Siap
+B.autoReady = false
+B.send({ t: 'ready', on: false })
+await A.until((c) => !c.st.ready.includes(B.st.me), 'B belum siap')
+A.send({ t: 'pick', game: 'dor' })
+A.send({ t: 'settings', s: { lives: 2, turn: 3, fails: 1 } })
+A.send({ t: 'start' })
+await A.until((c) => c.evs.some((e) => e.t === 'error' && e.msg.includes('Menunggu pemain siap')), 'mulai ditolak')
+assert.equal(A.st.view, null)
+B.send({ t: 'ready', on: true })
+await A.until((c) => c.st.ready.includes(B.st.me), 'B siap')
+B.autoReady = true
+ok('ruang tunggu: game baru bisa dimulai setelah semua pemain menekan Siap')
+
+// ---------- Jawab atau Dor! ----------
+console.log('Jawab atau Dor!')
+await start(A)
+await A.until((c) => c.v()?.phase === 'turn', 'fase giliran')
+let v = A.v()
+const topic = seed.topics.find((t) => t.title === v.topic)
+const first = (a) => (typeof a === 'string' ? a : a[0])
+const cur = byId([A, B], v.cur)
+cur.act({ a: 'answer', text: 'qwertyuiop' })
+await cur.ev('wrong')
+// jawaban benar tapi typo: tukar 2 huruf di tengah jawaban yang panjangnya >= 8, kalau ada
+const long = topic.answers.map(first).find((s) => s.replace(/[^a-z0-9]/gi, '').length >= 8)
+const typo = long ? long.slice(0, 3) + long[4] + long[3] + long.slice(5) : first(topic.answers[0])
+cur.act({ a: 'answer', text: typo })
+const okEv = await cur.ev('ok')
+ok(`"${typo}" diterima sebagai "${okEv.text}" (topik: ${v.topic})`)
+cur.act({ a: 'answer', text: typo }) // bukan gilirannya lagi -> diabaikan
+await A.until((c) => c.v().cur !== cur.st.me, 'giliran pindah')
+// pemain berikutnya diam -> DOR
+const victim = A.v().cur
+const dor = await A.ev('dor', (e) => e.target === victim, 8000)
+assert.equal(dor.lives, 1)
+ok('waktu habis -> DOR, nyawa berkurang 1')
+await A.until((c) => c.v().topic_no === 2, 'ganti topik setelah 1 gagal', 8000)
+ok('topik berganti setelah gagal (fails=1)')
+
+// reconnect ke kursi yang sama
+const bId = B.st.me
+B.close()
+await A.until((c) => !c.st.players.find((p) => p.id === bId).on, 'B offline')
+const B2 = client(code, 'Budi', B.token)
+await B2.connect()
+await B2.until((c) => c.st?.me === bId && c.v(), 'B kembali')
+ok('reconnect dengan token yang sama = kursi & id yang sama')
+
+await A.until((c) => c.v().phase === 'over', 'game selesai', 40000)
+await A.until((c) => c.st.last_game, 'hasil tersimpan')
+assert.ok(A.st.players.some((p) => p.score > 0))
+ok(`game selesai, pemenang ${A.v().winner}, hasil tersimpan (#${A.st.last_game})`)
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'kembali ke lobby')
+
+// ---------- Tebak Coretan ----------
+console.log('Tebak Coretan')
+A.send({ t: 'pick', game: 'guess' })
+A.send({ t: 'settings', s: { rounds: 1, draw: 30 } })
+await start(A)
+await A.until((c) => c.v()?.phase === 'pick', 'fase pilih')
+await B2.until((c) => c.v()?.phase === 'pick', 'fase pilih (B)')
+const P = [A, B2]
+const drawer = byId(P, A.v().drawer), guesser = P.find((c) => c !== drawer)
+assert.equal(drawer.v().choices.length, 3)
+assert.equal(guesser.v().choices.length, 0)
+drawer.act({ a: 'pick', i: 1 })
+await guesser.until((c) => c.v().phase === 'draw', 'fase gambar')
+await drawer.until((c) => c.v().phase === 'draw' && c.v().word, 'kata pelukis')
+const word = drawer.v().word
+assert.equal(guesser.v().word, null)
+assert.ok(!JSON.stringify(guesser.st).includes(`"${word}"`), 'kata bocor ke penebak!')
+ok(`penebak tidak menerima kata "${word}" (mask: ${guesser.v().mask})`)
+drawer.act({ a: 'stroke', s: { id: 1, c: '#000', w: 10, p: [0.1, 0.1, 0.5, 0.5] } })
+await guesser.ev('stroke')
+guesser.act({ a: 'guess', text: 'zzzzzz' })
+await drawer.ev('guess', (e) => e.text === 'zzzzzz')
+// typo 1 huruf: hanya dapat petunjuk "hampir", tidak dihitung benar (toleransi typo khusus Dor)
+const typoGuess = word.slice(0, -1) + (word.endsWith('x') ? 'y' : 'x')
+guesser.act({ a: 'guess', text: typoGuess })
+await guesser.ev('close', (e) => e.text === typoGuess)
+await sleep(150)
+assert.ok(!guesser.v().guessed.includes(guesser.st.me), 'typo tidak boleh dianggap benar')
+ok(`tebakan typo "${typoGuess}" ditolak (cuma petunjuk "hampir")`)
+guesser.act({ a: 'guess', text: word.toUpperCase() })
+await guesser.ev('got')
+await A.until((c) => c.v().phase === 'reveal', 'reveal')
+ok('coretan tersiar, tebakan benar -> giliran selesai')
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Bisik Gambar ----------
+console.log('Bisik Gambar')
+const C = client(code, 'Citra')
+await C.connect()
+const P3 = [A, B2, C]
+await A.until((c) => c.st.players.filter((p) => p.on).length === 3, '3 online')
+A.send({ t: 'pick', game: 'chain' })
+await start(A)
+await Promise.all(P3.map((c) => c.until((c) => c.v()?.phase === 'write', 'tulis')))
+P3.forEach((c, i) => c.act({ a: 'submit', data: `kalimat ${i}` }))
+await Promise.all(P3.map((c) => c.until((c) => c.v()?.phase === 'draw', 'gambar')))
+const prompts = P3.map((c) => c.v().prompt.data)
+assert.equal(new Set(prompts).size, 3)
+P3.forEach((c, i) => assert.notEqual(prompts[i], `kalimat ${i}`))
+ok('tiap pemain hanya melihat kalimat orang lain')
+const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+P3.forEach((c) => c.act({ a: 'submit', data: png }))
+await Promise.all(P3.map((c) => c.until((c) => c.v()?.phase === 'guess', 'tebak')))
+assert.ok(C.v().prompt.img)
+P3.forEach((c, i) => c.act({ a: 'submit', data: `tebakan ${i}` }))
+await A.until((c) => c.v()?.phase === 'reveal', 'reveal')
+B2.act({ a: 'next' }); await sleep(150); assert.equal(A.v().entries.length, 1, 'non-host tidak boleh membuka')
+for (let i = 0; i < 9; i++) { A.act({ a: 'next' }); await sleep(60) }
+await A.until((c) => c.v().phase === 'over' && c.st.last_game, 'album')
+const album = await fetch(`${BASE}/api/party/${code}/game/${A.st.last_game}`).then((r) => r.json())
+assert.equal(album.album.books.length, 3)
+assert.ok(album.album.books.every((b) => b.length === 3 && b[1].img))
+assert.equal((await fetch(`${BASE}/api/party/ZZZZZ2/game/${A.st.last_game}`)).status, 404)
+ok('album 3 buku x 3 halaman tersimpan, hanya bisa dibuka lewat party-nya')
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Siapa Penyusup ----------
+console.log('Siapa Penyusup')
+const D = client(code, 'Dodi')
+await D.connect()
+const P4 = [A, B2, C, D]
+await A.until((c) => c.st.players.filter((p) => p.on).length === 4, '4 online')
+A.send({ t: 'pick', game: 'impostor' })
+await start(A)
+await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'clue', 'petunjuk')))
+const words = P4.map((c) => c.v().word)
+const imp = P4.find((c) => words.filter((w) => w === c.v().word).length === 1)
+assert.ok(imp && new Set(words).size === 2, 'harus tepat 1 penyusup')
+assert.equal(A.v().imp, null)
+ok(`tepat satu pemain dapat kata berbeda (${imp.name})`)
+for (let i = 0; i < 4; i++) {
+  const c = byId(P4, A.v().cur)
+  c.act({ a: 'clue', text: `petunjuk-${c.name}` })
+  await A.until((x) => x.v().clues.length === i + 1, 'petunjuk masuk')
+}
+await A.until((c) => c.v().phase === 'vote', 'voting')
+P4.forEach((c) => c.act({ a: 'vote', id: c === imp ? null : imp.st.me }))
+await A.until((c) => c.v().phase === 'result', 'hasil vote')
+assert.equal(A.v().last_out, imp.st.me)
+assert.equal(A.v().last_was_imp, true)
+await A.until((c) => c.v().phase === 'over', 'selesai', 10000)
+assert.equal(A.v().imp_won, false)
+ok('penyusup tertangkap, warga menang')
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Cerita Berantai ----------
+console.log('Cerita Berantai')
+A.send({ t: 'pick', game: 'story' })
+await start(A)
+for (let r = 0; r < 4; r++) {
+  await Promise.all(P4.map((c) => c.until((c) => c.v()?.round === r + 1 && !c.v().submitted, `ronde ${r + 1}`)))
+  if (r === 0) assert.equal(A.v().phase, 'start')
+  else {
+    assert.equal(A.v().phase, 'continue')
+    assert.ok(P4.every((c, i) => !c.v().prompt.data.startsWith(`${c.name}-r${r - 1}`)), 'harus melihat kalimat orang lain')
+  }
+  P4.forEach((c) => c.act({ a: 'submit', data: `${c.name}-r${r} kalimat` }))
+}
+await A.until((c) => c.v()?.phase === 'reveal', 'reveal cerita')
+for (let i = 0; i < 16; i++) { A.act({ a: 'next' }); await sleep(40) }
+await A.until((c) => c.v().phase === 'over' && c.st.last_game, 'cerita selesai')
+const stories = (await fetch(`${BASE}/api/party/${code}/game/${A.st.last_game}`).then((r) => r.json())).album.books
+assert.ok(stories.length === 4 && stories.every((b) => b.length === 4 && b.every((e) => !e.img)))
+ok('4 cerita x 4 kalimat, tiap pemain hanya melihat kalimat terakhir')
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Bual-bualan ----------
+console.log('Bual-bualan')
+A.send({ t: 'pick', game: 'bluff' })
+A.send({ t: 'settings', s: { rounds: 1 } })
+await start(A)
+await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'write', 'tulis bualan')))
+const real = seed.bluffs.find((b) => b[0] === A.v().question)[1]
+assert.equal(A.v().answer, null)
+B2.act({ a: 'fake', text: real.toUpperCase() })
+await B2.ev('too_real')
+ok(`jawaban asli ("${real}") ditolak sebagai bualan`)
+P4.forEach((c) => c.act({ a: 'fake', text: `palsu ${c.name}` }))
+await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'vote', 'vote')))
+assert.equal(A.v().options.length, 5)
+assert.ok(A.v().options.every((o) => o.real === undefined), 'jawaban asli tidak boleh ditandai saat voting')
+const opt = (c, t) => c.v().options.findIndex((o) => o.text === t)
+A.act({ a: 'pick', i: opt(A, `palsu Ani`) }) // bualan sendiri -> ditolak
+await sleep(150); assert.equal(A.v().my_pick, null)
+A.act({ a: 'pick', i: opt(A, real) })
+;[B2, C, D].forEach((c) => c.act({ a: 'pick', i: opt(c, 'palsu Ani') }))
+await A.until((c) => c.v().phase === 'reveal', 'reveal')
+assert.equal(A.v().players.find((p) => p.id === A.st.me).gained, 5)
+ok('tebak benar +2, 3 orang tertipu +3 = 5 poin')
+await A.until((c) => c.v().phase === 'over', 'bual selesai', 22000)
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// main lagi: setelah game selesai, game yang sama baru dimulai lagi setelah semua pemain menekan Siap
+console.log('Main lagi')
+const bualSatu = async () => {
+  await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'write', 'tulis bualan')))
+  P4.forEach((c) => c.act({ a: 'fake', text: `bual ${c.name}` }))
+  await Promise.all(P4.map((c) => c.until((c) => c.v().phase === 'vote' && c.v().options.length === 5, 'opsi vote')))
+  P4.forEach((c) => c.act({ a: 'pick', i: c.v().options.findIndex((o) => !o.text.endsWith(c.name)) }))
+  await A.until((c) => c.v().phase === 'over', 'bual selesai', 26000)
+}
+A.send({ t: 'pick', game: 'bluff' })
+A.send({ t: 'settings', s: { rounds: 1 } })
+await sleep(150)
+await start(A)
+C.autoReady = false
+await bualSatu()
+await A.until((c) => c.st.ready.length === 2, '2 dari 3 pemain lain siap main lagi')
+A.send({ t: 'again' })
+await A.until((c) => c.evs.some((e) => e.t === 'error' && e.msg.includes('Menunggu')), 'main lagi ditolak')
+assert.equal(A.v().phase, 'over', 'game tidak boleh mulai lagi sebelum semua siap')
+C.send({ t: 'ready', on: true })
+await A.until((c) => c.st.ready.length === 3, 'semua siap')
+A.send({ t: 'again' })
+await A.until((c) => c.v()?.phase === 'write', 'game dimulai lagi')
+assert.equal(A.st.game, 'bluff')
+assert.equal(A.st.ready.length, 0, 'status siap direset')
+ok('main lagi: game yang sama dimulai lagi setelah semua pemain menekan Siap')
+C.autoReady = true
+await bualSatu()
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Truth or Dare ----------
+console.log('Truth or Dare')
+A.send({ t: 'pick', game: 'tod' })
+A.send({ t: 'settings', s: { topic: 'masa_kecil', rounds: 1 } })
+await start(A)
+await A.until((c) => c.v()?.phase === 'choose', 'pilih')
+let cur4 = byId(P4, A.v().cur)
+cur4.act({ a: 'choose', kind: 'truth' })
+await A.until((c) => c.v().phase === 'task', 'kartu truth')
+assert.ok(!A.v().dare && seed.truths.masa_kecil.includes(A.v().card), 'truth harus dari topik masa kecil')
+cur4.act({ a: 'done', text: 'Jadi astronot' })
+await A.until((c) => c.v().phase === 'judge' && c.v().answer === 'Jadi astronot', 'menilai')
+P4.filter((c) => c !== cur4).forEach((c) => c.act({ a: 'judge', ok: true }))
+await A.until((c) => c.v().phase === 'choose' && c.v().last?.ok, 'truth sah')
+assert.equal(A.v().players.find((p) => p.id === cur4.st.me).score, 1)
+cur4 = byId(P4, A.v().cur)
+cur4.act({ a: 'choose', kind: 'dare' })
+await A.until((c) => c.v().phase === 'task' && c.v().dare, 'kartu dare')
+assert.ok(!A.v().card.includes('{pemain}'), 'placeholder nama harus diganti')
+cur4.act({ a: 'done' })
+await A.until((c) => c.v().phase === 'judge', 'menilai dare')
+P4.filter((c) => c !== cur4).forEach((c) => c.act({ a: 'judge', ok: false }))
+await A.until((c) => c.v().phase === 'punish' && c.v().last && !c.v().last.ok && !c.v().last.skipped, 'dare tidak sah -> hukuman')
+const hk = A.v().punish
+assert.ok(hk && !hk.includes('{pemain}') && seed.punishments.umum.some((x) => x.split('{')[0] === hk.slice(0, x.split('{')[0].length)), 'hukuman dari bank hukuman')
+cur4.act({ a: 'punished' })
+await A.until((c) => c.v().phase === 'spin' || c.v().phase === 'over', 'lanjut setelah hukuman')
+ok(`truth sah +1, dare tidak sah 0 lalu hukuman: "${hk}"`)
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Pasar Penyamar ----------
+console.log('Pasar Penyamar')
+A.send({ t: 'pick', game: 'pasar' })
+A.send({ t: 'settings', s: { turn: 30 } })
+await start(A)
+await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'roll', 'giliran pertama')))
+const myc = new Map(P4.map((c) => [c.st.me, c.v().my_char]))
+assert.equal(new Set(myc.values()).size, 4, 'penyamaran harus unik')
+for (const c of P4) {
+  const known = c.v().chars.filter((x) => x.owner !== null)
+  assert.ok(known.length === 1 && known[0].owner === c.st.me, 'hanya penyamaran sendiri yang terlihat')
+}
+// sama dengan zone() di server: Alun-alun persegi di tengah, papan ganjil dibagi kincir
+const SZ = A.v().size, PK = Math.floor(SZ / 3) + ((SZ - Math.floor(SZ / 3)) % 2), PA = (SZ - PK) >> 1, MID = SZ >> 1
+const zoneOf = ({ r, c }) => r >= PA && r < PA + PK && c >= PA && c < PA + PK ? null
+  : SZ % 2 === 0 ? (r >= MID) * 2 + (c >= MID)
+  : r < MID && c <= MID ? 0 : r <= MID && c > MID ? 1 : r > MID && c >= MID ? 3 : 2
+assert.equal(SZ, 15, '4 pemain -> papan 15x15')
+assert.equal(A.v().chars.length, 20, '4 pemain x 5 warga')
+assert.equal(new Set(A.v().chars.map((x) => x.key)).size, 20, 'tidak ada warga kembar')
+assert.equal(A.v().chars.filter((x) => zoneOf(x) === null).length, 0, 'awal permainan tidak ada warga di Alun-alun')
+ok('papan 15x15 & 20 warga untuk 4 pemain; 4 penyamaran unik, tiap pemain hanya tahu miliknya')
+
+const NEAR = { 0: [1, 2, null], 1: [0, 3, null], 2: [0, 3, null], 3: [1, 2, null], null: [0, 1, 2, 3] }
+const legal = (f, a, b) => NEAR[a].includes(b) && (f === 'free' || (f[0] === 'z' && (a === +f[1] || b === +f[1])))
+// aksi wajib (tidak ada lewati): serang warga sedistrik, atau pindahkan warga mana saja secara sah
+function forcedAct(v) {
+  const alive = v.chars.filter((x) => x.alive), busy = new Set(alive.map((x) => `${x.r},${x.c}`))
+  if (v.face === 'strike') {
+    const me = v.chars[v.my_char]
+    const t = alive.find((x) => x.i !== me.i && zoneOf(x) === zoneOf(me))
+    return t && { a: 'strike', c: t.i }
+  }
+  for (const x of alive) for (let r = 0; r < SZ; r++) for (let c = 0; c < SZ; c++)
+    if (!busy.has(`${r},${c}`) && legal(v.face, zoneOf(x), zoneOf({ r, c }))) return { a: 'move', c: x.i, to: [r, c] }
+}
+const turnOf = () => byId(P4, A.v().cur)
+const sync = (c, seq, what = '') => c.until((c) => c.v().seq > seq, `seq naik ${what} | log: ${c.v().log[0]} | fase ${c.v().phase} | dadu ${c.v().face}`)
+let moved = false, struck = false
+for (let t = 0; t < 30 && !(moved && struck) && A.v().phase !== 'over'; t++) {
+  const cur = turnOf(), other = P4.find((c) => c !== cur)
+  other.act({ a: 'roll' }) // bukan gilirannya -> diabaikan
+  let seq = A.v().seq
+  cur.act({ a: 'roll' })
+  // setelah dadu: fase aksi, atau giliran langsung lanjut (Serang tapi sendirian = bunuh diri, di Alun-alun = batal)
+  await cur.until((c) => c.v().seq > seq && c.v().phase !== 'show' && c.v().phase !== 'roll' || (c.v().cur !== c.st.me && c.v().seq > seq + 1) || c.v().phase === 'over', 'hasil dadu sendiri')
+  if (cur.v().phase !== 'act' || cur.v().cur !== cur.st.me) { console.log('    (giliran lanjut otomatis:', A.v().log[0], ')'); continue }
+  const v = cur.v(), alive = v.chars.filter((x) => x.alive)
+  const busy = new Set(alive.map((x) => `${x.r},${x.c}`))
+  if (v.face === 'strike') {
+    const me = v.chars[v.my_char], z = zoneOf(me)
+    const tgt = alive.find((x) => x.i !== me.i && zoneOf(x) === z)
+    if (tgt) {
+      seq = cur.v().seq
+      cur.act({ a: 'strike', c: tgt.i })
+      await sync(A, seq, 'strike')
+      assert.match(A.v().log[0], /menyerang/)
+      assert.equal(A.v().chars[tgt.i].alive, false)
+      if (!struck) ok(`serangan wajib di distrik sama: ${A.v().log[0]}`)
+      struck = true
+      continue
+    }
+  }
+  // pindah: ke lokasi tetangga (langsung ke petak kosong mana saja), dadu warna = masuk/keluar distrik itu
+  let done = false
+  if (v.face !== 'strike') {
+    const cells = []
+    for (let r = 0; r < SZ; r++) for (let c = 0; c < SZ; c++) if (!busy.has(`${r},${c}`)) cells.push([r, c])
+    for (const x of alive) {
+      const to = cells.find(([r, c]) => legal(v.face, zoneOf(x), zoneOf({ r, c })))
+      if (!to) continue
+      const same = cells.find(([r, c]) => zoneOf({ r, c }) === zoneOf(x))
+      if (same) { cur.act({ a: 'move', c: x.i, to: same }); await sleep(80); assert.equal(cur.v().phase, 'act', 'pindah di lokasi yang sama ditolak') }
+      seq = cur.v().seq
+      cur.act({ a: 'move', c: x.i, to })
+      await sync(A, seq, 'move')
+      assert.deepEqual([A.v().chars[x.i].r, A.v().chars[x.i].c], to)
+      if (!moved) ok(`pindah antar-lokasi (dadu ${v.face}): ${A.v().log[0]}`)
+      moved = done = true
+      break
+    }
+  }
+  if (!done) throw new Error('fase aksi tanpa aksi sah: ' + v.face)
+}
+assert.ok(moved, 'harus pernah memindahkan warga')
+// tidak ada tuduhan lagi
+{
+  const cur = turnOf(), seq = A.v().seq
+  const t = P4.find((c) => c !== cur && A.v().players.find((p) => p.id === c.st.me).alive)
+  cur.act({ a: 'accuse', id: t.st.me, c: myc.get(t.st.me) })
+  await sleep(150)
+  assert.equal(A.v().seq, seq, 'aksi tuduh ditolak')
+  ok('tuduhan sudah dihapus')
+}
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+
+// ---------- Ludo ----------
+async function playLudo(P, settings, colors, label) {
+  console.log(label)
+  const prevLast = A.st.last_game
+  A.send({ t: 'pick', game: 'ludo' })
+  A.send({ t: 'settings', s: { tokens: 1, turn: 60, show: 0, rig: [6, 6, 6], ...settings } }) // rig diabaikan di server produksi; show 0 = tanpa jeda dadu
+  await start(A)
+  await Promise.all(P.map((c) => c.until((c) => c.v()?.phase === 'roll', 'ludo mulai')))
+  assert.deepEqual(A.v().players.map((p) => p.color).sort((a, b) => a - b), colors)
+  assert.equal(A.v().finish, 13 * Math.max(4, P.length) + 4)
+  assert.ok(A.v().players.every((p) => p.tokens.length === 1 && p.tokens[0] === -1))
+  let acts = 0, captures = 0, rolls = 0
+  while (A.v().phase !== 'over' && acts < 4000) {
+    const cur = byId(P, A.v().cur)
+    const before = A.v().seq
+    if (A.v().phase === 'roll') {
+      P.find((c) => c !== cur).act({ a: 'roll' }) // bukan giliran -> diabaikan
+      cur.act({ a: 'roll' })
+      rolls++
+    } else {
+      cur.act({ a: 'move', tok: 99 }) // bidak tidak sah -> diabaikan
+      cur.act({ a: 'move', tok: A.v().movable[0] })
+    }
+    await A.until((c) => c.v().seq > before, `aksi ludo diproses (fase ${A.v().phase}, log: ${A.v().log[0]})`)
+    await sleep(30) // jangan melampaui rate limit server (40 pesan/dtk per koneksi)
+    acts++
+    if (A.v().log[0].includes('memakan')) captures++
+    if (settings.dice === '2' && A.v().dice.length) assert.equal(A.v().dice.length, 2, 'mode 2 dadu')
+  }
+  assert.equal(A.v().phase, 'over', 'ludo harus selesai')
+  const w = A.v().players.find((p) => p.id === A.v().winner)
+  assert.equal(w.tokens[0], A.v().finish)
+  await A.until((c) => c.st.last_game && c.st.last_game !== prevLast, 'hasil ludo tersimpan')
+  ok(`selesai dalam ${rolls} lemparan dadu acak, ${captures} kali makan bidak, pemenang ${w.name}`)
+  A.send({ t: 'lobby' })
+  await A.until((c) => c.st.view === null, 'lobby')
+}
+await playLudo(P4, {}, [0, 1, 2, 3], 'Ludo (4 pemain, 1 dadu)')
+
+// ---------- Desa & Serigala ----------
+console.log('Desa & Serigala')
+const E = client(code, 'Eka'), F = client(code, 'Fajar')
+await E.connect(); await F.connect()
+const P6 = [...P4, E, F]
+await A.until((c) => c.st.players.filter((p) => p.on).length === 6, '6 online')
+A.send({ t: 'pick', game: 'werewolf' })
+await start(A)
+await Promise.all(P6.map((c) => c.until((c) => c.v()?.phase === 'role', 'peran')))
+const roleOf = (r) => P6.filter((c) => c.v().role === r)
+const [wolf] = roleOf('wolf'), [seer] = roleOf('seer'), [doc] = roleOf('doctor')
+assert.ok(roleOf('wolf').length === 1 && seer && doc && roleOf('villager').length === 3)
+const vill = roleOf('villager')
+assert.ok(vill.every((c) => c.v().players.every((p) => p.role === null)), 'warga tidak boleh tahu peran orang lain')
+ok(`peran: serigala ${wolf.name}, peramal ${seer.name}, dokter ${doc.name}, 3 warga`)
+await A.until((c) => c.v().phase === 'night', 'malam', 12000)
+wolf.act({ a: 'night', id: wolf.st.me }) // serigala tidak bisa memangsa diri/serigala
+wolf.act({ a: 'night', id: vill[0].st.me })
+doc.act({ a: 'night', id: doc.st.me })
+seer.act({ a: 'night', id: wolf.st.me })
+await A.until((c) => c.v().phase === 'dawn', 'pagi')
+assert.equal(A.v().killed, vill[0].st.me)
+await seer.until((c) => c.v().phase === 'dawn', 'pagi (peramal)')
+assert.deepEqual(seer.v().seer_log, [[wolf.st.me, true]])
+assert.deepEqual(A.v().seer_log, seer === A ? [[wolf.st.me, true]] : [])
+ok('serigala memangsa warga, peramal melihat serigala (rahasia)')
+await A.until((c) => c.v().phase === 'day', 'siang', 10000)
+P6.filter((c) => c !== vill[0]).forEach((c) => c.act({ a: 'vote', id: c === wolf ? doc.st.me : wolf.st.me }))
+await A.until((c) => c.v().phase === 'verdict', 'putusan')
+assert.equal(A.v().lynched, wolf.st.me)
+await A.until((c) => c.v().phase === 'over', 'selesai', 10000)
+assert.equal(A.v().winner, 'village')
+assert.ok(A.v().players.every((p) => p.role), 'semua peran dibuka di akhir')
+ok('serigala diusir lewat voting, warga menang')
+A.send({ t: 'lobby' })
+await A.until((c) => c.st.view === null, 'lobby')
+await playLudo(P6, { dice: '2' }, [0, 1, 2, 3, 4, 5], 'Ludo (6 pemain, papan segi-6, 2 dadu)')
+
+E.close(); F.close()
+
+// ---------- bot ----------
+console.log('Bot (1 manusia + bot)')
+{
+  const { code: bc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const H = client(bc, 'Sendiri')
+  await H.connect()
+  await H.until((c) => c.st?.players.length === 1, 'masuk sendirian')
+  H.send({ t: 'pick', game: 'ludo' })
+  H.send({ t: 'settings', s: { tokens: 2, turn: 60, show: 0 } }) // 2 bidak: manusia kadang harus memilih bidak lewat websocket
+  await start(H)
+  await H.until((c) => c.evs.some((e) => e.t === 'error'), 'tanpa bot: game butuh 2 pemain')
+  H.send({ t: 'bots', on: true, total: 4, level: 3 })
+  await H.until((c) => c.st.bots.on && c.st.bots.level === 3, 'bot dinyalakan')
+  await start(H)
+  await H.until((c) => c.v()?.players.length === 4, 'ludo 1 manusia + 3 bot')
+  assert.equal(H.st.players.filter((p) => p.bot).length, 3)
+  assert.ok(H.st.players.every((p) => p.on), 'bot tampil online')
+  // manusia main, bot jalan sendiri
+  let mine = 0
+  while (H.v().phase !== 'over') {
+    const v = H.v()
+    if (v.cur === H.st.me) {
+      const before = v.seq
+      H.act(v.phase === 'roll' ? { a: 'roll' } : { a: 'move', tok: v.movable[0] })
+      mine++
+      await H.until((c) => c.v().seq > before || c.v().phase === 'over', 'aksi manusia')
+    } else {
+      const before = v.seq
+      await H.until((c) => c.v().seq > before, 'bot ludo bergerak', 8000)
+    }
+  }
+  const lw = H.v().players.find((p) => p.id === H.v().winner)
+  await H.until((c) => c.st.last_game, 'hasil tersimpan')
+  ok(`Ludo vs 3 bot sulit selesai, pemenang ${lw.name}, manusia ${mine} aksi`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null && !c.st.players.some((p) => p.bot), 'bot pergi saat kembali ke lobby')
+  const hist = await fetch(`${BASE}/api/party/${bc}/history`).then((r) => r.json())
+  assert.ok(hist[0].scores.every(([n]) => n !== '???'), 'nama bot tersimpan di riwayat')
+  ok('bot keluar saat kembali ke lobby, nama bot tercatat di riwayat')
+
+  // jeda hasil dadu: setelah melempar, hasil tampil dulu (fase show) sebelum bidak jalan
+  H.send({ t: 'settings', s: { tokens: 1, turn: 60 } })
+  H.send({ t: 'bots', total: 2, level: 2 })
+  await sleep(200)
+  await start(H)
+  await H.until((c) => c.v()?.phase === 'roll' || c.v()?.phase === 'show', 'ludo mulai (jeda)')
+  await H.until((c) => c.v().cur === H.st.me && c.v().phase === 'roll', 'giliran manusia', 30000)
+  const r0 = H.v().seq
+  H.act({ a: 'roll' })
+  await H.until((c) => c.v().seq > r0, 'lemparan diproses')
+  assert.equal(H.v().phase, 'show', 'hasil dadu ditahan dulu')
+  assert.equal(H.v().dice.length, 1)
+  const t0 = Date.now()
+  await H.until((c) => c.v().phase !== 'show', 'jeda selesai')
+  assert.ok(Date.now() - t0 > 1000, 'jeda cukup lama untuk melihat hasil dadu')
+  ok(`jeda hasil dadu Ludo ${Date.now() - t0} ms, lalu lanjut ke fase ${H.v().phase}`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null, 'lobby')
+
+  // Dor: bot menjawab sendiri
+  H.evs.length = 0
+  H.send({ t: 'pick', game: 'dor' })
+  H.send({ t: 'bots', total: 3, level: 3 })
+  await sleep(200)
+  await start(H)
+  await H.until((c) => c.v()?.players.length === 3, 'dor 1 manusia + 2 bot')
+  const botIds = H.st.players.filter((p) => p.bot).map((p) => p.id)
+  await H.ev('ok', (e) => botIds.includes(e.by), 60000)
+  ok(`bot Jawab atau Dor menjawab: "${H.evs.find((e) => e.k === 'ok' && botIds.includes(e.by)).text}"`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null, 'lobby')
+
+  // Pasar: bot melempar dadu dan beraksi
+  H.send({ t: 'pick', game: 'pasar' })
+  H.send({ t: 'bots', total: 4, level: 2 })
+  await sleep(200)
+  await start(H)
+  await H.until((c) => c.v()?.players.length === 4, 'pasar 1 manusia + 3 bot')
+  const botAct = (l) => /^(🚶|🗡️|😶|🛡️|💀) Bot /.test(l)
+  for (let k = 0; k < 60 && !H.v().log.some(botAct); k++) {
+    const v = H.v()
+    if (v.cur === H.st.me) { const a = v.phase === 'roll' ? { a: 'roll' } : v.phase === 'act' ? forcedAct(v) : null; if (a) H.act(a) }
+    await sleep(500)
+  }
+  assert.ok(H.v().log.some(botAct), 'bot pasar beraksi')
+  ok(`bot Pasar beraksi: ${H.v().log.find(botAct)}`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null, 'lobby')
+
+  // Habisin!: manusia melawan bot, kedua mode
+  for (const [mode, total] of [['classic', 4], ['nm', 5]]) {
+    H.send({ t: 'pick', game: 'habis' })
+    H.send({ t: 'settings', s: { mode, turn: 30 } })
+    H.send({ t: 'bots', total, level: 3 })
+    await sleep(200)
+    await start(H)
+    await H.until((c) => c.v()?.players.length === total && c.v().hand, `habisin ${mode} mulai`)
+    assert.equal(H.v().phase, 'deal', 'game dimulai dengan fase pembagian kartu')
+    await H.until((c) => c.v().phase !== 'deal', 'kartu selesai dibagikan', 8000)
+    const v0 = H.v()
+    // kartu pembuka +2 (klasik): pemain pertama langsung ambil 2
+    assert.ok([7, 9].includes(v0.hand.length))
+    assert.equal(v0.mode, mode)
+    assert.ok(v0.players.every((p) => p.count === 7 || p.count === 9) && v0.players.filter((p) => p.count === 9).length <= 1, 'semua dapat 7 kartu')
+    let mine = 0, botMoves = 0, lastSeq = v0.seq
+    const t0 = Date.now()
+    while (Date.now() - t0 < 45000 && (mine < 4 || botMoves < 6) && H.v().phase !== 'over') {
+      const v = H.v()
+      if (v.seq !== lastSeq) { botMoves += v.cur !== H.st.me ? 1 : 0; lastSeq = v.seq }
+      if (v.cur === H.st.me) {
+        const before = v.seq
+        if (v.phase === 'challenge') H.act({ a: 'challenge', yes: false })
+        else if (v.phase === 'swap') H.act({ a: 'swap', id: v.players.find((p) => p.id !== H.st.me && !p.out).id })
+        else if (v.phase === 'roulette') H.act({ a: 'roulette', color: 0 })
+        else if (v.phase === 'pick') H.act({ a: 'color', color: 0 })
+        else if (v.playable.length) {
+          if (v.hand.length === 2) H.act({ a: 'uno' })
+          H.act({ a: 'play', i: v.playable[0], color: 2 })
+        } else if (v.drew !== null) H.act({ a: 'pass' })
+        else H.act({ a: 'draw' })
+        mine++
+        await H.until((c) => c.v().seq > before || c.v().cur !== H.st.me, 'aksi habisin diproses')
+      } else await sleep(150)
+    }
+    assert.ok(mine >= 1 && botMoves >= 3, `manusia & bot bergerak (manusia ${mine}, bot ${botMoves})`)
+    ok(`Habisin! ${mode === 'nm' ? 'Tanpa Ampun' : 'klasik'}: ${mine} aksi manusia, ${botMoves} langkah bot, log: ${H.v().log[0]}`)
+    H.send({ t: 'lobby' })
+    await H.until((c) => c.st.view === null, 'lobby')
+  }
+
+  // Awas Dijarah!: 1 manusia + 4 bot, 3 ronde
+  H.send({ t: 'pick', game: 'jarah' })
+  H.send({ t: 'settings', s: { rounds: 3, intro: 0, act: 300, pick: 8 } })
+  H.send({ t: 'bots', total: 5, level: 3 })
+  await sleep(200)
+  await start(H)
+  await H.until((c) => c.v()?.phase === 'pick', 'jarah: fase memilih')
+  const jv = H.v()
+  assert.equal(jv.players.length, 5)
+  assert.equal(jv.spots.length, 4, '5 pemain -> 4 pulau harta')
+  let rounds = 0
+  while (H.v().phase !== 'over') {
+    const r = H.v().round
+    if (H.v().phase === 'pick' && !H.v().mine) H.act({ a: 'go', spot: 0 })
+    await H.until((c) => c.v().round !== r || c.v().phase === 'over', `jarah ronde ${r} selesai`, 20000)
+    rounds++
+  }
+  const fin = H.v()
+  assert.equal(fin.moves.length, 5, 'semua aksi dibuka di akhir ronde')
+  assert.ok(fin.moves.some((m) => m.id !== H.st.me && !m.afk), 'bot memilih sendiri')
+  ok(`Awas Dijarah! vs 4 bot: ${rounds} ronde, juara ${[...fin.players].sort((a, b) => b.open + b.safe - a.open - a.safe)[0].name}, log: ${fin.log[0]}`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null, 'lobby')
+
+  // Tangga Kartu: 1 manusia + 3 bot
+  H.send({ t: 'pick', game: 'tangga' })
+  H.send({ t: 'settings', s: { goal: 10, turn: 30 } })
+  H.send({ t: 'bots', total: 4, level: 3 })
+  await sleep(200)
+  await start(H)
+  await H.until((c) => c.v()?.phase === 'deal', 'tangga: bagi kartu')
+  assert.equal(H.v().hand.length, 10, 'dapat 10 kartu')
+  await H.until((c) => c.v().phase !== 'deal', 'tangga: kartu selesai dibagi', 8000)
+  let tTurns = 0, tLog = new Set()
+  const tStart = Date.now()
+  while (Date.now() - tStart < 60000 && tTurns < 3 && H.v().phase !== 'over') {
+    H.v().log.forEach((l) => tLog.add(l))
+    if (H.v().cur === H.st.me && H.v().phase === 'draw') {
+      H.act({ a: 'draw', from: 'deck' })
+      await H.until((c) => c.v().phase === 'play' || c.v().cur !== H.st.me, 'tangga: ambil kartu')
+      if (H.v().can_lay) { H.act({ a: 'lay' }); await sleep(300) }
+      const v = H.v()
+      if (v.phase === 'play' && v.cur === H.st.me) {
+        const k = v.hand.findIndex((c) => c.n !== 13)
+        H.act({ a: 'discard', i: k >= 0 ? k : 0, to: v.skip_to[0] })
+        await H.until((c) => c.v().cur !== H.st.me || c.v().phase !== 'play', 'tangga: buang kartu')
+      }
+      tTurns++
+    } else await sleep(150)
+  }
+  const botLines = [...tLog].filter((l) => /^Bot .* (membuang|mengambil)/.test(l))
+  assert.ok(tTurns >= 3 && botLines.length >= 3, `manusia & bot bergiliran (manusia ${tTurns}, log bot ${botLines.length})`)
+  ok(`Tangga Kartu vs 3 bot: ${tTurns} giliran manusia, contoh log bot: ${botLines[0]}`)
+  H.send({ t: 'lobby' })
+  await H.until((c) => c.st.view === null, 'lobby')
+  H.close()
+}
+
+// ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
+// hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
+if (/127\.0\.0\.1|localhost/.test(BASE)) {
+  console.log('Party publik / PIN')
+  const post = (url, body) => fetch(`${BASE}${url}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  assert.equal((await post('/api/party', { vis: 'locked', pin: '12' })).status, 400, 'PIN pendek ditolak')
+  const L = (await (await post('/api/party', { vis: 'locked', pin: '4821', cap: 3, game: 'habis' })).json()).code
+  assert.equal((await fetch(`${BASE}/api/party/${L}`).then((r) => r.json())).locked, true)
+  const lh = client(L, 'Kunci', tok(), '4821')
+  await lh.connect()
+  await lh.until((c) => c.st?.game === 'habis', 'game awal dari pengaturan party')
+  assert.equal(lh.st.party.pin, '4821', 'host melihat PIN')
+  const listed = (await fetch(`${BASE}/api/parties`).then((r) => r.json())).find((p) => p.code === L)
+  assert.ok(listed && listed.locked && listed.cap === 3 && !('pin' in listed), 'tampil di daftar, terkunci, tanpa PIN')
+  const fatalOf = async (c) => { await c.connect().catch(() => {}); return (await c.until((x) => x.evs.find((e) => e.t === 'error' && e.fatal), 'ditolak')) }
+  assert.ok((await fatalOf(client(L, 'Tanpa PIN'))).pin, 'tanpa PIN ditolak')
+  assert.equal((await fatalOf(client(L, 'Salah', tok(), '0000'))).msg, 'PIN salah')
+  const lb = client(L, 'Benar', tok(), '4821'); await lb.connect()
+  await lb.until((c) => c.st?.party && c.st.party.pin === null, 'pemain biasa tidak melihat PIN')
+  const lc = client(L, 'Ketiga', tok(), '4821'); await lc.connect(); await lc.until((c) => c.st, 'masuk')
+  assert.equal((await fatalOf(client(L, 'Keempat', tok(), '4821'))).msg, 'Party penuh')
+  await lb.until((c) => true, '')
+  assert.ok(!(await fetch(`${BASE}/api/parties`).then((r) => r.json())).some((p) => p.code === L), 'party penuh tidak tampil')
+  // reconnect pemain lama tanpa PIN tetap boleh
+  lb.close(); await sleep(200)
+  const lb2 = client(L, 'Benar', lb.token); await lb2.connect(); await lb2.until((c) => c.st, 'sambung ulang tanpa PIN')
+  // host mengubah jadi privat -> hilang dari daftar
+  lh.send({ t: 'party', vis: 'private', cap: 15 })
+  await lh.until((c) => c.st.party.vis === 'private', 'jadi privat')
+  assert.ok(!(await fetch(`${BASE}/api/parties`).then((r) => r.json())).some((p) => p.code === L), 'privat tidak tampil')
+  ok('party terkunci: PIN wajib untuk pemain baru, maks orang dipatuhi, host bisa ganti ke privat')
+  // main cepat: membuat party publik baru, lalu orang berikutnya diarahkan ke party yang sama
+  const q1 = await (await post('/api/quick', { game: 'tangga' })).json()
+  assert.equal(q1.created, true)
+  const qh = client(q1.code, 'Cepat1'); await qh.connect(); await qh.until((c) => c.st?.game === 'tangga', 'party main cepat siap')
+  const q2 = await (await post('/api/quick', { game: 'tangga' })).json()
+  assert.deepEqual([q2.code, q2.created], [q1.code, false], 'main cepat menemukan party yang menunggu')
+  assert.ok((await fetch(`${BASE}/api/parties`).then((r) => r.json())).some((p) => p.code === q1.code && !p.playing && !p.locked))
+  ok('main cepat: dibuatkan party publik, pemain berikutnya masuk ke party yang sama')
+  // tanpa body tetap privat (skrip lama)
+  const P0 = (await (await fetch(`${BASE}/api/party`, { method: 'POST' })).json()).code
+  const p0 = client(P0, 'Privat'); await p0.connect(); await p0.until((c) => c.st, 'masuk')
+  assert.equal(p0.st.party.vis, 'private')
+  assert.ok(!(await fetch(`${BASE}/api/parties`).then((r) => r.json())).some((p) => p.code === P0))
+  ok('party tanpa pengaturan = privat dan tidak tampil di daftar')
+  for (const c of [lh, lc, lb2, qh, p0]) c.close()
+
+  // lebih banyak orang dari kursi game: Tangga Kartu maks 6, party berisi 8
+  console.log('Penonton (8 orang, game maks 6)')
+  const SP = (await (await post('/api/party', { vis: 'private', cap: 15, game: 'tangga' })).json()).code
+  const crowd = []
+  for (let k = 0; k < 8; k++) {
+    const c = client(SP, `Orang${k}`)
+    await c.connect()
+    await c.until((x) => x.st && (k === 0 || x.st.ready.includes(x.st.me)), 'masuk & siap berurutan')
+    crowd.push(c)
+  }
+  const sh = crowd[0], idOf = (k) => crowd[k].st.me
+  await sh.until((c) => c.st.lineup?.play.length === 6 && c.st.lineup.watch.length === 2, 'susunan 6 main, 2 nonton')
+  assert.deepEqual(sh.st.lineup.watch, [idOf(6), idOf(7)], 'yang siap paling akhir menonton')
+  // host memaksa Orang2 menonton -> Orang6 naik
+  sh.send({ t: 'seat', id: idOf(2), play: false })
+  await sh.until((c) => c.st.lineup.watch.includes(idOf(2)) && c.st.lineup.play.includes(idOf(6)), 'pilihan host')
+  sh.send({ t: 'seat', id: idOf(2), play: null })
+  await sh.until((c) => !c.st.lineup.watch.includes(idOf(2)), 'kembali otomatis')
+  // Orang3 batal siap: masih 6 yang siap (host + 1,2,4,5,6), Orang3 & Orang7 menonton, game bisa dimulai
+  crowd[3].autoReady = false
+  crowd[3].send({ t: 'ready', on: false })
+  await sh.until((c) => c.st.lineup.watch.includes(idOf(3)), 'yang tidak siap menonton')
+  sh.send({ t: 'start' })
+  await sh.until((c) => c.st.view && c.st.in_game?.length === 6, 'game mulai dengan 6 pemain')
+  assert.ok(!sh.st.in_game.includes(idOf(3)) && !sh.st.in_game.includes(idOf(7)))
+  await crowd[7].until((c) => c.v() && !c.v().hand, 'penonton melihat meja tanpa kartu')
+  ok('orang lebih banyak dari kursi: yang siap duluan main, sisanya menonton; host bisa memindahkan')
+  // game berikutnya: penonton tadi didahulukan
+  crowd.forEach((c) => (c.autoReady = false)) // urutan siap diatur manual
+  sh.send({ t: 'lobby' })
+  await sh.until((c) => c.st.view === null, 'lobby')
+  for (const k of [1, 2, 4, 5, 6, 7, 3]) { crowd[k].send({ t: 'ready', on: true }); await sleep(60) }
+  await sh.until((c) => c.st.lineup.play.includes(idOf(3)) && c.st.lineup.play.includes(idOf(7)), 'penonton didahulukan')
+  assert.deepEqual(sh.st.lineup.play.slice(0, 3), [idOf(0), idOf(7), idOf(3)], 'host, lalu penonton game lalu (urut siap)')
+  ok(`game berikutnya penonton didahulukan: ${sh.st.lineup.watch.length} orang yang tadi main gantian menonton`)
+  crowd.forEach((c) => c.close())
+}
+
+// ---------- kick ----------
+A.send({ t: 'kick', id: D.st.me })
+await D.until((c) => c.kicked, 'D dikeluarkan')
+const D2 = client(code, 'Dodi', D.token)
+await D2.connect().catch(() => {})
+await D2.until((c) => c.kicked || !c.open, 'D ditolak masuk lagi')
+await A.until((c) => !c.st.players.some((p) => p.name === 'Dodi'), 'Dodi hilang dari daftar')
+ok('kick + token yang di-kick tidak bisa masuk lagi')
+
+// pindah host otomatis kalau host pergi
+A.close()
+await B2.until((c) => c.st.host !== A.st.me, 'host pindah', 30000)
+ok(`host pindah ke ${byId([B2, C], B2.st.host)?.name} setelah host lama offline`)
+
+console.log('\nSEMUA UJI LULUS ✅')
+process.exit(0)

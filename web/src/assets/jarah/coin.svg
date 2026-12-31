@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="jr-coi-outer" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jr-coi-inner" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Gold Coin Rim -->
+  <circle cx="24" cy="24" r="20" fill="url(#jr-coi-outer)" stroke="#0f0b1e" stroke-width="3.2"/>
+
+  <!-- Inner Beveled Face -->
+  <circle cx="24" cy="24" r="14.5" fill="url(#jr-coi-inner)" stroke="#b45309" stroke-width="2"/>
+
+  <!-- Diagonal Glossy Coin Sheen -->
+  <path d="M14 21 L21 14 M15 28 L28 15" stroke="#ffffff" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Embossed 4-Point Gem Star Motif (no letters/symbols) -->
+  <path d="M24 13 L27.2 20.8 L35 24 L27.2 27.2 L24 35 L20.8 27.2 L13 24 L20.8 20.8 Z" fill="#fef9c3" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="2.2" fill="#facc15"/>
+
+  <!-- Rim Highlight & Sparkle Glint -->
+  <path d="M11 16 A16 16 0 0 1 20 9" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="9.5" cy="21" r="1.4" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

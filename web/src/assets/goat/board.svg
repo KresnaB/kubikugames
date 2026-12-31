@@ -1,0 +1,504 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <clipPath id="gu-bd-clip"><rect x="2" y="2" width="496" height="496" rx="24"/></clipPath>
+    <clipPath id="gu-bd-infield-clip"><rect x="100" y="100" width="300" height="300" rx="14"/></clipPath>
+    <linearGradient id="gu-bd-verge" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5cb83f"/><stop offset="50%" stop-color="#459a30"/><stop offset="100%" stop-color="#337a23"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-road" x1="20" y1="20" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0c389"/><stop offset="48%" stop-color="#d8b779"/><stop offset="100%" stop-color="#caa564"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-paddy-base" x1="100" y1="100" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#96da62"/><stop offset="52%" stop-color="#80cb4e"/><stop offset="100%" stop-color="#6cb93e"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-paddy-a" x1="100" y1="100" x2="380" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a5e16f"/><stop offset="100%" stop-color="#85ce51"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-paddy-b" x1="120" y1="180" x2="390" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#84cf54"/><stop offset="100%" stop-color="#6cb741"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-paddy-c" x1="140" y1="260" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#97db65"/><stop offset="100%" stop-color="#78c34a"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-water" x1="120" y1="120" x2="380" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.3"/><stop offset="50%" stop-color="#d1fae5" stop-opacity="0.18"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-post" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf8845"/><stop offset="55%" stop-color="#9b5a26"/><stop offset="100%" stop-color="#6c3a14"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-roof" x1="104" y1="104" x2="154" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/><stop offset="46%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-bamboo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bef264"/><stop offset="55%" stop-color="#84cc16"/><stop offset="100%" stop-color="#4d7c0f"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-palm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86efac"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-banana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bef264"/><stop offset="55%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-trunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9884c"/><stop offset="100%" stop-color="#7c471d"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-skin1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-skin2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="gu-bd-caping" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <g id="gu-bd-hoof">
+      <ellipse cx="-2" cy="-2.2" rx="3.2" ry="1.5"/><ellipse cx="-2" cy="2.2" rx="3.2" ry="1.5"/>
+      <ellipse cx="10.5" cy="-5.2" rx="3" ry="1.4"/><ellipse cx="10.5" cy="-1.2" rx="3" ry="1.4"/>
+    </g>
+    <g id="gu-bd-cap-head">
+      <circle cx="0" cy="-3.5" r="4.6" fill="url(#gu-bd-skin1)" stroke="#0f0b1e" stroke-width="1.8"/>
+      <circle cx="-1.5" cy="-3.7" r="0.8" fill="#0f0b1e"/><circle cx="1.5" cy="-3.7" r="0.8" fill="#0f0b1e"/>
+      <path d="M-1.5 -1.8 Q0 -0.3 1.5 -1.8" stroke="#0f0b1e" stroke-width="1.05" stroke-linecap="round"/>
+      <path d="M-7 -5.6 L0 -12.4 L7 -5.6 Q0 -7.6 -7 -5.6 Z" fill="url(#gu-bd-caping)" stroke="#0f0b1e" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g id="gu-bd-band-head">
+      <circle cx="0" cy="-3.5" r="4.6" fill="url(#gu-bd-skin2)" stroke="#0f0b1e" stroke-width="1.8"/>
+      <circle cx="-1.5" cy="-3.1" r="0.8" fill="#0f0b1e"/><circle cx="1.5" cy="-3.1" r="0.8" fill="#0f0b1e"/>
+      <path d="M-1.5 -1.2 Q0 0.2 1.5 -1.2" stroke="#0f0b1e" stroke-width="1.05" stroke-linecap="round"/>
+      <path d="M-4.4 -5 C-4.4 -9 4.4 -9 4.4 -5 Z" fill="#451a03" stroke="#0f0b1e" stroke-width="1.4"/>
+    </g>
+    <path id="gu-bd-flw-shape" d="M0 -5.4 C1.6 -5.4 2.4 -3.6 1.5 -2.2 C3.1 -2.8 5.2 -1.9 5.2 -0.3 C5.2 1.2 3.4 2 2 1.4 C3 2.8 2.4 5 0.9 5.3 C-0.5 5.6 -1.6 4.1 -1.5 2.5 C-2.6 3.7 -4.7 3.4 -5.1 1.9 C-5.5 0.5 -4.1 -0.8 -2.5 -1 C-3.9 -2 -3.9 -4.1 -2.5 -4.9 C-1.3 -5.6 -0.4 -4.5 0 -5.4 Z"/>
+  </defs>
+
+  <g clip-path="url(#gu-bd-clip)">
+    <!-- Outer grass verge -->
+    <rect x="0" y="0" width="500" height="500" fill="url(#gu-bd-verge)"/>
+    <g fill="#74ce4c" fill-opacity="0.45">
+      <circle cx="14" cy="14" r="18"/><circle cx="486" cy="14" r="18"/><circle cx="14" cy="486" r="18"/><circle cx="486" cy="486" r="18"/>
+      <ellipse cx="145" cy="6" rx="30" ry="6"/><ellipse cx="355" cy="6" rx="34" ry="6"/>
+      <ellipse cx="160" cy="494" rx="32" ry="6"/><ellipse cx="360" cy="494" rx="28" ry="6"/>
+      <ellipse cx="6" cy="170" rx="6" ry="30"/><ellipse cx="6" cy="340" rx="6" ry="32"/>
+      <ellipse cx="494" cy="180" rx="6" ry="32"/><ellipse cx="494" cy="330" rx="6" ry="30"/>
+    </g>
+
+    <!-- Continuous packed-dirt village road loop (outer ring 0..100 & 400..500) -->
+    <rect x="11" y="11" width="478" height="478" rx="22" fill="#3a7b24" fill-opacity="0.48"/>
+    <rect x="13" y="13" width="474" height="474" rx="20" fill="url(#gu-bd-road)"/>
+    <rect x="55" y="55" width="390" height="390" rx="24" stroke="#e8d09b" stroke-opacity="0.2" stroke-width="64"/>
+    <rect x="55" y="55" width="390" height="390" rx="24" stroke="#ebd5a4" stroke-opacity="0.26" stroke-width="42"/>
+    <rect x="55" y="55" width="390" height="390" rx="24" stroke="#f0dcb0" stroke-opacity="0.2" stroke-width="20"/>
+    <rect x="17" y="17" width="466" height="466" rx="18" stroke="#b9904c" stroke-opacity="0.24" stroke-width="8"/>
+    <rect x="43" y="43" width="414" height="414" rx="23" stroke="#b9914e" stroke-opacity="0.16" stroke-width="2.6"/>
+    <rect x="68" y="68" width="364" height="364" rx="20" stroke="#b9914e" stroke-opacity="0.16" stroke-width="2.6"/>
+
+    <!-- Soft organic sandy dirt patches -->
+    <g fill="#efe0b8" fill-opacity="0.32">
+      <ellipse cx="132" cy="48" rx="24" ry="8" transform="rotate(-3 132 48)"/>
+      <ellipse cx="282" cy="58" rx="28" ry="9" transform="rotate(2 282 58)"/>
+      <ellipse cx="412" cy="50" rx="22" ry="8" transform="rotate(-5 412 50)"/>
+      <ellipse cx="452" cy="158" rx="9" ry="26" transform="rotate(3 452 158)"/>
+      <ellipse cx="445" cy="316" rx="8" ry="28" transform="rotate(-3 445 316)"/>
+      <ellipse cx="378" cy="452" rx="26" ry="8" transform="rotate(-2 378 452)"/>
+      <ellipse cx="215" cy="447" rx="28" ry="9" transform="rotate(2 215 447)"/>
+      <ellipse cx="80" cy="448" rx="22" ry="8" transform="rotate(-4 80 448)"/>
+      <ellipse cx="49" cy="322" rx="9" ry="26" transform="rotate(-3 49 322)"/>
+      <ellipse cx="55" cy="166" rx="8" ry="24" transform="rotate(4 55 166)"/>
+    </g>
+    <g fill="#bd9552" fill-opacity="0.19">
+      <ellipse cx="205" cy="76" rx="18" ry="5.5"/><ellipse cx="348" cy="33" rx="20" ry="5.5"/>
+      <ellipse cx="468" cy="240" rx="5.5" ry="20"/><ellipse cx="428" cy="396" rx="6" ry="18"/>
+      <ellipse cx="296" cy="470" rx="22" ry="5.5"/><ellipse cx="142" cy="426" rx="18" ry="5.5"/>
+      <ellipse cx="32" cy="248" rx="5.5" ry="20"/><ellipse cx="74" cy="96" rx="16" ry="5.5"/>
+    </g>
+
+    <!-- Cloven goat hoof prints around the loop -->
+    <g fill="#a47c3e" fill-opacity="0.33">
+      <use href="#gu-bd-hoof" transform="translate(110 56) rotate(4)"/>
+      <use href="#gu-bd-hoof" transform="translate(232 48) rotate(-3) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(362 60) rotate(5)"/>
+      <use href="#gu-bd-hoof" transform="translate(446 76) rotate(58) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(448 182) rotate(92)"/>
+      <use href="#gu-bd-hoof" transform="translate(454 294) rotate(86) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(442 408) rotate(102)"/>
+      <use href="#gu-bd-hoof" transform="translate(360 448) rotate(176) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(248 456) rotate(183)"/>
+      <use href="#gu-bd-hoof" transform="translate(124 446) rotate(174) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(56 426) rotate(238)"/>
+      <use href="#gu-bd-hoof" transform="translate(52 318) rotate(272) scale(1 -1)"/>
+      <use href="#gu-bd-hoof" transform="translate(46 202) rotate(266)"/>
+      <use href="#gu-bd-hoof" transform="translate(58 92) rotate(288) scale(1 -1)"/>
+    </g>
+
+    <!-- Small pebbles near track shoulders -->
+    <g fill="#b48c4d">
+      <ellipse cx="64" cy="25" rx="3.6" ry="2.2"/><ellipse cx="164" cy="86" rx="3.8" ry="2.3"/>
+      <ellipse cx="328" cy="88" rx="3.6" ry="2.2"/><ellipse cx="476" cy="112" rx="2.3" ry="3.5"/>
+      <ellipse cx="474" cy="246" rx="2.4" ry="3.6"/><ellipse cx="476" cy="392" rx="2.4" ry="3.5"/>
+      <ellipse cx="318" cy="414" rx="3.8" ry="2.2"/><ellipse cx="144" cy="415" rx="3.4" ry="2.1"/>
+      <ellipse cx="24" cy="382" rx="2.3" ry="3.6"/><ellipse cx="26" cy="252" rx="2.4" ry="3.5"/>
+      <ellipse cx="25" cy="108" rx="2.3" ry="3.5"/>
+    </g>
+    <g fill="#a88043">
+      <ellipse cx="272" cy="24" rx="3.4" ry="2"/><ellipse cx="436" cy="27" rx="3.5" ry="2.2"/>
+      <ellipse cx="414" cy="144" rx="2.4" ry="3.6"/><ellipse cx="413" cy="336" rx="2.2" ry="3.4"/>
+      <ellipse cx="424" cy="474" rx="3.6" ry="2.2"/><ellipse cx="206" cy="476" rx="3.5" ry="2.1"/>
+      <ellipse cx="74" cy="475" rx="3.6" ry="2.2"/><ellipse cx="86" cy="346" rx="2.2" ry="3.4"/>
+      <ellipse cx="87" cy="158" rx="2.2" ry="3.6"/>
+    </g>
+    <g fill="#ebd5a4">
+      <ellipse cx="71" cy="28" rx="2.2" ry="1.5"/><ellipse cx="171" cy="83" rx="2.2" ry="1.4"/>
+      <ellipse cx="279" cy="26" rx="2.4" ry="1.5"/><ellipse cx="443" cy="30" rx="2" ry="1.4"/>
+      <ellipse cx="418" cy="151" rx="1.6" ry="2.2"/><ellipse cx="472" cy="399" rx="1.5" ry="2.1"/>
+      <ellipse cx="326" cy="416" rx="2.1" ry="1.4"/><ellipse cx="198" cy="473" rx="2.2" ry="1.4"/>
+      <ellipse cx="29" cy="244" rx="1.5" ry="2.2"/>
+    </g>
+
+    <!-- Village Infield (100..400 x 100..400): Terraced green rice paddies -->
+    <rect x="98" y="99" width="304" height="304" rx="16" fill="#0f0b1e" fill-opacity="0.16"/>
+    <g clip-path="url(#gu-bd-infield-clip)">
+      <rect x="100" y="100" width="300" height="300" fill="url(#gu-bd-paddy-base)"/>
+      <path d="M100 100 H262 C230 135 170 165 100 182 Z" fill="url(#gu-bd-paddy-a)"/>
+      <path d="M262 100 H400 V192 C325 186 245 205 162 232 C136 240 116 244 100 246 V182 C170 165 230 135 262 100 Z" fill="url(#gu-bd-paddy-b)"/>
+      <path d="M100 246 C145 242 192 225 246 208 C300 192 352 186 400 192 V278 C342 276 286 290 226 308 C178 322 135 330 100 330 Z" fill="url(#gu-bd-paddy-a)" fill-opacity="0.7"/>
+      <path d="M100 330 C142 330 190 320 242 304 C296 288 348 276 400 278 V350 C348 354 294 368 232 384 C185 395 142 400 100 400 Z" fill="url(#gu-bd-paddy-b)" fill-opacity="0.86"/>
+      <path d="M210 400 C276 382 338 356 400 350 V400 Z" fill="url(#gu-bd-paddy-c)"/>
+
+      <!-- Calm low-contrast paddy terrace bunds -->
+      <g stroke-linecap="round">
+        <path d="M100 182 C170 165 230 135 262 100 M100 246 C145 242 192 225 246 208 C300 192 352 186 400 192 M100 330 C142 330 190 320 242 304 C296 288 348 276 400 278 M210 400 C276 382 338 356 400 350" stroke="#4f9530" stroke-opacity="0.29" stroke-width="6"/>
+        <path d="M244 124 C250 154 254 178 248 206 M196 226 C204 256 206 282 200 314 M312 194 C318 226 318 254 314 282 M268 298 C274 328 274 352 268 378" stroke="#4f9530" stroke-opacity="0.2" stroke-width="4.5"/>
+        <path d="M100 180 C170 163 230 133 262 98 M100 244 C145 240 192 223 246 206 C300 190 352 184 400 190 M100 328 C142 328 190 318 242 302 C296 286 348 274 400 276 M210 398 C276 380 338 354 400 348" stroke="#b9ee7e" stroke-opacity="0.5" stroke-width="2.6"/>
+        <path d="M243 124 C249 154 253 178 247 206 M195 226 C203 256 205 282 199 314 M311 194 C317 226 317 254 313 282 M267 298 C273 328 273 352 267 378" stroke="#b9ee7e" stroke-opacity="0.38" stroke-width="2"/>
+      </g>
+
+      <!-- Gentle flooded rice-paddy water glints & shimmer lines -->
+      <path d="M158 156 Q192 142 228 124 Q234 134 212 146 Q184 160 154 164 Z M262 150 Q302 142 346 146 Q350 156 322 162 Q284 166 258 158 Z M148 266 Q182 254 222 246 Q230 256 204 268 Q174 278 144 274 Z M232 238 Q272 224 306 226 Q304 238 274 248 Q246 254 228 246 Z M156 352 Q198 342 246 326 Q250 338 218 352 Q182 364 152 360 Z M282 316 Q320 304 358 304 Q356 316 326 326 Q296 332 278 324 Z" fill="url(#gu-bd-water)"/>
+      <path d="M174 152 H200 M184 157 H204 M280 152 H316 M294 158 H322 M162 264 H194 M172 270 H196 M248 238 H282 M258 244 H284 M326 232 H352 M334 238 H350 M176 348 H212 M188 354 H216 M298 316 H334 M308 322 H336" stroke="#e0f2fe" stroke-opacity="0.38" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Subtle young rice seedling tufts -->
+      <path d="M166 138 L164 133 M166 138 L167 132 M166 138 L170 134 M196 128 L194 123 M196 128 L197 122 M196 128 L200 124 M224 118 L222 113 M224 118 L225 112 M224 118 L228 114 M278 136 L276 131 M278 136 L279 130 M278 136 L282 132 M312 136 L310 131 M312 136 L313 130 M312 136 L316 132 M164 206 L162 201 M164 206 L165 200 M164 206 L168 202 M198 194 L196 189 M198 194 L199 188 M198 194 L202 190 M230 182 L228 177 M230 182 L231 176 M230 182 L234 178 M274 178 L272 173 M274 178 L275 172 M274 178 L278 174 M332 174 L330 169 M332 174 L333 168 M332 174 L336 170 M158 294 L156 289 M158 294 L159 288 M158 294 L162 290 M188 286 L186 281 M188 286 L189 280 M188 286 L192 282 M224 274 L222 269 M224 274 L225 268 M224 274 L228 270 M266 262 L264 257 M266 262 L267 256 M266 262 L270 258 M298 256 L296 251 M298 256 L299 250 M298 256 L302 252 M338 254 L336 249 M338 254 L339 248 M338 254 L342 250 M186 334 L184 329 M186 334 L187 328 M186 334 L190 330 M236 322 L234 317 M236 322 L237 316 M236 322 L240 318 M286 344 L284 339 M286 344 L287 338 M286 344 L290 340 M322 338 L320 333 M322 338 L323 332 M322 338 L326 334 M214 368 L212 363 M214 368 L215 362 M214 368 L218 364 M256 362 L254 357 M256 362 L257 356 M256 362 L260 358 M296 366 L294 361 M296 366 L297 360 M296 366 L300 362" stroke="#4b8e2b" stroke-opacity="0.34" stroke-width="1.35" stroke-linecap="round"/>
+
+      <!-- Small irrigation brook tucked along the left paddy edge -->
+      <path d="M116 304 Q129 312 124 326 Q119 338 130 348" stroke="#38bdf8" stroke-opacity="0.46" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M116 304 Q129 312 124 326 Q119 338 130 348" stroke="#e0f2fe" stroke-opacity="0.55" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 6"/>
+    </g>
+
+    <!-- Outer bamboo rails & wooden posts -->
+    <rect x="12" y="13" width="478" height="478" rx="21" stroke="#0f0b1e" stroke-opacity="0.24" stroke-width="6"/>
+    <rect x="11" y="11" width="478" height="478" rx="21" stroke="#0f0b1e" stroke-width="7.2"/>
+    <rect x="11" y="11" width="478" height="478" rx="21" stroke="#d8b75e" stroke-width="3.6"/>
+    <rect x="10.2" y="10.2" width="479.6" height="479.6" rx="21.5" stroke="#f6e7a3" stroke-opacity="0.65" stroke-width="1.2"/>
+    <g fill="url(#gu-bd-post)" stroke="#0f0b1e" stroke-width="2.1">
+      <rect x="30" y="6.5" width="8" height="9" rx="2.6"/><rect x="78" y="6.5" width="8" height="9" rx="2.6"/><rect x="126" y="6.5" width="8" height="9" rx="2.6"/><rect x="174" y="6.5" width="8" height="9" rx="2.6"/><rect x="222" y="6.5" width="8" height="9" rx="2.6"/><rect x="270" y="6.5" width="8" height="9" rx="2.6"/><rect x="318" y="6.5" width="8" height="9" rx="2.6"/><rect x="366" y="6.5" width="8" height="9" rx="2.6"/><rect x="414" y="6.5" width="8" height="9" rx="2.6"/><rect x="462" y="6.5" width="8" height="9" rx="2.6"/>
+      <rect x="30" y="484.5" width="8" height="9" rx="2.6"/><rect x="78" y="484.5" width="8" height="9" rx="2.6"/><rect x="126" y="484.5" width="8" height="9" rx="2.6"/><rect x="174" y="484.5" width="8" height="9" rx="2.6"/><rect x="222" y="484.5" width="8" height="9" rx="2.6"/><rect x="270" y="484.5" width="8" height="9" rx="2.6"/><rect x="318" y="484.5" width="8" height="9" rx="2.6"/><rect x="366" y="484.5" width="8" height="9" rx="2.6"/><rect x="414" y="484.5" width="8" height="9" rx="2.6"/><rect x="462" y="484.5" width="8" height="9" rx="2.6"/>
+      <rect x="6.5" y="30" width="9" height="8" rx="2.6"/><rect x="6.5" y="78" width="9" height="8" rx="2.6"/><rect x="6.5" y="126" width="9" height="8" rx="2.6"/><rect x="6.5" y="174" width="9" height="8" rx="2.6"/><rect x="6.5" y="222" width="9" height="8" rx="2.6"/><rect x="6.5" y="270" width="9" height="8" rx="2.6"/><rect x="6.5" y="318" width="9" height="8" rx="2.6"/><rect x="6.5" y="366" width="9" height="8" rx="2.6"/><rect x="6.5" y="414" width="9" height="8" rx="2.6"/><rect x="6.5" y="462" width="9" height="8" rx="2.6"/>
+      <rect x="484.5" y="30" width="9" height="8" rx="2.6"/><rect x="484.5" y="78" width="9" height="8" rx="2.6"/><rect x="484.5" y="126" width="9" height="8" rx="2.6"/><rect x="484.5" y="174" width="9" height="8" rx="2.6"/><rect x="484.5" y="222" width="9" height="8" rx="2.6"/><rect x="484.5" y="270" width="9" height="8" rx="2.6"/><rect x="484.5" y="318" width="9" height="8" rx="2.6"/><rect x="484.5" y="366" width="9" height="8" rx="2.6"/><rect x="484.5" y="414" width="9" height="8" rx="2.6"/><rect x="484.5" y="462" width="9" height="8" rx="2.6"/>
+    </g>
+
+    <!-- Cheerful grass tufts hugging outer & inner track shoulders -->
+    <g stroke="#0f0b1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M96 15 Q93 23 88 22 Q95 21 98 16 Q100 24 106 23 Q102 19 102 15 Z" fill="#4ade80"/>
+      <path d="M242 15 Q239 23 234 22 Q241 21 244 16 Q246 24 252 23 Q248 19 248 15 Z" fill="#22c55e"/>
+      <path d="M392 15 Q389 23 384 22 Q391 21 394 16 Q396 24 402 23 Q398 19 398 15 Z" fill="#4ade80"/>
+      <path d="M485 147 Q477 144 478 139 Q479 146 484 149 Q476 151 477 157 Q481 153 485 153 Z" fill="#4ade80"/>
+      <path d="M485 295 Q477 292 478 287 Q479 294 484 297 Q476 299 477 305 Q481 301 485 301 Z" fill="#22c55e"/>
+      <path d="M485 435 Q477 432 478 427 Q479 434 484 437 Q476 439 477 445 Q481 441 485 441 Z" fill="#4ade80"/>
+      <path d="M387 485 Q384 477 379 478 Q386 479 389 484 Q391 476 397 477 Q393 481 393 485 Z" fill="#4ade80"/>
+      <path d="M241 485 Q238 477 233 478 Q240 479 243 484 Q245 476 251 477 Q247 481 247 485 Z" fill="#22c55e"/>
+      <path d="M97 485 Q94 477 89 478 Q96 479 99 484 Q101 476 107 477 Q103 481 103 485 Z" fill="#4ade80"/>
+      <path d="M15 391 Q23 388 22 383 Q21 390 16 393 Q24 395 23 401 Q19 397 15 397 Z" fill="#4ade80"/>
+      <path d="M15 201 Q23 198 22 193 Q21 200 16 203 Q24 205 23 211 Q19 207 15 207 Z" fill="#22c55e"/>
+      <path d="M15 61 Q23 58 22 53 Q21 60 16 63 Q24 65 23 71 Q19 67 15 67 Z" fill="#4ade80"/>
+
+      <path d="M167 96 Q164 88 159 89 Q166 91 169 96 Q171 87 177 89 Q173 93 173 96 Z" fill="#4ade80"/>
+      <path d="M283 96 Q280 88 275 89 Q282 91 285 96 Q287 87 293 89 Q289 93 289 96 Z" fill="#22c55e"/>
+      <path d="M404 171 Q412 168 411 163 Q409 170 404 173 Q413 175 411 181 Q407 177 404 177 Z" fill="#4ade80"/>
+      <path d="M404 329 Q412 326 411 321 Q409 328 404 331 Q413 333 411 339 Q407 335 404 335 Z" fill="#22c55e"/>
+      <path d="M357 404 Q354 412 349 411 Q356 409 359 404 Q361 413 367 411 Q363 407 363 404 Z" fill="#4ade80"/>
+      <path d="M209 404 Q206 412 201 411 Q208 409 211 404 Q213 413 219 411 Q215 407 215 404 Z" fill="#22c55e"/>
+      <path d="M96 327 Q88 324 89 319 Q91 326 96 329 Q87 331 89 337 Q93 333 96 333 Z" fill="#4ade80"/>
+      <path d="M96 177 Q88 174 89 169 Q91 176 96 179 Q87 181 89 187 Q93 183 96 183 Z" fill="#22c55e"/>
+    </g>
+
+    <!-- Inner bamboo rails & posts (top, left, right behind infield foreground props) -->
+    <rect x="100" y="101.5" width="300" height="300" rx="14" stroke="#0f0b1e" stroke-opacity="0.22" stroke-width="6.5"/>
+    <path d="M100 386 V114 Q100 100 114 100 H386 Q400 100 400 114 V386" stroke="#0f0b1e" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M100 386 V114 Q100 100 114 100 H386 Q400 100 400 114 V386" stroke="#d8b75e" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M99.2 385 V114 Q99.2 99.2 114 99.2 H386 Q399.2 99.2 399.2 114 V385" stroke="#f6e7a3" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <g fill="url(#gu-bd-post)" stroke="#0f0b1e" stroke-width="2.1">
+      <rect x="110" y="95.5" width="8" height="9" rx="2.5"/><rect x="150" y="95.5" width="8" height="9" rx="2.5"/><rect x="190" y="95.5" width="8" height="9" rx="2.5"/><rect x="230" y="95.5" width="8" height="9" rx="2.5"/><rect x="262" y="95.5" width="8" height="9" rx="2.5"/><rect x="302" y="95.5" width="8" height="9" rx="2.5"/><rect x="342" y="95.5" width="8" height="9" rx="2.5"/><rect x="382" y="95.5" width="8" height="9" rx="2.5"/>
+      <rect x="95.5" y="114" width="9" height="8" rx="2.5"/><rect x="95.5" y="154" width="9" height="8" rx="2.5"/><rect x="95.5" y="194" width="9" height="8" rx="2.5"/><rect x="95.5" y="234" width="9" height="8" rx="2.5"/><rect x="95.5" y="266" width="9" height="8" rx="2.5"/><rect x="95.5" y="306" width="9" height="8" rx="2.5"/><rect x="95.5" y="346" width="9" height="8" rx="2.5"/>
+      <rect x="395.5" y="114" width="9" height="8" rx="2.5"/><rect x="395.5" y="154" width="9" height="8" rx="2.5"/><rect x="395.5" y="194" width="9" height="8" rx="2.5"/><rect x="395.5" y="234" width="9" height="8" rx="2.5"/><rect x="395.5" y="266" width="9" height="8" rx="2.5"/><rect x="395.5" y="306" width="9" height="8" rx="2.5"/><rect x="395.5" y="346" width="9" height="8" rx="2.5"/>
+    </g>
+
+    <!-- Infield perimeter flowers (top, bottom, corners — keeps central UI zone calm) -->
+    <g stroke="#0f0b1e" stroke-width="1.25" stroke-linejoin="round">
+      <g transform="translate(182 111)">
+        <ellipse cx="-5" cy="2" rx="3.4" ry="1.8" fill="#22c55e" transform="rotate(-20 -5 2)"/><ellipse cx="5" cy="2" rx="3.4" ry="1.8" fill="#22c55e" transform="rotate(20 5 2)"/>
+        <use href="#gu-bd-flw-shape" fill="#ffffff"/><circle cx="0" cy="0" r="1.9" fill="#facc15" stroke="none"/>
+      </g>
+      <g transform="translate(230 110)">
+        <ellipse cx="-5" cy="1.5" rx="3.2" ry="1.7" fill="#22c55e" transform="rotate(-15 -5 1.5)"/>
+        <use href="#gu-bd-flw-shape" fill="#f472b6"/><circle cx="0" cy="0" r="1.7" fill="#fef08a" stroke="none"/>
+      </g>
+      <g transform="translate(278 111)">
+        <ellipse cx="5" cy="1.5" rx="3.2" ry="1.7" fill="#22c55e" transform="rotate(15 5 1.5)"/>
+        <use href="#gu-bd-flw-shape" fill="#fbbf24"/><circle cx="0" cy="0" r="1.7" fill="#ea580c" stroke="none"/>
+      </g>
+      <g transform="translate(194 389)">
+        <ellipse cx="-5" cy="1.5" rx="3.2" ry="1.7" fill="#22c55e" transform="rotate(-15 -5 1.5)"/>
+        <use href="#gu-bd-flw-shape" fill="#f472b6"/><circle cx="0" cy="0" r="1.7" fill="#fef08a" stroke="none"/>
+      </g>
+      <g transform="translate(245 390)">
+        <ellipse cx="5" cy="1.5" rx="3.2" ry="1.7" fill="#22c55e" transform="rotate(15 5 1.5)"/>
+        <use href="#gu-bd-flw-shape" fill="#ffffff"/><circle cx="0" cy="0" r="1.8" fill="#facc15" stroke="none"/>
+      </g>
+      <g transform="translate(294 389)">
+        <ellipse cx="-5" cy="1.5" rx="3.2" ry="1.7" fill="#22c55e" transform="rotate(-15 -5 1.5)"/>
+        <use href="#gu-bd-flw-shape" fill="#fbbf24"/><circle cx="0" cy="0" r="1.7" fill="#ea580c" stroke="none"/>
+      </g>
+      <g transform="translate(389 175) scale(0.9)"><use href="#gu-bd-flw-shape" fill="#f472b6"/><circle cx="0" cy="0" r="1.6" fill="#fef08a" stroke="none"/></g>
+      <g transform="translate(389 389) scale(0.9)"><use href="#gu-bd-flw-shape" fill="#facc15"/><circle cx="0" cy="0" r="1.6" fill="#ea580c" stroke="none"/></g>
+    </g>
+
+    <!-- TOP-LEFT CORNER: Cozy bamboo hut / village warung -->
+    <g>
+      <ellipse cx="131" cy="147" rx="24" ry="7.5" fill="#0f0b1e" fill-opacity="0.28"/>
+      <g stroke="#0f0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="112" y="130" width="4.5" height="17" rx="1.5" fill="url(#gu-bd-bamboo)"/>
+        <rect x="144" y="130" width="4.5" height="17" rx="1.5" fill="url(#gu-bd-bamboo)"/>
+        <rect x="115" y="128" width="30" height="14" fill="#3f1706"/>
+        <rect x="114" y="136" width="32" height="9.5" rx="2" fill="#e5b968"/>
+        <path d="M116 140 H144 M124 137 V144.5 M134 137 V144.5" stroke="#92400e" stroke-width="1.2"/>
+      </g>
+      <g stroke="#0f0b1e" stroke-width="1.2">
+        <circle cx="121" cy="134.5" r="2.2" fill="#38bdf8"/><circle cx="127" cy="134.5" r="2.2" fill="#facc15"/><circle cx="139" cy="134.5" r="2.1" fill="#f43f5e"/>
+      </g>
+      <rect x="122" y="146" width="16" height="4.2" rx="1.6" fill="#c98241" stroke="#0f0b1e" stroke-width="1.6"/>
+      <g stroke="#0f0b1e" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M114 130 L118 135 L122 130 Z" fill="#ef4444"/><path d="M124 130 L128 135 L132 130 Z" fill="#facc15"/><path d="M134 130 L138 135 L142 130 Z" fill="#38bdf8"/>
+      </g>
+      <path d="M105 130 L117 110 H143 L155 130 Q143 133 130 132 Q117 133 105 130 Z" fill="url(#gu-bd-roof)" stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M115 129 L121 114 M125 130 L127 114 M135 130 L133 114 M145 129 L139 114" stroke="#92400e" stroke-opacity="0.52" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M118 115 H140" stroke="#fef9c3" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+      <rect x="114" y="107.5" width="32" height="5" rx="2.5" fill="url(#gu-bd-bamboo)" stroke="#0f0b1e" stroke-width="2.2"/>
+    </g>
+
+    <!-- LEFT EDGE UPPER: Tropical banana plant -->
+    <g>
+      <ellipse cx="118" cy="184" rx="13" ry="4.8" fill="#0f0b1e" fill-opacity="0.22"/>
+      <g stroke="#0f0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M118 182 Q115 164 127 152 Q134 159 131 169 L127 168 L130 172 Q126 179 120 183 Z" fill="#22c55e"/>
+        <path d="M117 181 Q105 173 104 157 Q112 158 117 167 L113 170 L118 171 Q120 177 119 182 Z" fill="url(#gu-bd-banana)"/>
+        <path d="M119 182 Q132 170 142 176 Q139 184 130 184 L129 181 L126 185 Q122 185 119 183 Z" fill="url(#gu-bd-banana)"/>
+        <path d="M117 182 Q105 182 104 192 Q114 193 121 185 Z" fill="#4ade80"/>
+        <path d="M122 177 Q129 177 130 184 Q125 186 121 181 Z" fill="#facc15"/>
+      </g>
+      <path d="M118 180 Q122 167 127 158 M117 179 Q110 171 108 162 M121 181 Q131 177 137 178" stroke="#ecfccb" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="118" cy="182" r="2.6" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.5"/>
+    </g>
+
+    <!-- LEFT EDGE MID: 2 Cheering villagers -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(115 215)">
+        <ellipse cx="0" cy="9" rx="7" ry="2.8" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 3 Q-9 -1 -10 -7 M4 3 Q9 -1 10 -7" stroke="#0f0b1e" stroke-width="4.2"/>
+        <path d="M-4 3 Q-9 -1 -10 -7 M4 3 Q9 -1 10 -7" stroke="#38bdf8" stroke-width="1.8"/>
+        <path d="M-5 1.5 H5 L6 8.5 H-6 Z" fill="#0ea5e9" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+      <g transform="translate(116 239)">
+        <ellipse cx="0" cy="9" rx="7" ry="2.8" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 3 Q-9 -1 -9 -6 M4 3 Q9 -1 10 -7" stroke="#0f0b1e" stroke-width="4.2"/>
+        <path d="M-4 3 Q-9 -1 -9 -6 M4 3 Q9 -1 10 -7" stroke="#facc15" stroke-width="1.8"/>
+        <path d="M-5 1.5 H5 L6 8.5 H-6 Z" fill="#eab308" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-band-head"/>
+        <path d="M-4.8 -5.5 Q0 -7.5 4.8 -5.5 L4.4 -3.6 Q0 -5.4 -4.4 -3.6 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- LEFT EDGE LOWER-MID: Banana plant + bamboo water spout (pancuran) -->
+    <g>
+      <ellipse cx="118" cy="285" rx="13" ry="4.8" fill="#0f0b1e" fill-opacity="0.22"/>
+      <g stroke="#0f0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M117 282 Q104 274 104 259 Q113 261 118 272 L115 274 L119 276 Z" fill="#4ade80"/>
+        <path d="M119 281 Q121 261 134 257 Q137 267 128 276 L125 275 L126 279 Z" fill="url(#gu-bd-banana)"/>
+        <path d="M120 284 Q134 277 141 286 Q133 292 121 287 Z" fill="#22c55e"/>
+        <path d="M116 284 Q105 287 107 296 Q116 294 120 286 Z" fill="url(#gu-bd-banana)"/>
+      </g>
+      <path d="M118 281 Q125 270 131 263 M117 281 Q110 272 108 264" stroke="#ecfccb" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="118" cy="283" r="2.4" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.5"/>
+      <path d="M107 302 L120 306" stroke="#0f0b1e" stroke-width="5.6" stroke-linecap="round"/>
+      <path d="M107 302 L120 306" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M121 307 Q126 309 127 315" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="127" cy="316" rx="5.2" ry="2.2" stroke="#e0f2fe" stroke-opacity="0.82" stroke-width="1.3"/>
+    </g>
+
+    <!-- TOP-RIGHT CORNER: Cheering villagers + coconut palm -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(318 117)">
+        <ellipse cx="0" cy="8.5" rx="6.5" ry="2.6" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#f472b6" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 8 H-6 Z" fill="#ec4899" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+      <g transform="translate(338 117)">
+        <ellipse cx="0" cy="8.5" rx="6.5" ry="2.6" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q9 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q9 -2 9 -7" stroke="#38bdf8" stroke-width="1.7"/>
+        <path d="M9 -7 V-15" stroke="#0f0b1e" stroke-width="1.6"/>
+        <path d="M9 -15 L16 -12.5 L9 -10 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="1.3"/>
+        <path d="M-5 1 H5 L6 8 H-6 Z" fill="#0ea5e9" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-band-head"/>
+        <path d="M-4.8 -5.5 Q0 -7.5 4.8 -5.5 L4.4 -3.6 Q0 -5.4 -4.4 -3.6 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="1.2"/>
+      </g>
+    </g>
+    <g>
+      <ellipse cx="383" cy="162" rx="14" ry="5.5" fill="#0f0b1e" fill-opacity="0.26"/>
+      <path d="M385 161 Q388 145 379 130" stroke="#0f0b1e" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M385 161 Q388 145 379 130" stroke="url(#gu-bd-trunk)" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M383 153 L388 152 M383 146 L388 145 M381 139 L386 137" stroke="#5c3111" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="#78350f" stroke="#0f0b1e" stroke-width="1.7"><circle cx="376" cy="133" r="3.4"/><circle cx="382" cy="133.5" r="3.4"/><circle cx="379" cy="129.5" r="3.3"/></g>
+      <g stroke="#0f0b1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M378 128 Q363 118 354 130 Q361 129 364 127 L365 130 Q372 128 378 131 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M379 127 Q369 111 378 105 Q383 113 381 127 Z" fill="#4ade80"/>
+        <path d="M380 127 Q392 110 401 118 Q393 124 382 129 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M381 129 Q398 125 402 137 Q392 136 381 132 Z" fill="#22c55e"/>
+        <path d="M380 131 Q393 142 388 152 Q382 144 378 133 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M377 131 Q363 138 361 148 Q371 143 379 133 Z" fill="#4ade80"/>
+      </g>
+      <circle cx="379" cy="129" r="2.7" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.5"/>
+    </g>
+
+    <!-- RIGHT EDGE: Cheering villagers + banana plant + small coconut palm -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(384 196)">
+        <ellipse cx="0" cy="8.5" rx="6.5" ry="2.6" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q9 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q9 -2 9 -7" stroke="#facc15" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 8 H-6 Z" fill="#eab308" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+      <g transform="translate(384 221)">
+        <ellipse cx="0" cy="8.5" rx="6.5" ry="2.6" fill="#0f0b1e" fill-opacity="0.22"/>
+        <path d="M-4 2 Q-9 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-9 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#a855f7" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 8 H-6 Z" fill="#9333ea" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-band-head"/>
+        <path d="M-4.8 -5.5 Q0 -7.5 4.8 -5.5 L4.4 -3.6 Q0 -5.4 -4.4 -3.6 Z" fill="#22d3ee" stroke="#0f0b1e" stroke-width="1.2"/>
+      </g>
+    </g>
+    <g>
+      <ellipse cx="381" cy="274" rx="13" ry="4.8" fill="#0f0b1e" fill-opacity="0.22"/>
+      <g stroke="#0f0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M380 270 Q363 261 360 272 Q368 279 380 274 Z" fill="url(#gu-bd-banana)"/>
+        <path d="M380 268 Q371 250 383 245 Q391 256 383 269 Z" fill="#4ade80"/>
+        <path d="M382 269 Q395 256 397 270 Q390 278 382 273 Z" fill="url(#gu-bd-banana)"/>
+        <path d="M380 273 Q369 282 377 288 Q386 283 383 274 Z" fill="#22c55e"/>
+        <path d="M372 267 Q368 273 372 278 Q377 276 377 270 Z" fill="#facc15"/>
+      </g>
+      <path d="M380 269 Q370 268 365 271 M381 268 Q381 258 383 251" stroke="#ecfccb" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="381" cy="271" r="2.5" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.5"/>
+    </g>
+    <g>
+      <ellipse cx="385" cy="328" rx="11" ry="4.5" fill="#0f0b1e" fill-opacity="0.22"/>
+      <path d="M386 327 Q388 317 382 308" stroke="#0f0b1e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M386 327 Q388 317 382 308" stroke="url(#gu-bd-trunk)" stroke-width="3.6" stroke-linecap="round"/>
+      <g stroke="#0f0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M381 307 Q368 301 364 312 Q373 312 381 310 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M382 306 Q377 294 386 293 Q388 300 384 307 Z" fill="#4ade80"/>
+        <path d="M383 307 Q395 299 399 309 Q391 312 383 310 Z" fill="#22c55e"/>
+        <path d="M382 309 Q391 319 385 324 Q380 318 380 310 Z" fill="url(#gu-bd-palm)"/>
+      </g>
+      <circle cx="382" cy="308" r="2.2" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.4"/>
+    </g>
+
+    <!-- BOTTOM-LEFT CORNER: Coconut palm + cheering crowd -->
+    <g>
+      <ellipse cx="119" cy="368" rx="14" ry="5" fill="#0f0b1e" fill-opacity="0.25"/>
+      <path d="M117 367 Q114 351 124 338" stroke="#0f0b1e" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M117 367 Q114 351 124 338" stroke="url(#gu-bd-trunk)" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M115 359 L120 358 M115 352 L120 351 M118 345 L123 344" stroke="#5c3111" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="#78350f" stroke="#0f0b1e" stroke-width="1.7"><circle cx="121" cy="341" r="3.4"/><circle cx="127" cy="341.5" r="3.4"/><circle cx="124" cy="337.5" r="3.3"/></g>
+      <g stroke="#0f0b1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M123 336 Q107 328 102 340 Q113 339 122 339 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M124 335 Q116 319 126 316 Q131 325 126 336 Z" fill="#4ade80"/>
+        <path d="M125 336 Q139 323 146 333 Q136 337 126 339 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M126 339 Q143 338 145 350 Q134 347 125 341 Z" fill="#22c55e"/>
+        <path d="M123 340 Q111 350 111 360 Q120 353 125 342 Z" fill="url(#gu-bd-palm)"/>
+        <path d="M125 341 Q135 353 130 361 Q124 354 123 342 Z" fill="#4ade80"/>
+      </g>
+      <circle cx="124" cy="338" r="2.7" fill="#84cc16" stroke="#0f0b1e" stroke-width="1.5"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(120 387)">
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#f87171" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 9 H-6 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+      <g transform="translate(140 387)">
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q9 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q9 -2 9 -7" stroke="#38bdf8" stroke-width="1.7"/>
+        <path d="M9 -7 V-15" stroke="#0f0b1e" stroke-width="1.6"/>
+        <path d="M9 -15 L16 -12.5 L9 -10 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="1.3"/>
+        <path d="M-5 1 H5 L6 9 H-6 Z" fill="#0ea5e9" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-band-head"/>
+        <path d="M-4.8 -5.5 Q0 -7.5 4.8 -5.5 L4.4 -3.6 Q0 -5.4 -4.4 -3.6 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(160 388)">
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#facc15" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 9 H-6 Z" fill="#eab308" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+    </g>
+
+    <!-- BOTTOM-RIGHT CORNER: Cheering villagers + scarecrow (orang-orangan sawah) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(328 388)">
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -9 -7 M4 2 Q8 -2 9 -7" stroke="#2dd4bf" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 9 H-6 Z" fill="#14b8a6" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-cap-head"/>
+      </g>
+      <g transform="translate(347 387)">
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q8 -2 9 -7" stroke="#0f0b1e" stroke-width="4"/>
+        <path d="M-4 2 Q-8 -2 -8 -7 M4 2 Q8 -2 9 -7" stroke="#f472b6" stroke-width="1.7"/>
+        <path d="M-5 1 H5 L6 9 H-6 Z" fill="#ec4899" stroke="#0f0b1e" stroke-width="1.8"/>
+        <use href="#gu-bd-band-head"/>
+        <path d="M-4.8 -5.5 Q0 -7.5 4.8 -5.5 L4.4 -3.6 Q0 -5.4 -4.4 -3.6 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="1.2"/>
+      </g>
+    </g>
+    <g transform="translate(376 364)" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="21" rx="11" ry="4" fill="#0f0b1e" fill-opacity="0.25"/>
+      <path d="M0 -8 V20" stroke="#0f0b1e" stroke-width="5.6"/><path d="M0 -8 V20" stroke="#c5d86d" stroke-width="2.4"/>
+      <path d="M-16 -2 L16 -4" stroke="#0f0b1e" stroke-width="5"/><path d="M-16 -2 L16 -4" stroke="#d4b158" stroke-width="2.1"/>
+      <path d="M-14 -2 L-19 -5 M-14 -2 L-19 -1 M-14 -1 L-18 2 M14 -4 L19 -7 M14 -4 L19 -3 M14 -3 L18 0" stroke="#fde047" stroke-width="1.8"/>
+      <path d="M-12 -5 H12 L10 3 H7 L9 12 H-9 L-7 3 H-10 Z" fill="#ef4444" stroke="#0f0b1e" stroke-width="2"/>
+      <rect x="1" y="3" width="5" height="5" rx="1" fill="#facc15" stroke="#0f0b1e" stroke-width="1.2"/>
+      <path d="M-7 6 H7" stroke="#fde68a" stroke-width="2"/>
+      <circle cx="0" cy="-11" r="6.2" fill="#fde68a" stroke="#0f0b1e" stroke-width="2"/>
+      <circle cx="-2.2" cy="-11.2" r="1.1" fill="#0f0b1e"/><circle cx="2.2" cy="-11.2" r="1.1" fill="#0f0b1e"/>
+      <path d="M-2.4 -8.4 Q0 -6.5 2.4 -8.4" stroke="#0f0b1e" stroke-width="1.3"/>
+      <path d="M-11 -13 L-1 -24 L10 -15 Q-1 -17 -11 -13 Z" fill="url(#gu-bd-caping)" stroke="#0f0b1e" stroke-width="2"/>
+      <g transform="translate(-12 -7)">
+        <ellipse cx="0" cy="0" rx="3.4" ry="2.6" fill="#38bdf8" stroke="#0f0b1e" stroke-width="1.4"/>
+        <path d="M3 -0.5 L5.5 -1.4 L3.3 0.8 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="0.9"/>
+        <circle cx="1.4" cy="-0.8" r="0.7" fill="#0f0b1e"/>
+      </g>
+    </g>
+
+    <!-- Bottom inner bamboo rail & posts (in front of bottom cheering crowd for 2.5D depth) -->
+    <path d="M100 386 Q100 400 114 400 H386 Q400 400 400 386" stroke="#0f0b1e" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M100 386 Q100 400 114 400 H386 Q400 400 400 386" stroke="#d8b75e" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M101 386 Q101 399.2 114 399.2 H386 Q399 399.2 399 386" stroke="#f6e7a3" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <g fill="url(#gu-bd-post)" stroke="#0f0b1e" stroke-width="2.1">
+      <rect x="110" y="395.5" width="8" height="9" rx="2.5"/><rect x="150" y="395.5" width="8" height="9" rx="2.5"/><rect x="190" y="395.5" width="8" height="9" rx="2.5"/><rect x="230" y="395.5" width="8" height="9" rx="2.5"/><rect x="262" y="395.5" width="8" height="9" rx="2.5"/><rect x="302" y="395.5" width="8" height="9" rx="2.5"/><rect x="342" y="395.5" width="8" height="9" rx="2.5"/><rect x="382" y="395.5" width="8" height="9" rx="2.5"/>
+      <rect x="95.5" y="378" width="9" height="8" rx="2.5"/><rect x="395.5" y="378" width="9" height="8" rx="2.5"/>
+    </g>
+  </g>
+
+  <!-- Outer rounded dark board frame -->
+  <rect x="2" y="2" width="496" height="496" rx="24" stroke="#0f0b1e" stroke-width="4"/>
+</svg>

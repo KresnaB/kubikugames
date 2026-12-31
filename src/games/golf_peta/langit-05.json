@@ -1,0 +1,17 @@
+{
+  "id": "langit-05", "name": "Estafet Awan", "theme": "langit", "par": 4,
+  "desc": "Awan-awan berpapasan sebentar. Tumpangi satu, lalu oper bola ke pulau berikutnya.",
+  "start": [0,14,0], "goal": [18,11,-33.4],
+  "rute": [[0,13.2,-7.4],[8,13.2,-7.4],[8,12.6,-16],[8,11.8,-24],[18,11.8,-24]],
+  "isi": [
+    {"k":"bundar","p":[0,0],"r":3,"y":14,"tebal":1.6},
+    {"k":"lantai","a":[-3,-11],"b":[3,-4.4],"y":13.2,"tebal":1.4,"s":"lem","jalan":{"ke":[8,0,0],"t":7,"d":0}},
+    {"k":"bundar","p":[8,-16],"r":3.6,"y":12.6,"tebal":1.6},
+    {"k":"bemper","p":[10.6,-14.4],"y":12.6,"r":0.5},
+    {"k":"lantai","a":[5,-27.2],"b":[11,-21],"y":11.8,"tebal":1.4,"s":"lem","jalan":{"ke":[10,0,0],"t":8,"d":0.3}},
+    {"k":"bundar","p":[1.2,-24],"r":1.7,"y":11.8,"tebal":1.6},
+    {"k":"kotak","p":[1,11.8,-24]},
+    {"k":"bundar","p":[18,-32.4],"r":3.6,"y":11,"tebal":1.6},
+    {"k":"tembok","a":[16.4,-36.2],"b":[19.6,-35.7],"y":11,"h":0.6}
+  ]
+}

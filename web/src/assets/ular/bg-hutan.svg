@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <clipPath id="ul-hut-clip">
+      <rect x="0" y="0" width="1000" height="1000"/>
+    </clipPath>
+    <linearGradient id="ul-hut-base" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#69c962"/>
+      <stop offset="50%" stop-color="#52b855"/>
+      <stop offset="100%" stop-color="#3fa04a"/>
+    </linearGradient>
+    <radialGradient id="ul-hut-sun" cx="320" cy="280" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a7f37c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#3fa04a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Plump top-down forest bush -->
+    <g id="ul-hut-bush">
+      <ellipse cx="4" cy="10" rx="44" ry="32" fill="#0f0b1e" fill-opacity="0.16"/>
+      <path d="M-36 6 C-46 -8 -34 -28 -16 -24 C-10 -40 16 -40 22 -22 C40 -26 50 -4 38 12 C44 26 24 36 8 28 C-4 36 -26 32 -28 18 C-40 18 -42 10 -36 6 Z" fill="#2e8b47" stroke="#0f0b1e" stroke-opacity="0.65" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M-24 -6 C-28 -18 -14 -28 0 -22 C12 -30 28 -18 24 -4 C30 8 16 18 4 14 C-8 20 -26 12 -24 -6 Z" fill="#3da355"/>
+      <path d="M-16 -14 Q-4 -22 8 -16 M-22 2 Q-14 -4 -6 0" stroke="#86efac" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tropical fern rosette -->
+    <g id="ul-hut-fern" stroke="#0f0b1e" stroke-opacity="0.6" stroke-width="2.6" stroke-linejoin="round">
+      <ellipse cx="2" cy="5" rx="28" ry="24" fill="#0f0b1e" fill-opacity="0.12" stroke="none"/>
+      <path d="M0 0 C-10 -12 -10 -30 0 -38 C10 -30 10 -12 0 0 Z" fill="#34b358"/>
+      <path d="M0 0 C12 -10 28 -12 36 -2 C28 8 12 8 0 0 Z" fill="#46c466"/>
+      <path d="M0 0 C10 12 10 28 0 36 C-10 28 -10 12 0 0 Z" fill="#2e9e4f"/>
+      <path d="M0 0 C-12 10 -28 10 -36 0 C-28 -10 -12 -10 0 0 Z" fill="#46c466"/>
+      <path d="M0 0 C-18 -8 -28 -22 -24 -30 C-14 -28 -4 -14 0 0 Z" fill="#5fd178"/>
+      <path d="M0 0 C18 8 28 22 24 30 C14 28 4 14 0 0 Z" fill="#34b358"/>
+      <circle cx="0" cy="0" r="5" fill="#86efac"/>
+    </g>
+
+    <!-- Broad jungle leaf -->
+    <g id="ul-hut-leaf" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M0 24 C-18 14 -24 -8 -10 -24 C-4 -18 -2 -16 0 -28 C16 -14 22 10 0 24 Z" fill="#35a654"/>
+      <path d="M0 22 V-18 M0 6 L-10 -2 M0 -2 L10 -10" stroke="#86efac" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Smooth mossy pebbles -->
+    <g id="ul-hut-stone" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.6">
+      <ellipse cx="-6" cy="4" rx="18" ry="12" fill="#94a3b8"/>
+      <path d="M-16 0 Q-6 -6 6 -2" stroke="#e2e8f0" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="14" cy="10" rx="11" ry="8" fill="#cbd5e1"/>
+      <ellipse cx="10" cy="-7" rx="8" ry="6" fill="#84cc16"/>
+    </g>
+
+    <!-- Cute 5-petal flowers -->
+    <g id="ul-hut-flw-w" stroke="#0f0b1e" stroke-opacity="0.55" stroke-width="2">
+      <circle cx="0" cy="-8" r="5.5" fill="#f8fafc"/>
+      <circle cx="7.6" cy="-2.5" r="5.5" fill="#f8fafc"/>
+      <circle cx="4.7" cy="6.5" r="5.5" fill="#f8fafc"/>
+      <circle cx="-4.7" cy="6.5" r="5.5" fill="#f8fafc"/>
+      <circle cx="-7.6" cy="-2.5" r="5.5" fill="#f8fafc"/>
+      <circle cx="0" cy="0" r="4.5" fill="#facc15" stroke="none"/>
+    </g>
+    <g id="ul-hut-flw-p" stroke="#0f0b1e" stroke-opacity="0.55" stroke-width="2">
+      <circle cx="0" cy="-7.5" r="5.2" fill="#f9a8d4"/>
+      <circle cx="7.2" cy="-2.3" r="5.2" fill="#f9a8d4"/>
+      <circle cx="4.4" cy="6.1" r="5.2" fill="#f9a8d4"/>
+      <circle cx="-4.4" cy="6.1" r="5.2" fill="#f9a8d4"/>
+      <circle cx="-7.2" cy="-2.3" r="5.2" fill="#f9a8d4"/>
+      <circle cx="0" cy="0" r="4" fill="#fef08a" stroke="none"/>
+    </g>
+    <g id="ul-hut-flw-y" stroke="#0f0b1e" stroke-opacity="0.55" stroke-width="2">
+      <circle cx="0" cy="-7.5" r="5.2" fill="#fde047"/>
+      <circle cx="7.2" cy="-2.3" r="5.2" fill="#fde047"/>
+      <circle cx="4.4" cy="6.1" r="5.2" fill="#fde047"/>
+      <circle cx="-4.4" cy="6.1" r="5.2" fill="#fde047"/>
+      <circle cx="-7.2" cy="-2.3" r="5.2" fill="#fde047"/>
+      <circle cx="0" cy="0" r="3.8" fill="#f97316" stroke="none"/>
+    </g>
+
+    <!-- Subtle grass tuft -->
+    <path id="ul-hut-tuft" d="M-9 6 Q-12 -4 -7 -10 M0 7 Q0 -5 2 -13 M8 6 Q12 -3 10 -9" stroke="#267a3b" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/>
+  </defs>
+
+  <g clip-path="url(#ul-hut-clip)">
+    <!-- Base lush jungle floor -->
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-hut-base)"/>
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-hut-sun)"/>
+
+    <!-- Soft organic meadow & moss terrain patches (medium contrast, calm under grid) -->
+    <g fill="#7bd66b" fill-opacity="0.42">
+      <ellipse cx="170" cy="180" rx="150" ry="110" transform="rotate(-14 170 180)"/>
+      <ellipse cx="640" cy="190" rx="170" ry="115" transform="rotate(12 640 190)"/>
+      <ellipse cx="290" cy="540" rx="165" ry="125" transform="rotate(18 290 540)"/>
+      <ellipse cx="780" cy="590" rx="160" ry="115" transform="rotate(-16 780 590)"/>
+      <ellipse cx="490" cy="840" rx="190" ry="110" transform="rotate(-8 490 840)"/>
+      <ellipse cx="140" cy="870" rx="135" ry="95" transform="rotate(15 140 870)"/>
+    </g>
+    <g fill="#2d8242" fill-opacity="0.28">
+      <ellipse cx="430" cy="120" rx="130" ry="85" transform="rotate(8 430 120)"/>
+      <ellipse cx="890" cy="240" rx="140" ry="110" transform="rotate(-20 890 240)"/>
+      <ellipse cx="110" cy="430" rx="125" ry="100" transform="rotate(-12 110 430)"/>
+      <ellipse cx="560" cy="470" rx="150" ry="105" transform="rotate(14 560 470)"/>
+      <ellipse cx="890" cy="860" rx="150" ry="115" transform="rotate(12 890 860)"/>
+      <ellipse cx="320" cy="760" rx="120" ry="85" transform="rotate(-10 320 760)"/>
+    </g>
+
+    <!-- Soft winding forest moss path ribbon -->
+    <path d="M-40 760 C160 720 260 610 440 570 C620 530 740 410 1040 360" stroke="#9be082" stroke-opacity="0.24" stroke-width="110" stroke-linecap="round"/>
+    <path d="M180 -40 C240 160 390 250 470 420 C550 590 670 760 760 1040" stroke="#9be082" stroke-opacity="0.18" stroke-width="95" stroke-linecap="round"/>
+
+    <!-- Evenly scattered grass tufts -->
+    <g>
+      <use href="#ul-hut-tuft" transform="translate(135 120)"/>
+      <use href="#ul-hut-tuft" transform="translate(310 95) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(530 130)"/>
+      <use href="#ul-hut-tuft" transform="translate(740 110) scale(1.1)"/>
+      <use href="#ul-hut-tuft" transform="translate(910 165) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(90 290)"/>
+      <use href="#ul-hut-tuft" transform="translate(275 265) scale(1.05)"/>
+      <use href="#ul-hut-tuft" transform="translate(465 310) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(690 280)"/>
+      <use href="#ul-hut-tuft" transform="translate(865 340) scale(1.05)"/>
+      <use href="#ul-hut-tuft" transform="translate(170 455)"/>
+      <use href="#ul-hut-tuft" transform="translate(380 435) scale(0.95)"/>
+      <use href="#ul-hut-tuft" transform="translate(605 470)"/>
+      <use href="#ul-hut-tuft" transform="translate(795 450) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(945 535)"/>
+      <use href="#ul-hut-tuft" transform="translate(115 635) scale(1.05)"/>
+      <use href="#ul-hut-tuft" transform="translate(300 620)"/>
+      <use href="#ul-hut-tuft" transform="translate(515 655) scale(0.95)"/>
+      <use href="#ul-hut-tuft" transform="translate(710 640)"/>
+      <use href="#ul-hut-tuft" transform="translate(880 715) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(195 815)"/>
+      <use href="#ul-hut-tuft" transform="translate(410 795) scale(1.05)"/>
+      <use href="#ul-hut-tuft" transform="translate(615 830) scale(0.9)"/>
+      <use href="#ul-hut-tuft" transform="translate(815 860)"/>
+      <use href="#ul-hut-tuft" transform="translate(315 935)"/>
+      <use href="#ul-hut-tuft" transform="translate(560 945) scale(0.95)"/>
+      <use href="#ul-hut-tuft" transform="translate(925 915)"/>
+    </g>
+
+    <!-- Smooth pebbles scattered evenly -->
+    <g>
+      <use href="#ul-hut-stone" transform="translate(225 145) rotate(-12) scale(0.9)"/>
+      <use href="#ul-hut-stone" transform="translate(615 110) rotate(18) scale(0.85)"/>
+      <use href="#ul-hut-stone" transform="translate(830 225) rotate(-8) scale(0.95)"/>
+      <use href="#ul-hut-stone" transform="translate(150 380) rotate(14) scale(0.85)"/>
+      <use href="#ul-hut-stone" transform="translate(490 365) rotate(-20) scale(0.8)"/>
+      <use href="#ul-hut-stone" transform="translate(745 520) rotate(10) scale(0.9)"/>
+      <use href="#ul-hut-stone" transform="translate(245 710) rotate(-14) scale(0.9)"/>
+      <use href="#ul-hut-stone" transform="translate(575 745) rotate(22) scale(0.85)"/>
+      <use href="#ul-hut-stone" transform="translate(865 795) rotate(-15) scale(0.9)"/>
+      <use href="#ul-hut-stone" transform="translate(430 915) rotate(6) scale(0.85)"/>
+    </g>
+
+    <!-- Broad jungle leaves -->
+    <g>
+      <use href="#ul-hut-leaf" transform="translate(160 225) rotate(-32) scale(0.95)"/>
+      <use href="#ul-hut-leaf" transform="translate(415 190) rotate(40) scale(0.85)"/>
+      <use href="#ul-hut-leaf" transform="translate(715 180) rotate(-24) scale(0.9)"/>
+      <use href="#ul-hut-leaf" transform="translate(935 280) rotate(52) scale(0.95)"/>
+      <use href="#ul-hut-leaf" transform="translate(335 345) rotate(-50) scale(0.85)"/>
+      <use href="#ul-hut-leaf" transform="translate(650 365) rotate(28) scale(0.85)"/>
+      <use href="#ul-hut-leaf" transform="translate(230 540) rotate(35) scale(0.9)"/>
+      <use href="#ul-hut-leaf" transform="translate(460 555) rotate(-42) scale(0.8)"/>
+      <use href="#ul-hut-leaf" transform="translate(840 580) rotate(22) scale(0.95)"/>
+      <use href="#ul-hut-leaf" transform="translate(120 740) rotate(-25) scale(0.9)"/>
+      <use href="#ul-hut-leaf" transform="translate(390 715) rotate(48) scale(0.85)"/>
+      <use href="#ul-hut-leaf" transform="translate(685 760) rotate(-38) scale(0.9)"/>
+      <use href="#ul-hut-leaf" transform="translate(260 895) rotate(20) scale(0.88)"/>
+      <use href="#ul-hut-leaf" transform="translate(755 930) rotate(-28) scale(0.92)"/>
+    </g>
+
+    <!-- Tropical ferns distributed calmly across the map -->
+    <g>
+      <use href="#ul-hut-fern" transform="translate(95 160) rotate(15) scale(0.95)"/>
+      <use href="#ul-hut-fern" transform="translate(495 95) rotate(32) scale(0.85)"/>
+      <use href="#ul-hut-fern" transform="translate(895 115) rotate(-18) scale(0.9)"/>
+      <use href="#ul-hut-fern" transform="translate(285 215) rotate(24) scale(0.75)"/>
+      <use href="#ul-hut-fern" transform="translate(795 315) rotate(-25) scale(0.8)"/>
+      <use href="#ul-hut-fern" transform="translate(105 515) rotate(12) scale(0.9)"/>
+      <use href="#ul-hut-fern" transform="translate(555 435) rotate(40) scale(0.72)"/>
+      <use href="#ul-hut-fern" transform="translate(915 475) rotate(-15) scale(0.88)"/>
+      <use href="#ul-hut-fern" transform="translate(345 625) rotate(-22) scale(0.76)"/>
+      <use href="#ul-hut-fern" transform="translate(655 615) rotate(18) scale(0.78)"/>
+      <use href="#ul-hut-fern" transform="translate(155 885) rotate(35) scale(0.92)"/>
+      <use href="#ul-hut-fern" transform="translate(515 865) rotate(-10) scale(0.84)"/>
+      <use href="#ul-hut-fern" transform="translate(905 875) rotate(28) scale(0.95)"/>
+    </g>
+
+    <!-- Rounded forest bushes (anchored around perimeter & light accents mid-board) -->
+    <g>
+      <use href="#ul-hut-bush" transform="translate(68 62) scale(1.15)"/>
+      <use href="#ul-hut-bush" transform="translate(365 55) scale(0.95)"/>
+      <use href="#ul-hut-bush" transform="translate(765 58) scale(1.05)"/>
+      <use href="#ul-hut-bush" transform="translate(955 78) scale(1.1)"/>
+      <use href="#ul-hut-bush" transform="translate(52 335) scale(0.95)"/>
+      <use href="#ul-hut-bush" transform="translate(952 375) scale(0.98)"/>
+      <use href="#ul-hut-bush" transform="translate(215 310) scale(0.76)"/>
+      <use href="#ul-hut-bush" transform="translate(715 265) scale(0.74)"/>
+      <use href="#ul-hut-bush" transform="translate(385 495) scale(0.72)"/>
+      <use href="#ul-hut-bush" transform="translate(770 685) scale(0.78)"/>
+      <use href="#ul-hut-bush" transform="translate(56 675) scale(1.02)"/>
+      <use href="#ul-hut-bush" transform="translate(948 670) scale(1.04)"/>
+      <use href="#ul-hut-bush" transform="translate(74 945) scale(1.18)"/>
+      <use href="#ul-hut-bush" transform="translate(355 955) scale(0.95)"/>
+      <use href="#ul-hut-bush" transform="translate(675 950) scale(1.02)"/>
+      <use href="#ul-hut-bush" transform="translate(945 948) scale(1.15)"/>
+    </g>
+
+    <!-- Cheerful tiny wildflowers scattered evenly -->
+    <g>
+      <use href="#ul-hut-flw-w" transform="translate(155 92) scale(0.9)"/>
+      <use href="#ul-hut-flw-p" transform="translate(295 148) scale(0.85)"/>
+      <use href="#ul-hut-flw-y" transform="translate(565 178) scale(0.9)"/>
+      <use href="#ul-hut-flw-w" transform="translate(835 142) scale(0.85)"/>
+      <use href="#ul-hut-flw-p" transform="translate(125 255) scale(0.9)"/>
+      <use href="#ul-hut-flw-y" transform="translate(435 282) scale(0.85)"/>
+      <use href="#ul-hut-flw-w" transform="translate(635 298) scale(0.85)"/>
+      <use href="#ul-hut-flw-p" transform="translate(875 295) scale(0.9)"/>
+      <use href="#ul-hut-flw-y" transform="translate(225 435) scale(0.85)"/>
+      <use href="#ul-hut-flw-w" transform="translate(505 495) scale(0.85)"/>
+      <use href="#ul-hut-flw-p" transform="translate(730 425) scale(0.9)"/>
+      <use href="#ul-hut-flw-y" transform="translate(900 595) scale(0.85)"/>
+      <use href="#ul-hut-flw-w" transform="translate(165 605) scale(0.9)"/>
+      <use href="#ul-hut-flw-p" transform="translate(425 655) scale(0.85)"/>
+      <use href="#ul-hut-flw-y" transform="translate(620 695) scale(0.85)"/>
+      <use href="#ul-hut-flw-w" transform="translate(845 730) scale(0.9)"/>
+      <use href="#ul-hut-flw-p" transform="translate(225 835) scale(0.9)"/>
+      <use href="#ul-hut-flw-y" transform="translate(465 825) scale(0.85)"/>
+      <use href="#ul-hut-flw-w" transform="translate(725 855) scale(0.9)"/>
+      <use href="#ul-hut-flw-p" transform="translate(585 918) scale(0.85)"/>
+    </g>
+  </g>
+</svg>

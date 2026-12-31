@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" fill="none">
+  <defs>
+    <linearGradient id="mo-cbk-bg" x1="10" y1="6" x2="90" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="mo-cbk-slime" x1="34" y1="50" x2="66" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+    <clipPath id="mo-cbk-clip">
+      <rect x="7" y="7" width="86" height="126" rx="7"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card outer body -->
+  <rect x="2.5" y="2.5" width="95" height="135" rx="10" fill="url(#mo-cbk-bg)" stroke="#0f0b1e" stroke-width="4"/>
+
+  <!-- Repeating subtle purple/indigo diamond lattice pattern inside card -->
+  <g clip-path="url(#mo-cbk-clip)">
+    <g stroke="#a855f7" stroke-opacity="0.24" stroke-width="1.8">
+      <path d="M-10 30 L50 -30 M-10 56 L76 -30 M-10 82 L102 -30 M-10 108 L110 -12 M-10 134 L110 14 M10 140 L110 40 M36 140 L110 66 M62 140 L110 92"/>
+      <path d="M110 30 L50 -30 M110 56 L24 -30 M110 82 L-2 -30 M110 108 L-10 -12 M110 134 L-10 14 M90 140 L-10 40 M64 140 L-10 66 M38 140 L-10 92"/>
+    </g>
+    <!-- Soft radial vignette glow behind emblem -->
+    <circle cx="50" cy="70" r="34" fill="#a855f7" fill-opacity="0.2"/>
+  </g>
+
+  <!-- Inner ornamental border -->
+  <rect x="9" y="9" width="82" height="122" rx="6" stroke="#c084fc" stroke-opacity="0.65" stroke-width="2.2"/>
+  <rect x="13" y="13" width="74" height="114" rx="4" stroke="#818cf8" stroke-opacity="0.38" stroke-width="1.2"/>
+
+  <!-- Cute corner diamond/sparkle pips -->
+  <g fill="#facc15" stroke="#0f0b1e" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M18 16 L21 20 L18 24 L15 20 Z"/>
+    <path d="M82 16 L85 20 L82 24 L79 20 Z"/>
+    <path d="M18 116 L21 120 L18 124 L15 120 Z"/>
+    <path d="M82 116 L85 120 L82 124 L79 120 Z"/>
+  </g>
+
+  <!-- Top & bottom decorative slime dots -->
+  <g fill="#c084fc" fill-opacity="0.7">
+    <circle cx="50" cy="24" r="3"/>
+    <circle cx="41" cy="25" r="1.8"/>
+    <circle cx="59" cy="25" r="1.8"/>
+    <circle cx="50" cy="116" r="3"/>
+    <circle cx="41" cy="115" r="1.8"/>
+    <circle cx="59" cy="115" r="1.8"/>
+  </g>
+
+  <!-- Center Medallion & Cute Monster Face Emblem -->
+  <circle cx="50" cy="70" r="26" fill="#1e1b4b" stroke="#0f0b1e" stroke-width="3.2"/>
+  <circle cx="50" cy="70" r="22.5" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Mini Cute Purple Slime Monster Face -->
+  <g>
+    <path d="M32 79
+             C30 69 32 56 42 52
+             C45 50 47 47 50 48
+             C53 49 54 52 57 51
+             C65 51 70 61 68 74
+             C68 80 65 85 59 85
+             C54 85 52 83 48 85
+             C42 87 34 85 32 79 Z" fill="url(#mo-cbk-slime)" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Glossy shine -->
+    <path d="M38 58 Q44 53 52 55" stroke="#f3e8ff" stroke-opacity="0.8" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Asymmetrical googly eyes -->
+    <circle cx="43" cy="66" r="5.2" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.2"/>
+    <circle cx="44" cy="66.5" r="2.2" fill="#0f0b1e"/>
+    <circle cx="44.8" cy="65.3" r="0.8" fill="#ffffff"/>
+
+    <circle cx="57" cy="65" r="6.2" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.2"/>
+    <circle cx="56" cy="65.5" r="2.5" fill="#0f0b1e"/>
+    <circle cx="56.9" cy="64.2" r="0.9" fill="#ffffff"/>
+
+    <!-- Cute goofy open smile with two rounded teeth -->
+    <path d="M40 74 Q50 72 60 74 C60 82 40 82 40 74 Z" fill="#2e1065" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M44 74 C44 78 48 78 48 74 Z" fill="#ffffff"/>
+    <path d="M53 74 C53 78 57 78 57 74 Z" fill="#ffffff"/>
+    <ellipse cx="50" cy="79.2" rx="3.4" ry="1.5" fill="#f472b6"/>
+  </g>
+</svg>

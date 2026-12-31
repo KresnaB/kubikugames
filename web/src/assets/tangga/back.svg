@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none">
+  <defs>
+    <linearGradient id="tg-back-bg" x1="0" y1="0" x2="200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <radialGradient id="tg-back-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tg-back-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="tg-back-med" x1="40" y1="76" x2="160" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <clipPath id="tg-back-clip">
+      <rect x="6" y="6" width="188" height="288" rx="17"/>
+    </clipPath>
+    <pattern id="tg-back-pat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32 V24 H8 V16 H16 V8 H24 V0 H32" stroke="#a78bfa" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="square"/>
+      <path d="M0 16 V8 H8 V0 M16 32 V24 H24 V16 H32" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="square"/>
+      <path d="M4 20 L6.5 22.5 L4 25 L1.5 22.5 Z M20 4 L22.5 6.5 L20 9 L17.5 6.5 Z" fill="#fbbf24" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Thin white outer card frame -->
+  <rect x="0" y="0" width="200" height="300" rx="22" fill="#f8fafc"/>
+
+  <g clip-path="url(#tg-back-clip)">
+    <!-- Deep indigo-violet base with glow & diagonal stair pattern -->
+    <rect x="6" y="6" width="188" height="288" rx="17" fill="url(#tg-back-bg)"/>
+    <rect x="6" y="6" width="188" height="288" fill="url(#tg-back-glow)"/>
+    <rect x="6" y="6" width="188" height="288" fill="url(#tg-back-pat)"/>
+
+    <!-- Gold double inner frame -->
+    <rect x="14" y="14" width="172" height="272" rx="12" stroke="url(#tg-back-gold)" stroke-width="2.4" stroke-opacity="0.82"/>
+    <rect x="21" y="21" width="158" height="258" rx="8" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.2"/>
+
+    <!-- Stepped gold corner ornaments -->
+    <g stroke="url(#tg-back-gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 44 V32 H32 V22 H44"/>
+      <path d="M178 44 V32 H168 V22 H156"/>
+      <path d="M22 256 V268 H32 V278 H44"/>
+      <path d="M178 256 V268 H168 V278 H156"/>
+    </g>
+    <g fill="#fde047" fill-opacity="0.85">
+      <path d="M35 35 L39 39 L35 43 L31 39 Z"/>
+      <path d="M165 35 L169 39 L165 43 L161 39 Z"/>
+      <path d="M35 257 L39 261 L35 265 L31 261 Z"/>
+      <path d="M165 257 L169 261 L165 265 L161 261 Z"/>
+    </g>
+
+    <!-- Top & bottom symmetrical ascending/descending chevrons -->
+    <g stroke="url(#tg-back-gold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75">
+      <path d="M78 52 L100 36 L122 52"/>
+      <path d="M87 58 L100 48 L113 58"/>
+      <path d="M78 248 L100 264 L122 248"/>
+      <path d="M87 242 L100 252 L113 242"/>
+    </g>
+
+    <!-- Soft shadow behind central diamond medallion -->
+    <path d="M100 78 L162 152 L100 226 L38 152 Z" fill="#0f0b1e" fill-opacity="0.45"/>
+
+    <!-- Central Diamond Medallion -->
+    <path d="M100 74 L160 150 L100 226 L40 150 Z" fill="url(#tg-back-med)" stroke="#0f0b1e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M100 74 L160 150 L100 226 L40 150 Z" stroke="url(#tg-back-gold)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M100 85 L150 150 L100 215 L50 150 Z" stroke="#fde047" stroke-opacity="0.42" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Inner Emblem: Golden 4-Step Staircase -->
+    <path d="M74 176 V167 H87 V158 H100 V149 H113 V140 H126 V176 Z" fill="url(#tg-back-gold)" stroke="#0f0b1e" stroke-width="3.6" stroke-linejoin="round"/>
+    <g stroke="#ffffff" stroke-opacity="0.78" stroke-width="2" stroke-linecap="round">
+      <line x1="77" y1="170" x2="85" y2="170"/>
+      <line x1="90" y1="161" x2="98" y2="161"/>
+      <line x1="103" y1="152" x2="111" y2="152"/>
+      <line x1="116" y1="143" x2="123" y2="143"/>
+    </g>
+    <!-- Ascending highlight line along the steps -->
+    <path d="M74 156 L108 130" stroke="#fef08a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+
+    <!-- Radiant Star above the Staircase -->
+    <g transform="translate(100 118)">
+      <path d="M0 -15 L3.8 -5.4 L14 -4.5 L6.2 2.2 L8.6 12.2 L0 6.8 L-8.6 12.2 L-6.2 2.2 L-14 -4.5 L-3.8 -5.4 Z" fill="url(#tg-back-gold)" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="0" cy="-1" r="2.6" fill="#ffffff" fill-opacity="0.9"/>
+    </g>
+
+    <!-- Decorative sparkles inside lower medallion -->
+    <path d="M100 185 L102 190 L107 192 L102 194 L100 199 L98 194 L93 192 L98 190 Z" fill="#fef08a" fill-opacity="0.85"/>
+    <circle cx="84" cy="190" r="2.2" fill="#a78bfa" fill-opacity="0.85"/>
+    <circle cx="116" cy="190" r="2.2" fill="#a78bfa" fill-opacity="0.85"/>
+
+    <!-- Four Cardinal Color Jewels on Medallion Tips -->
+    <g stroke="#0f0b1e" stroke-width="2.6">
+      <circle cx="100" cy="74" r="6" fill="#e11d48"/>
+      <circle cx="160" cy="150" r="6" fill="#eab308"/>
+      <circle cx="100" cy="226" r="6" fill="#16a34a"/>
+      <circle cx="40" cy="150" r="6" fill="#2563eb"/>
+    </g>
+    <g fill="#ffffff" fill-opacity="0.8">
+      <circle cx="98.3" cy="72.3" r="1.6"/>
+      <circle cx="158.3" cy="148.3" r="1.6"/>
+      <circle cx="98.3" cy="224.3" r="1.6"/>
+      <circle cx="38.3" cy="148.3" r="1.6"/>
+    </g>
+  </g>
+</svg>

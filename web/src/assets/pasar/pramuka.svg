@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="pramuka-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="pramuka-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#pramuka-bg)"/>
+
+  <!-- Clipped Khaki Scout Uniform & Red-White Neckerchief (Setangan Leher Merah Putih) -->
+  <g clip-path="url(#pramuka-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Classic Indonesian Pramuka khaki-tan shirt -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#d9a05b"/>
+    <!-- Dark brown shoulder tabs -->
+    <rect x="27" y="88" width="16" height="6" rx="2.5" fill="#78350f" stroke-width="2.5"/>
+    <rect x="85" y="88" width="16" height="6" rx="2.5" fill="#78350f" stroke-width="2.5"/>
+    <!-- Shirt pockets -->
+    <rect x="33" y="105" width="18" height="14" rx="3" fill="#c68a44" stroke-width="2.6"/>
+    <rect x="77" y="105" width="18" height="14" rx="3" fill="#c68a44" stroke-width="2.6"/>
+    <!-- Iconic Setangan Leher Merah Putih (Red & White Scout Neckerchief!) -->
+    <!-- Outer red scarf -->
+    <path d="M40 83 L64 119 L88 83 Q64 90 40 83 Z" fill="#ef4444"/>
+    <!-- Inner crisp white triangle -->
+    <path d="M49 85 L64 109 L79 85 Q64 89 49 85 Z" fill="#f8fafc"/>
+    <!-- Red/Gold Scout Ring (Cincin Hasduk) -->
+    <rect x="58" y="92" width="12" height="8" rx="3" fill="#facc15" stroke-width="2.8"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="74" width="14" height="13" rx="5" fill="#cb8e5e"/>
+    <circle cx="41" cy="59" r="5.5" fill="#d99c6c"/>
+    <circle cx="87" cy="59" r="5.5" fill="#d99c6c"/>
+    <rect x="42" y="36" width="44" height="45" rx="20" fill="#e1a676"/>
+    <!-- Short neat hair peeking under beret -->
+    <path d="M42 48 C44 41 52 40 58 43" fill="#27272a" stroke-width="2.5"/>
+  </g>
+
+  <!-- Iconic Baret Cokelat (Brown Scout Beret with Gold Badge) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tilted dark brown scout beret popping top-right -->
+    <path d="M36 42 C34 25 56 15 80 18 C97 20 100 32 94 42 C78 36 52 38 36 42 Z" fill="#78350f"/>
+    <!-- Beret leather trim band -->
+    <path d="M38 42 Q64 36 90 42" stroke="#451a03" stroke-width="4" fill="none"/>
+    <!-- Gold scout emblem pin on beret -->
+    <circle cx="49" cy="32" r="5.2" fill="#facc15" stroke-width="2.6"/>
+  </g>
+
+  <!-- Confident Friendly Scout Face -->
+  <ellipse cx="49" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="79" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 79 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M56 68 Q64 75 72 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

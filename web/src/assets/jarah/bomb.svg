@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="jr-bmb-body" cx="22" cy="30" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="45%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </radialGradient>
+    <linearGradient id="jr-bmb-cap" x1="36" y1="16" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="jr-bmb-spark" x1="46" y1="4" x2="60" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="28" cy="58" rx="18" ry="4" fill="#0f0b1e" fill-opacity="0.5"/>
+
+  <!-- Curved Burning Rope Fuse -->
+  <path d="M43 20 Q46 11 52 13" stroke="#0f0b1e" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M43 20 Q46 11 52 13" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Metal Fuse Collar / Cap -->
+  <g transform="translate(41 24) rotate(36)">
+    <rect x="-7" y="-6" width="14" height="9" rx="3" fill="url(#jr-bmb-cap)" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M-3.5 -3 H3.5" stroke="#f8fafc" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Round Cartoon Bomb Sphere (high contrast on dark background) -->
+  <circle cx="28" cy="39" r="20" fill="url(#jr-bmb-body)" stroke="#0f0b1e" stroke-width="3.6"/>
+  <!-- Subtle cool rim light on lower-right so it separates cleanly from #0f0b1e -->
+  <path d="M43 44 A17 17 0 0 1 25 56" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Crisp glossy cartoon specular highlight -->
+  <path d="M15 35 A14 14 0 0 1 24 25" stroke="#ffffff" stroke-opacity="0.88" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="14.5" cy="41.5" r="2" fill="#ffffff" fill-opacity="0.8"/>
+
+  <!-- Fiery Lit Spark Burst at Fuse Tip -->
+  <g stroke="#0f0b1e" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M52 3 L54.4 9.2 L61 7.6 L56.5 12.6 L61.5 17.5 L54.8 16.5 L53.2 22.8 L50.2 16.8 L44 18.2 L48.2 13.2 L44.2 8.2 L50.4 9.5 Z" fill="url(#jr-bmb-spark)"/>
+  </g>
+  <!-- Hot bright yellow/white spark core -->
+  <path d="M52.5 8 L54 11.5 L57.5 12.8 L54 14.2 L52.5 17.8 L51 14.2 L47.5 12.8 L51 11.5 Z" fill="#fef9c3"/>
+  <!-- Tiny flying embers -->
+  <circle cx="43" cy="5.5" r="2" fill="#facc15"/>
+  <circle cx="60" cy="23" r="1.8" fill="#fb923c"/>
+</svg>

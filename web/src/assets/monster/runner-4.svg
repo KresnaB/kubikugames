@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none">
+  <defs>
+    <linearGradient id="mo-r4-skin" x1="36" y1="24" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff1e6"/>
+      <stop offset="60%" stop-color="#ffe0c2"/>
+      <stop offset="100%" stop-color="#fec594"/>
+    </linearGradient>
+    <linearGradient id="mo-r4-shirt" x1="38" y1="68" x2="82" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="mo-r4-hat" x1="34" y1="10" x2="88" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="145.5" rx="27" ry="4.5" fill="#0f0b1e" fill-opacity="0.35"/>
+
+  <!-- Back arm pumping forward-left -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 78 Q30 73 21 83 Q21 89 28 90 L46 88 Z" fill="#eab308"/>
+    <circle cx="20" cy="86" r="6.3" fill="url(#mo-r4-skin)"/>
+  </g>
+
+  <!-- Back leg kicking back-right -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 103 L85 113 L80 123 L62 112 Z" fill="#312e81"/>
+    <path d="M81 116 L95 127 L89 134 L75 123 Z" fill="url(#mo-r4-skin)"/>
+    <path d="M88 125 L100 120 Q107 121 106 129 L97 140 Q92 144 87 140 L82 132 Z" fill="#facc15"/>
+    <path d="M98 139 L106 128 L102 125 L92 138 Z" fill="#ffffff" stroke-width="2.4"/>
+  </g>
+
+  <!-- Front leg striding left, foot touching y=146 -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 102 L38 119 L51 124 L61 108 Z" fill="#312e81"/>
+    <path d="M40 119 L43 135 L53 135 L51 121 Z" fill="url(#mo-r4-skin)"/>
+    <path d="M42 133 H55 V142 Q55 146 49 146 H31 Q25 146 27 140 Q30 134 42 133 Z" fill="#facc15"/>
+    <path d="M27 143 H55 V146 H31 Q27 146 27 143 Z" fill="#ffffff" stroke-width="2.4"/>
+    <path d="M35 137 H43" stroke="#0f0b1e" stroke-width="2.2"/>
+  </g>
+
+  <!-- Torso: bright yellow jacket-shirt -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 71 Q59 67 74 73 L78 103 Q77 109 69 109 H46 Q40 109 41 102 Z" fill="url(#mo-r4-shirt)"/>
+  </g>
+  <!-- Center zip & quilted shine -->
+  <path d="M58 72 L57 108" stroke="#0f0b1e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M46 75 L43 102 H48 L51 75 Z" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M43 102 H76 L75 107 H44 Z" fill="#0f0b1e" fill-opacity="0.14"/>
+
+  <!-- Front arm flailing back-right -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 78 Q83 82 91 93 Q86 98 79 93 L64 87 Z" fill="#facc15"/>
+    <circle cx="91" cy="95" r="6.3" fill="url(#mo-r4-skin)"/>
+  </g>
+
+  <!-- Neck -->
+  <rect x="52" y="64" width="12" height="10" rx="4" fill="#fec594" stroke="#0f0b1e" stroke-width="3.2"/>
+
+  <!-- Head -->
+  <g>
+    <circle cx="36" cy="48" r="5.8" fill="#fec594" stroke="#0f0b1e" stroke-width="3.4"/>
+    <rect x="37" y="21" width="46" height="46" rx="22" fill="url(#mo-r4-skin)" stroke="#0f0b1e" stroke-width="3.8"/>
+
+    <!-- Ginger hair bangs peeking under beanie -->
+    <path d="M37 42 Q43 34 50 38 Q56 32 64 38 Q71 33 78 39 L82 32 H37 Z" fill="#ea580c" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Knitted bobble beanie with flying pom-pom to the right -->
+    <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Bouncing pom-pom -->
+      <circle cx="88" cy="17" r="7.5" fill="#f8fafc"/>
+      <!-- Beanie dome -->
+      <path d="M35 33 C36 10 82 10 84 33 Z" fill="url(#mo-r4-hat)"/>
+      <!-- Dark indigo stripe & ribbed cuff -->
+      <path d="M38 24 Q60 19 81 24" stroke="#312e81" stroke-width="4.5"/>
+      <rect x="33" y="28" width="53" height="9" rx="4.5" fill="#312e81"/>
+    </g>
+    <path d="M44 17 Q56 12 69 15" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Rosy cheeks & cute freckles -->
+    <ellipse cx="51" cy="54" rx="4.5" ry="2.7" fill="#f472b6" fill-opacity="0.5"/>
+    <ellipse cx="78" cy="54" rx="3.8" ry="2.5" fill="#f472b6" fill-opacity="0.5"/>
+
+    <!-- Wide startled eyes looking RIGHT -->
+    <circle cx="57.5" cy="46" r="6.4" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.8"/>
+    <circle cx="60.4" cy="46" r="2.6" fill="#0f0b1e"/>
+    <circle cx="61.2" cy="44.8" r="1" fill="#ffffff"/>
+
+    <circle cx="74.5" cy="46" r="5.6" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.8"/>
+    <circle cx="77" cy="46" r="2.4" fill="#0f0b1e"/>
+    <circle cx="77.7" cy="44.9" r="0.9" fill="#ffffff"/>
+
+    <!-- Raised brows -->
+    <path d="M51 37 Q57 34 62 37" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M70 37 Q75 34 80 37" stroke="#0f0b1e" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Funny clenched-teeth "EEEK!" grin -->
+    <rect x="59" y="55" width="17" height="8" rx="4" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.6"/>
+    <path d="M64 55.5 V62.5 M70 55.5 V62.5 M60 59 H75" stroke="#0f0b1e" stroke-width="1.6"/>
+  </g>
+
+  <!-- Sweat drop -->
+  <path d="M26 29 Q20 23 23 19 Q28 21 30 27 Q29 30 26 29 Z" fill="#38bdf8" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="nelayan-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="nelayan-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#nelayan-bg)"/>
+
+  <!-- Clipped Nautical Striped Fisherman Shirt -->
+  <g clip-path="url(#nelayan-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#f8fafc"/>
+    <!-- Bold navy horizontal stripes -->
+    <path d="M26 96 H102" stroke="#1e3a8a" stroke-width="6.5"/>
+    <path d="M20 109 H108" stroke="#1e3a8a" stroke-width="6.5"/>
+    <path d="M17 121 H111" stroke="#1e3a8a" stroke-width="6.5"/>
+    <!-- Re-outline torso -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="none"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Sun-Tanned Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="56" y="75" width="16" height="13" rx="5" fill="#b8794a"/>
+    <circle cx="40" cy="60" r="5.8" fill="#c68655"/>
+    <circle cx="88" cy="60" r="5.8" fill="#c68655"/>
+    <rect x="41" y="38" width="46" height="44" rx="20" fill="#d29260"/>
+  </g>
+
+  <!-- Iconic Kupluk Rajut Biru (Chunky Ribbed Blue Knit Beanie!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tall rounded knit beanie crown -->
+    <path d="M38 41 C37 18 50 11 64 11 C78 11 91 18 90 41 Z" fill="#1d4ed8"/>
+    <!-- Knit vertical rib lines -->
+    <path d="M51 16 C49 24 49 30 49 35 M64 13 V35 M77 16 C79 24 79 30 79 35" stroke="#60a5fa" stroke-width="2.6"/>
+    <!-- Chunky folded ribbed cuff -->
+    <rect x="35" y="33" width="58" height="12" rx="6" fill="#2563eb"/>
+    <path d="M46 35 V43 M58 35 V43 M70 35 V43 M82 35 V43" stroke="#1e3a8a" stroke-width="2.4"/>
+  </g>
+
+  <!-- Jolly Fisherman Face -->
+  <ellipse cx="49" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <ellipse cx="79" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 Q55 47 60 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M68 50 Q73 47 79 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Cheerful beard trim & big grin -->
+  <path d="M55 67 Q64 76 73 67 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic Ikan Besar (Big Fresh Silvery-Blue Fish Held Across Front-Right!) -->
+  <g transform="rotate(-18 92 98)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Forked tail fin -->
+    <path d="M64 102 L48 92 L53 103 L49 114 Z" fill="#0284c7"/>
+    <!-- Dorsal fin -->
+    <path d="M77 88 C84 78 96 79 101 88 Z" fill="#0369a1"/>
+    <!-- Plump curving fish body -->
+    <path d="M62 102 C70 84 104 82 121 99 C105 118 72 117 62 102 Z" fill="#38bdf8"/>
+    <!-- Silvery belly highlight -->
+    <path d="M71 107 C82 113 102 113 114 104" stroke="#e0f2fe" stroke-width="4" fill="none"/>
+    <!-- Gill arc & scales -->
+    <path d="M101 91 Q97 100 102 109" stroke="#0f0b1e" stroke-width="2.8" fill="none"/>
+    <path d="M84 96 Q87 100 84 104 M92 95 Q95 99 92 103" stroke="#0284c7" stroke-width="2.4" fill="none"/>
+    <!-- Cute big fish eye -->
+    <circle cx="110" cy="97" r="3.6" fill="#f8fafc" stroke-width="2.2"/>
+    <circle cx="111" cy="97" r="1.6" fill="#0f0b1e" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <defs>
+    <linearGradient id="hm-cube-top" x1="-46" y1="-82" x2="76" y2="-46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="hm-cube-side" x1="46" y1="-76" x2="82" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="hm-cube-front" x1="-52" y1="-52" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="hm-hand" x1="-12" y1="-14" x2="14" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="hm-mouth" x1="0" y1="10" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d61f69"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="hm-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7562f2"/>
+      <stop offset="100%" stop-color="#5b45e8"/>
+    </linearGradient>
+    <linearGradient id="hm-coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7f6e"/>
+      <stop offset="100%" stop-color="#f0614f"/>
+    </linearGradient>
+    <linearGradient id="hm-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="hm-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3efff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow directly under both planted shoes (visible on light cream & dark charcoal) -->
+  <ellipse cx="232" cy="312" rx="82" ry="11" fill="#7562f2" fill-opacity="0.3"/>
+
+  <!-- Deliberate Sparkles & Confetti Accents -->
+  <g>
+    <!-- Sticker contour backing for dark-background readability -->
+    <g fill="#f8f6ff" stroke="#f8f6ff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M186 44 L189.5 52.5 L198 56 L189.5 59.5 L186 68 L182.5 59.5 L174 56 L182.5 52.5 Z"/>
+      <path d="M428 141 L431.2 148.8 L439 152 L431.2 155.2 L428 163 L424.8 155.2 L417 152 L424.8 148.8 Z"/>
+      <path d="M146 305 L148.6 311.4 L155 314 L148.6 316.6 L146 323 L143.4 316.6 L137 314 L143.4 311.4 Z"/>
+      <rect x="-10" y="-4.5" width="20" height="9" rx="4.5" transform="translate(284 48) rotate(22)"/>
+      <path d="M0 -9.5 L8.5 0 L0 9.5 L-8.5 0 Z" transform="translate(46 154) rotate(-14)"/>
+    </g>
+    <!-- Outlined sparkles & confetti -->
+    <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M186 44 L189.5 52.5 L198 56 L189.5 59.5 L186 68 L182.5 59.5 L174 56 L182.5 52.5 Z" fill="#facc15"/>
+      <path d="M428 141 L431.2 148.8 L439 152 L431.2 155.2 L428 163 L424.8 155.2 L417 152 L424.8 148.8 Z" fill="#22d3ee"/>
+      <path d="M146 305 L148.6 311.4 L155 314 L148.6 316.6 L146 323 L143.4 316.6 L137 314 L143.4 311.4 Z" fill="#ec4899"/>
+      <rect x="-10" y="-4.5" width="20" height="9" rx="4.5" fill="#5b45e8" transform="translate(284 48) rotate(22)"/>
+      <path d="M0 -9.5 L8.5 0 L0 9.5 L-8.5 0 Z" fill="#0f8a73" transform="translate(46 154) rotate(-14)"/>
+    </g>
+  </g>
+
+  <!-- Prop 1: Tumbling Red Die (Upper-Left) -->
+  <g transform="translate(102 86) rotate(-16)">
+    <!-- Unified sticker contour -->
+    <path d="M-13 22 L13 22 A9 9 0 0 0 19.36 19.36 L32.36 6.36 A9 9 0 0 0 35 0 L35 -26 A9 9 0 0 0 26 -35 L0 -35 A9 9 0 0 0 -6.36 -32.36 L-19.36 -19.36 A9 9 0 0 0 -22 -13 L-22 13 A9 9 0 0 0 -13 22 Z" fill="#f8f6ff" stroke="#f8f6ff" stroke-width="11.5" stroke-linejoin="round"/>
+    <!-- 3D faces -->
+    <path d="M-19.36 -19.36 L-6.36 -32.36 A9 9 0 0 1 0 -35 L26 -35 A9 9 0 0 1 32.36 -32.36 L19.36 -19.36 L13 -13 L-13 -13 Z" fill="#ff9687"/>
+    <path d="M19.36 -19.36 L32.36 -32.36 A9 9 0 0 1 35 -26 L35 0 A9 9 0 0 1 32.36 6.36 L19.36 19.36 L13 13 L13 -13 Z" fill="#d84a39"/>
+    <rect x="-22" y="-22" width="44" height="44" rx="9" fill="url(#hm-coral)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Outer back rim & top-right crease -->
+    <path d="M-19.36 -19.36 L-6.36 -32.36 A9 9 0 0 1 0 -35 L26 -35 A9 9 0 0 1 35 -26 L35 0 A9 9 0 0 1 32.36 6.36 L19.36 19.36" stroke="#0f0b1e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19.36 -19.36 L32.36 -32.36" stroke="#0f0b1e" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Edge shine -->
+    <path d="M-14 -15 H-2" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Clean white pips -->
+    <g fill="#ffffff">
+      <circle cx="-10" cy="-10" r="4"/>
+      <circle cx="0" cy="0" r="4"/>
+      <circle cx="10" cy="10" r="4"/>
+      <ellipse cx="0" cy="-28.5" rx="3.6" ry="2.2"/>
+      <ellipse cx="17" cy="-28.5" rx="3.6" ry="2.2"/>
+      <ellipse cx="28.5" cy="-8" rx="2.3" ry="3.6"/>
+    </g>
+  </g>
+
+  <!-- Prop 2: Fanned Pair of Playing Cards (Lower-Left) -->
+  <g transform="translate(86 246)">
+    <!-- Unified sticker contour behind both cards -->
+    <g fill="#f8f6ff" stroke="#f8f6ff" stroke-width="11.5" stroke-linejoin="round">
+      <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(-24 -8) rotate(-18)"/>
+      <rect x="-30" y="-42" width="60" height="84" rx="10" transform="translate(22 10) rotate(12)"/>
+    </g>
+
+    <!-- Back Card: Symmetric Black Spade (unobscured) -->
+    <g transform="translate(-24 -8) rotate(-18)">
+      <rect x="-30" y="-42" width="60" height="84" rx="10" fill="url(#hm-card)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Top-left corner mini spade -->
+      <path d="M-19 -33 C-19.8 -31 -23.6 -27.8 -23.6 -25.4 C-23.6 -23.5 -21.6 -22.8 -20 -24 C-20.1 -22.6 -20.8 -21.6 -21.7 -20.8 H-16.3 C-17.2 -21.6 -17.9 -22.6 -18 -24 C-16.4 -22.8 -14.4 -23.5 -14.4 -25.4 C-14.4 -27.8 -18.2 -31 -19 -33 Z" fill="#0f0b1e"/>
+      <!-- Center symmetric spade -->
+      <path d="M0 -17 C-2 -12 -13 -3 -13 4 C-13 9.5 -7.5 11.5 -3 8 C-3.2 12 -5 15 -7.5 17 H7.5 C5 15 3.2 12 3 8 C7.5 11.5 13 9.5 13 4 C13 -3 2 -12 0 -17 Z" fill="#0f0b1e"/>
+      <path d="M-6.5 3.5 C-6.8 0 -4 -4 -1.5 -7" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Front Card: Symmetric Coral-Red Heart -->
+    <g transform="translate(22 10) rotate(12)">
+      <rect x="-30" y="-42" width="60" height="84" rx="10" fill="url(#hm-card)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Corner mini hearts -->
+      <path d="M-19 -29.5 C-18 -32.6 -13.8 -32.4 -13.8 -28.7 C-13.8 -25.7 -17.3 -23.4 -19 -22 C-20.7 -23.4 -24.2 -25.7 -24.2 -28.7 C-24.2 -32.4 -20 -32.6 -19 -29.5 Z" fill="#f0614f"/>
+      <path d="M19 29.5 C18 32.6 13.8 32.4 13.8 28.7 C13.8 25.7 17.3 23.4 19 22 C20.7 23.4 24.2 25.7 24.2 28.7 C24.2 32.4 20 32.6 19 29.5 Z" fill="#f0614f"/>
+      <!-- Center symmetric heart -->
+      <path d="M0 -7 C3 -16 15.5 -15.5 15.5 -4.5 C15.5 4.5 5 11.5 0 16 C-5 11.5 -15.5 4.5 -15.5 -4.5 C-15.5 -15.5 -3 -16 0 -7 Z" fill="#f0614f"/>
+      <path d="M-8.5 -5.5 C-8.5 -9.2 -5 -10.2 -3 -7.8" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Prop 3: Yellow Speech Bubble with Exclamation Mark (Upper-Right) -->
+  <g transform="translate(366 84) rotate(7)">
+    <path d="M-28 -27 H28 Q42 -27 42 -13 V13 Q42 27 28 27 H-8 L-24 41 L-20 27 H-28 Q-42 27 -42 13 V-13 Q-42 -27 -28 -27 Z" fill="#f8f6ff" stroke="#f8f6ff" stroke-width="11.5" stroke-linejoin="round"/>
+    <path d="M-28 -27 H28 Q42 -27 42 -13 V13 Q42 27 28 27 H-8 L-24 41 L-20 27 H-28 Q-42 27 -42 13 V-13 Q-42 -27 -28 -27 Z" fill="url(#hm-yellow)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-28 -18 H-6" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Vector exclamation mark -->
+    <path d="M-5.5 -17 H5.5 C7 -17 7.5 -15 6.8 -12.5 L4 1 C3.5 3.2 2 4 0 4 C-2 4 -3.5 3.2 -4 1 L-6.8 -12.5 C-7.5 -15 -7 -17 -5.5 -17 Z" fill="#f0614f" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="13.5" r="4.8" fill="#f0614f" stroke="#0f0b1e" stroke-width="3.2"/>
+  </g>
+
+  <!-- Prop 4: Chunky Pencil + Short Teal Doodle (Lower-Right) -->
+  <g transform="translate(388 278)">
+    <!-- Unified sticker contour for doodle & pencil -->
+    <g stroke="#f8f6ff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-52 22 C-38 24 -22 16 -20 4 C-18 -7 -31 -7 -30 4 C-29 17 -8 18 6 6" stroke-width="16.5"/>
+      <path d="M0 0 L17 -9.5 H66 Q72 -9.5 72 -3.5 V3.5 Q72 9.5 66 9.5 H17 Z" fill="#f8f6ff" stroke-width="11.5" transform="translate(7 5) rotate(-48)"/>
+    </g>
+    <!-- Short teal loop-de-loop doodle -->
+    <path d="M-52 22 C-38 24 -22 16 -20 4 C-18 -7 -31 -7 -30 4 C-29 17 -8 18 6 6" stroke="#0f0b1e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-52 22 C-38 24 -22 16 -20 4 C-18 -7 -31 -7 -30 4 C-29 17 -8 18 6 6" stroke="#0f8a73" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Chunky angled pencil -->
+    <g transform="translate(7 5) rotate(-48)">
+      <path d="M0 0 L17 -9.5 V9.5 Z" fill="#fff8e7" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 0 L7 -3.9 V3.9 Z" fill="#0f0b1e"/>
+      <rect x="17" y="-9.5" width="34" height="19" fill="url(#hm-yellow)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M19 -5.5 H49" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 2 H51" stroke="#0f0b1e" stroke-opacity="0.28" stroke-width="2.2"/>
+      <rect x="51" y="-9.5" width="9" height="19" fill="#22d3ee" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M60 -9.5 H66 Q72 -9.5 72 -3.5 V3.5 Q72 9.5 66 9.5 H60 Z" fill="url(#hm-coral)" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- CENTER HERO: Kubiku Cube Mascot (Unified Sticker Contour + Limbs + Body + Controller) -->
+  <g>
+    <!-- Layer 1: Unified pale sticker contour behind the whole mascot, limbs, shoes, controller & wave ticks -->
+    <g fill="#f8f6ff" stroke="#f8f6ff" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Legs -->
+      <path d="M206 234 Q198 258 198 282" fill="none" stroke-width="18"/>
+      <path d="M258 230 Q266 256 266 282" fill="none" stroke-width="18"/>
+      <!-- Shoes -->
+      <path d="M172 306 H208 C216 306 218 295 214 287 C210 280 204 277 196 278 C185 279 178 285 171 289 C161 294 162 306 172 306 Z" stroke-width="12.5"/>
+      <path d="M292 306 H256 C248 306 246 295 250 287 C254 280 260 277 268 278 C279 279 286 285 293 289 C303 294 302 306 292 306 Z" stroke-width="12.5"/>
+      <!-- Arms -->
+      <path d="M186 192 Q152 188 140 154" fill="none" stroke-width="18"/>
+      <path d="M298 176 Q318 206 336 212" fill="none" stroke-width="18"/>
+      <!-- Left waving mitten hand -->
+      <path d="M-8 10 C-13 5 -13 -7 -6 -12 C0 -16 8 -13 10 -6 C11 -2 11 0 14 -2 C17 -4 20 0 17 5 C14 9 9 11 6 11 C2 13 -5 13 -8 10 Z" stroke-width="12" transform="translate(136 144) rotate(-20)"/>
+      <!-- Wave motion ticks -->
+      <rect x="-6.5" y="-2.75" width="13" height="5.5" rx="2.75" stroke-width="9" transform="translate(110 130) rotate(28)"/>
+      <rect x="-5.5" y="-2.6" width="11" height="5.2" rx="2.6" stroke-width="9" transform="translate(106 148) rotate(-8)"/>
+      <!-- Cube outer silhouette -->
+      <path d="M-30 52 L30 52 A22 22 0 0 0 45.56 45.56 L75.56 15.56 A22 22 0 0 0 82 0 L82 -60 A22 22 0 0 0 60 -82 L0 -82 A22 22 0 0 0 -15.56 -75.56 L-45.56 -45.56 A22 22 0 0 0 -52 -30 L-52 30 A22 22 0 0 0 -30 52 Z" stroke-width="13" transform="translate(232 184) rotate(-5)"/>
+      <!-- Game controller & gripping hand -->
+      <g transform="translate(364 194) rotate(-14)">
+        <path d="M-18 -17 H18 C29 -17 36 -8 34 8 C33 18 25 22 18 18 L11 11 H-11 L-18 18 C-25 22 -33 18 -34 8 C-36 -8 -29 -17 -18 -17 Z" stroke-width="11.5"/>
+        <path d="M-36 4 C-38 -2 -31 -6 -25 -3 C-21 -1 -21 5 -23 11 C-25 17 -32 19 -36 15 C-39 12 -38 7 -36 4 Z" stroke-width="11.5"/>
+      </g>
+    </g>
+
+    <!-- Layer 2: Consistent Dark-Ink Rounded Limbs (all 4 limbs match!) -->
+    <g stroke="#0f0b1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left & right legs -->
+      <path d="M206 234 Q198 258 198 282"/>
+      <path d="M258 230 Q266 256 266 282"/>
+      <!-- Left waving arm & right controller-holding arm -->
+      <path d="M186 192 Q152 188 140 154"/>
+      <path d="M298 176 Q318 206 336 212"/>
+    </g>
+
+    <!-- Layer 3: Matching Planted Violet Shoes -->
+    <g stroke="#0f0b1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left shoe -->
+      <path d="M172 306 H208 C216 306 218 295 214 287 C210 280 204 277 196 278 C185 279 178 285 171 289 C161 294 162 306 172 306 Z" fill="url(#hm-violet)"/>
+      <path d="M173 299 H207" stroke="#ffffff" stroke-width="3.6"/>
+      <path d="M176 290 Q183 285 190 285" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.6"/>
+      <!-- Right shoe (exact mirror) -->
+      <path d="M292 306 H256 C248 306 246 295 250 287 C254 280 260 277 268 278 C279 279 286 285 293 289 C303 294 302 306 292 306 Z" fill="url(#hm-violet)"/>
+      <path d="M257 299 H291" stroke="#ffffff" stroke-width="3.6"/>
+      <path d="M288 290 Q281 285 274 285" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.6"/>
+    </g>
+
+    <!-- Layer 4: Left Waving Mitten Hand & Cheerful Wave Ticks -->
+    <g transform="translate(136 144) rotate(-20)">
+      <path d="M-8 10 C-13 5 -13 -7 -6 -12 C0 -16 8 -13 10 -6 C11 -2 11 0 14 -2 C17 -4 20 0 17 5 C14 9 9 11 6 11 C2 13 -5 13 -8 10 Z" fill="url(#hm-hand)" stroke="#0f0b1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-6 -6 Q-2 -9 2 -7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round">
+      <rect x="-6.5" y="-2.75" width="13" height="5.5" rx="2.75" fill="#facc15" transform="translate(110 130) rotate(28)"/>
+      <rect x="-5.5" y="-2.6" width="11" height="5.2" rx="2.6" fill="#22d3ee" transform="translate(106 148) rotate(-8)"/>
+    </g>
+
+    <!-- Layer 5: Canonical 3D Rounded Cube Body (exact geometric tangent extrusion) -->
+    <g transform="translate(232 184) rotate(-5)">
+      <!-- Top cyan face & right yellow face fills -->
+      <path d="M-45.56 -45.56 L-15.56 -75.56 A22 22 0 0 1 0 -82 L60 -82 A22 22 0 0 1 75.56 -75.56 L45.56 -45.56 L30 -30 L-30 -30 Z" fill="url(#hm-cube-top)"/>
+      <path d="M45.56 -45.56 L75.56 -75.56 A22 22 0 0 1 82 -60 L82 0 A22 22 0 0 1 75.56 15.56 L45.56 45.56 L30 30 L30 -30 Z" fill="url(#hm-cube-side)"/>
+      <!-- Front white-to-lavender face -->
+      <rect x="-52" y="-52" width="104" height="104" rx="22" fill="url(#hm-cube-front)" stroke="#0f0b1e" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Clean outer back rim & top-right bevel crease -->
+      <path d="M-45.56 -45.56 L-15.56 -75.56 A22 22 0 0 1 0 -82 L60 -82 A22 22 0 0 1 82 -60 L82 0 A22 22 0 0 1 75.56 15.56 L45.56 45.56" stroke="#0f0b1e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M45.56 -45.56 L75.56 -75.56" stroke="#0f0b1e" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- Glossy edge highlights (matching logo.svg) -->
+      <path d="M-38 -36 Q-38 -41 -31 -41 L-4 -41" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+      <path d="M-6 -74 L24 -74" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.58"/>
+
+      <!-- Top cyan face pips (2) -->
+      <ellipse cx="0" cy="-67" rx="8" ry="4.5" fill="#0f0b1e"/>
+      <ellipse cx="38" cy="-67" rx="8" ry="4.5" fill="#0f0b1e"/>
+
+      <!-- Right yellow face pips (3) -->
+      <ellipse cx="67" cy="-43" rx="4.6" ry="7" fill="#0f0b1e"/>
+      <ellipse cx="67" cy="-20" rx="4.6" ry="7" fill="#0f0b1e"/>
+      <ellipse cx="67" cy="3" rx="4.6" ry="7" fill="#0f0b1e"/>
+
+      <!-- Pink rosy cheeks -->
+      <ellipse cx="-31" cy="12" rx="9.5" ry="6.2" fill="#ec4899" fill-opacity="0.48"/>
+      <ellipse cx="31" cy="12" rx="9.5" ry="6.2" fill="#ec4899" fill-opacity="0.48"/>
+
+      <!-- Big glossy symmetric eyes with white highlight & small cyan dot -->
+      <circle cx="-20" cy="-6" r="10.5" fill="#0f0b1e"/>
+      <circle cx="-16.8" cy="-9.8" r="3.8" fill="#ffffff"/>
+      <circle cx="-23.5" cy="-2" r="2" fill="#22d3ee"/>
+
+      <circle cx="20" cy="-6" r="10.5" fill="#0f0b1e"/>
+      <circle cx="23.2" cy="-9.8" r="3.8" fill="#ffffff"/>
+      <circle cx="16.5" cy="-2" r="2" fill="#22d3ee"/>
+
+      <!-- Clean joyful open smile with pink mouth -->
+      <path d="M-19 10 Q0 12.5 19 10 C17 33 -17 33 -19 10 Z" fill="url(#hm-mouth)" stroke="#0f0b1e" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Layer 6: Violet Game Controller Firmly Held in Right Mitten Hand -->
+    <g transform="translate(364 194) rotate(-14)">
+      <!-- Controller body -->
+      <path d="M-18 -17 H18 C29 -17 36 -8 34 8 C33 18 25 22 18 18 L11 11 H-11 L-18 18 C-25 22 -33 18 -34 8 C-36 -8 -29 -17 -18 -17 Z" fill="url(#hm-violet)" stroke="#0f0b1e" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-15 -10 H15" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- D-pad -->
+      <path d="M-12.7 -9 H-8.3 V-5.2 H-4.5 V-0.8 H-8.3 V3 H-12.7 V-0.8 H-16.5 V-5.2 H-12.7 Z" fill="#ffffff" stroke="#0f0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Action buttons -->
+      <circle cx="15" cy="-6.5" r="3.6" fill="#facc15" stroke="#0f0b1e" stroke-width="2.2"/>
+      <circle cx="22.5" cy="0" r="3.6" fill="#f0614f" stroke="#0f0b1e" stroke-width="2.2"/>
+      <circle cx="15" cy="6.5" r="3.6" fill="#22d3ee" stroke="#0f0b1e" stroke-width="2.2"/>
+      <circle cx="7.5" cy="0" r="3.6" fill="#ec4899" stroke="#0f0b1e" stroke-width="2.2"/>
+      <!-- Right mitten hand gripping left handle -->
+      <path d="M-36 4 C-38 -2 -31 -6 -25 -3 C-21 -1 -21 5 -23 11 C-25 17 -32 19 -36 15 C-39 12 -38 7 -36 4 Z" fill="url(#hm-hand)" stroke="#0f0b1e" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-30 1 Q-26 3 -27 8" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

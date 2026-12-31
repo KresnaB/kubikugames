@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="gf-es-ice" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="42%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gf-es-core" x1="18" y1="16" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Unified dark outer contour layer for clean bold snowflake silhouette -->
+  <g stroke="#0f0b1e" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 3 crossing main axes -->
+    <path d="M24 5.5 V42.5 M8 14.8 L40 33.2 M40 14.8 L8 33.2" stroke-width="9.2"/>
+    <!-- 6 V-barbs -->
+    <path d="M18.5 10 L24 14.5 L29.5 10 M18.5 38 L24 33.5 L29.5 38" stroke-width="7.2"/>
+    <path d="M9.5 21.5 L15.8 19.2 L14.5 12.6 M38.5 26.5 L32.2 28.8 L33.5 35.4" stroke-width="7.2"/>
+    <path d="M33.5 12.6 L32.2 19.2 L38.5 21.5 M14.5 35.4 L15.8 28.8 L9.5 26.5" stroke-width="7.2"/>
+  </g>
+
+  <!-- Bright icy blue crystal fill layer -->
+  <g stroke="url(#gf-es-ice)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 5.5 V42.5 M8 14.8 L40 33.2 M40 14.8 L8 33.2" stroke-width="4.4"/>
+    <path d="M18.5 10 L24 14.5 L29.5 10 M18.5 38 L24 33.5 L29.5 38" stroke-width="3.2"/>
+    <path d="M9.5 21.5 L15.8 19.2 L14.5 12.6 M38.5 26.5 L32.2 28.8 L33.5 35.4" stroke-width="3.2"/>
+    <path d="M33.5 12.6 L32.2 19.2 L38.5 21.5 M14.5 35.4 L15.8 28.8 L9.5 26.5" stroke-width="3.2"/>
+  </g>
+
+  <!-- Crisp specular highlight lines on upper crystal arms -->
+  <path d="M24 7 V16 M10.2 16 L17.5 20.2 M37.8 16 L30.5 20.2" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Faceted hexagonal ice crystal core -->
+  <polygon points="24,15.5 31.4,19.8 31.4,28.2 24,32.5 16.6,28.2 16.6,19.8" fill="url(#gf-es-core)" stroke="#0f0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="24,18.8 28.4,21.4 28.4,26.6 24,29.2 19.6,26.6 19.6,21.4" fill="#ffffff" fill-opacity="0.65"/>
+</svg>

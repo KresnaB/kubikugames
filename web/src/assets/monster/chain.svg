@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" fill="none">
+  <defs>
+    <linearGradient id="mo-ch-steel" x1="0" y1="-8" x2="0" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="mo-ch-steel-edge" x1="0" y1="-4" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="mo-ch-shackle" x1="46" y1="44" x2="72" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="mo-ch-gold" x1="42" y1="64" x2="76" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="38%" stop-color="#facc15"/>
+      <stop offset="78%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle drop shadows under both diagonal chains -->
+  <g opacity="0.28" fill="#0f0b1e">
+    <g transform="translate(50 73) rotate(54.3)">
+      <rect x="-86" y="-7" width="172" height="14" rx="7"/>
+    </g>
+    <g transform="translate(50 73) rotate(-54.3)">
+      <rect x="-86" y="-7" width="172" height="14" rx="7"/>
+    </g>
+  </g>
+
+  <!-- Chain 1: Top-left corner to bottom-right corner -->
+  <g transform="translate(50 70) rotate(54.3)" stroke="#0f0b1e" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flat oval links (hollow centers via evenodd) -->
+    <g fill="url(#mo-ch-steel)" fill-rule="evenodd" stroke-width="2.6">
+      <path d="M-78 -8 H-66 A8 8 0 0 1 -66 8 H-78 A8 8 0 0 1 -78 -8 Z M-76 -2.2 H-68 A2.2 2.2 0 0 1 -68 2.2 H-76 A2.2 2.2 0 0 1 -76 -2.2 Z"/>
+      <path d="M-42 -8 H-30 A8 8 0 0 1 -30 8 H-42 A8 8 0 0 1 -42 -8 Z M-40 -2.2 H-32 A2.2 2.2 0 0 1 -32 2.2 H-40 A2.2 2.2 0 0 1 -40 -2.2 Z"/>
+      <path d="M-6 -8 H6 A8 8 0 0 1 6 8 H-6 A8 8 0 0 1 -6 -8 Z M-4 -2.2 H4 A2.2 2.2 0 0 1 4 2.2 H-4 A2.2 2.2 0 0 1 -4 -2.2 Z"/>
+      <path d="M30 -8 H42 A8 8 0 0 1 42 8 H30 A8 8 0 0 1 30 -8 Z M32 -2.2 H40 A2.2 2.2 0 0 1 40 2.2 H32 A2.2 2.2 0 0 1 32 -2.2 Z"/>
+      <path d="M66 -8 H78 A8 8 0 0 1 78 8 H66 A8 8 0 0 1 66 -8 Z M68 -2.2 H76 A2.2 2.2 0 0 1 76 2.2 H68 A2.2 2.2 0 0 1 68 -2.2 Z"/>
+    </g>
+    <!-- Glossy steel highlight on flat links -->
+    <g stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+      <path d="M-77 -5.2 H-67"/>
+      <path d="M-41 -5.2 H-31"/>
+      <path d="M-5 -5.2 H5"/>
+      <path d="M31 -5.2 H41"/>
+      <path d="M67 -5.2 H77"/>
+    </g>
+    <!-- Interlocking edge-on connecting links -->
+    <g fill="url(#mo-ch-steel-edge)" stroke-width="2.6">
+      <rect x="-68" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="-32" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="4" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="40" y="-3.6" width="28" height="7.2" rx="3.6"/>
+    </g>
+    <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.4" fill="none">
+      <path d="M-62 -1.2 H-46"/>
+      <path d="M-26 -1.2 H-10"/>
+      <path d="M10 -1.2 H26"/>
+      <path d="M46 -1.2 H62"/>
+    </g>
+  </g>
+
+  <!-- Chain 2: Bottom-left corner to top-right corner -->
+  <g transform="translate(50 70) rotate(-54.3)" stroke="#0f0b1e" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flat oval links (hollow centers via evenodd) -->
+    <g fill="url(#mo-ch-steel)" fill-rule="evenodd" stroke-width="2.6">
+      <path d="M-78 -8 H-66 A8 8 0 0 1 -66 8 H-78 A8 8 0 0 1 -78 -8 Z M-76 -2.2 H-68 A2.2 2.2 0 0 1 -68 2.2 H-76 A2.2 2.2 0 0 1 -76 -2.2 Z"/>
+      <path d="M-42 -8 H-30 A8 8 0 0 1 -30 8 H-42 A8 8 0 0 1 -42 -8 Z M-40 -2.2 H-32 A2.2 2.2 0 0 1 -32 2.2 H-40 A2.2 2.2 0 0 1 -40 -2.2 Z"/>
+      <path d="M-6 -8 H6 A8 8 0 0 1 6 8 H-6 A8 8 0 0 1 -6 -8 Z M-4 -2.2 H4 A2.2 2.2 0 0 1 4 2.2 H-4 A2.2 2.2 0 0 1 -4 -2.2 Z"/>
+      <path d="M30 -8 H42 A8 8 0 0 1 42 8 H30 A8 8 0 0 1 30 -8 Z M32 -2.2 H40 A2.2 2.2 0 0 1 40 2.2 H32 A2.2 2.2 0 0 1 32 -2.2 Z"/>
+      <path d="M66 -8 H78 A8 8 0 0 1 78 8 H66 A8 8 0 0 1 66 -8 Z M68 -2.2 H76 A2.2 2.2 0 0 1 76 2.2 H68 A2.2 2.2 0 0 1 68 -2.2 Z"/>
+    </g>
+    <g stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+      <path d="M-77 -5.2 H-67"/>
+      <path d="M-41 -5.2 H-31"/>
+      <path d="M-5 -5.2 H5"/>
+      <path d="M31 -5.2 H41"/>
+      <path d="M67 -5.2 H77"/>
+    </g>
+    <!-- Interlocking edge-on connecting links -->
+    <g fill="url(#mo-ch-steel-edge)" stroke-width="2.6">
+      <rect x="-68" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="-32" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="4" y="-3.6" width="28" height="7.2" rx="3.6"/>
+      <rect x="40" y="-3.6" width="28" height="7.2" rx="3.6"/>
+    </g>
+    <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.4" fill="none">
+      <path d="M-62 -1.2 H-46"/>
+      <path d="M-26 -1.2 H-10"/>
+      <path d="M10 -1.2 H26"/>
+      <path d="M46 -1.2 H62"/>
+    </g>
+  </g>
+
+  <!-- Chunky cartoon steel & gold padlock anchored centre-right where chains cross -->
+  <g transform="rotate(-6 59 76)">
+    <!-- Soft padlock drop shadow -->
+    <rect x="43" y="68" width="34" height="30" rx="8" fill="#0f0b1e" fill-opacity="0.34"/>
+
+    <!-- Thick steel U-shackle -->
+    <path d="M48 67 V56 C48 45 70 45 70 56 V67 H64 V56 C64 51 54 51 54 56 V67 Z" fill="url(#mo-ch-shackle)" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Shackle specular glint -->
+    <path d="M51 56 C51 51 55 48.5 59 48.5" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Chunky golden padlock body -->
+    <path d="M44 65 H74 Q77 65 77 70 L75.5 91 Q75 96 69 96 H49 Q43 96 42.5 91 L41 70 Q41 65 44 65 Z" fill="url(#mo-ch-gold)" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Top steel collar rim & lower shaded bevel -->
+    <path d="M43 70 H75" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M44 71 L45 90" stroke="#fef9c3" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 89 H74 L73 94 H45 Z" fill="#92400e" fill-opacity="0.28"/>
+
+    <!-- Steel corner rivets -->
+    <circle cx="47.5" cy="71.5" r="2" fill="#e2e8f0" stroke="#0f0b1e" stroke-width="1.4"/>
+    <circle cx="70.5" cy="71.5" r="2" fill="#e2e8f0" stroke="#0f0b1e" stroke-width="1.4"/>
+
+    <!-- Chunky keyhole -->
+    <path d="M59 74.5 C61.8 74.5 63.6 76.4 63.6 78.8 C63.6 80.5 62.6 81.9 61.3 82.6 L62.6 89.5 H55.4 L56.7 82.6 C55.4 81.9 54.4 80.5 54.4 78.8 C54.4 76.4 56.2 74.5 59 74.5 Z" fill="#0f0b1e"/>
+    <circle cx="58.2" cy="78" r="1" fill="#fef08a" fill-opacity="0.45"/>
+  </g>
+</svg>

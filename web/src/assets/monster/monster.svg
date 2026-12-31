@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <defs>
+    <linearGradient id="mo-mon-body" x1="60" y1="22" x2="170" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="38%" stop-color="#a855f7"/>
+      <stop offset="76%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <linearGradient id="mo-mon-arm" x1="16" y1="90" x2="88" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+    <linearGradient id="mo-mon-belly" x1="66" y1="110" x2="142" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="mo-mon-tongue" x1="76" y1="126" x2="112" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground slime shadow & puddle resting at y=196 -->
+  <ellipse cx="118" cy="193" rx="82" ry="7" fill="#0f0b1e" fill-opacity="0.38"/>
+  <path d="M36 189 Q58 182 88 184 Q146 180 198 187 Q212 191 200 196 Q142 199 78 197 Q38 197 36 189 Z" fill="#6b21a8" stroke="#0f0b1e" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Trailing floating slime droplets (moving left) -->
+  <g fill="#a855f7" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round">
+    <path d="M204 72 Q215 66 213 78 Q210 86 202 82 Q198 76 204 72 Z"/>
+    <circle cx="206" cy="116" r="6"/>
+    <ellipse cx="209" cy="176" rx="7" ry="4.5"/>
+  </g>
+  <circle cx="205" cy="114" r="1.8" fill="#f3e8ff"/>
+
+  <!-- Far/back stubby arm reaching LEFT (upper) -->
+  <g stroke="#0f0b1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 92 Q42 84 22 90 Q12 93 13 102 Q14 109 22 108 Q16 114 23 118 Q31 119 36 112 Q52 114 70 112 Z" fill="#7e22ce"/>
+    <!-- Hanging slime drip from back hand -->
+    <path d="M27 116 Q24 128 29 131 Q35 129 33 115" fill="#7e22ce" stroke-width="3.6"/>
+  </g>
+
+  <!-- Main big blobby dripping slime monster body -->
+  <g stroke="#0f0b1e" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 192
+             C40 176 42 146 46 116
+             C48 80 54 46 82 31
+             C94 24 102 14 111 16
+             C118 18 117 29 124 27
+             C139 22 158 29 169 44
+             C176 38 186 42 183 54
+             C194 69 196 94 191 118
+             C198 124 199 135 191 142
+             C196 158 205 174 202 186
+             C198 195 182 196 168 195
+             C158 194 152 190 144 195
+             C132 198 118 194 108 196
+             C90 198 64 197 52 192 Z" fill="url(#mo-mon-body)"/>
+  </g>
+
+  <!-- Soft translucent belly highlight & slime bubbles inside body -->
+  <ellipse cx="116" cy="148" rx="46" ry="34" fill="url(#mo-mon-belly)"/>
+  <g fill="#e9d5ff" fill-opacity="0.34" stroke="#6b21a8" stroke-opacity="0.35" stroke-width="2">
+    <circle cx="158" cy="96" r="11"/>
+    <circle cx="171" cy="134" r="7.5"/>
+    <circle cx="144" cy="166" r="9"/>
+    <circle cx="176" cy="168" r="5.5"/>
+    <circle cx="146" cy="56" r="6"/>
+  </g>
+
+  <!-- Glossy curved top slime highlights -->
+  <path d="M74 44 Q94 31 118 35" stroke="#f3e8ff" stroke-opacity="0.78" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M138 38 Q154 41 164 52" stroke="#f3e8ff" stroke-opacity="0.58" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="65" cy="56" r="3.4" fill="#f3e8ff" fill-opacity="0.8"/>
+
+  <!-- Bottom rim shade & dripping folds along belly -->
+  <path d="M56 184 Q96 193 144 188 Q174 186 194 182 Q192 193 166 193 Q112 196 62 193 Z" fill="#0f0b1e" fill-opacity="0.24"/>
+  <path d="M164 106 Q160 124 166 130 Q173 128 172 110" fill="#a855f7" stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 148 Q135 162 141 166 Q147 163 145 150" fill="#9333ea" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Goofy rosy slime cheeks -->
+  <ellipse cx="62" cy="108" rx="9" ry="5.5" fill="#f472b6" fill-opacity="0.45"/>
+  <ellipse cx="132" cy="108" rx="10" ry="5.8" fill="#f472b6" fill-opacity="0.45"/>
+
+  <!-- Big Googly Asymmetrical Eyes looking eagerly LEFT -->
+  <!-- Left eye (slightly smaller, bulging left) -->
+  <g>
+    <circle cx="75" cy="76" r="15.5" fill="#ffffff" stroke="#0f0b1e" stroke-width="4.4"/>
+    <circle cx="68.5" cy="77" r="6.8" fill="#0f0b1e"/>
+    <circle cx="66.2" cy="73.8" r="2.6" fill="#ffffff"/>
+    <circle cx="71.2" cy="80.2" r="1.2" fill="#ffffff"/>
+  </g>
+  <!-- Right eye (huge wacky googly eye!) -->
+  <g>
+    <circle cx="114" cy="72" r="19.5" fill="#ffffff" stroke="#0f0b1e" stroke-width="4.6"/>
+    <circle cx="105.5" cy="73" r="8.2" fill="#0f0b1e"/>
+    <circle cx="102.5" cy="69" r="3.2" fill="#ffffff"/>
+    <circle cx="109" cy="77" r="1.5" fill="#ffffff"/>
+  </g>
+  <!-- Goofy thick brows -->
+  <path d="M58 58 Q70 50 86 58" stroke="#0f0b1e" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M97 50 Q114 42 132 52" stroke="#0f0b1e" stroke-width="4.4" stroke-linecap="round"/>
+
+  <!-- Big goofy open mouth with rounded teeth & wiggly tongue -->
+  <g>
+    <path d="M62 114
+             Q92 104 126 113
+             C134 129 124 156 96 157
+             C68 158 54 137 62 114 Z" fill="#2e1065" stroke="#0f0b1e" stroke-width="4.4" stroke-linejoin="round"/>
+    <!-- Wiggly pink tongue -->
+    <path d="M74 147 Q86 132 100 139 Q111 134 116 147 Q102 156 88 155 Q78 154 74 147 Z" fill="url(#mo-mon-tongue)" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Top chunky rounded teeth -->
+    <path d="M70 113 C70 124 81 124 81 112 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M90 110 C90 123 103 123 103 110 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M111 112 C111 122 121 122 121 113 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Bottom rounded tooth -->
+    <path d="M78 151 C78 142 89 142 89 153 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Goofy purple slime drool drip from corner of mouth -->
+    <path d="M64 134 Q59 152 64 159 Q70 158 69 141" fill="#c084fc" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Near/front stubby slime arm reaching LEFT (below mouth, trying to grab!) -->
+  <g stroke="#0f0b1e" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 154
+             Q84 156 50 148
+             Q35 144 26 151
+             Q21 157 29 161
+             Q19 165 25 172
+             Q32 176 40 171
+             Q39 179 48 179
+             Q56 179 58 171
+             Q86 177 120 175" fill="url(#mo-mon-arm)"/>
+    <!-- Slime drip hanging off front wrist -->
+    <path d="M64 172 Q61 186 67 190 Q73 188 71 173" fill="#a855f7" stroke-width="3.6"/>
+  </g>
+  <!-- Gloss highlight on front arm -->
+  <path d="M44 153 Q68 159 94 162" stroke="#f3e8ff" stroke-opacity="0.7" stroke-width="3.8" stroke-linecap="round"/>
+</svg>

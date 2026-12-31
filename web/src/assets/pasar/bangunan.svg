@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="bangunan-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="bangunan-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8eef5"/>
+      <stop offset="100%" stop-color="#b8c7d9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#bangunan-bg)"/>
+
+  <!-- Clipped Rugged Work Shirt & Heavy Denim Overalls/Suspenders -->
+  <g clip-path="url(#bangunan-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Slate-teal sturdy work tee -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#0f766e"/>
+    <!-- Crew collar -->
+    <path d="M50 83 Q64 95 78 83" fill="#134e4a"/>
+    <!-- Heavy khaki-brown carpenter overalls/apron bib -->
+    <path d="M35 96 H93 L97 124 H31 Z" fill="#78350f"/>
+    <path d="M42 85 V99 M86 85 V99" stroke="#b45309" stroke-width="6.5"/>
+    <path d="M42 85 V99 M86 85 V99" stroke="#0f0b1e" stroke-width="2.4"/>
+    <!-- Brass overall rivets & front tool pocket -->
+    <circle cx="42" cy="99" r="3.4" fill="#facc15" stroke-width="2.2"/>
+    <circle cx="86" cy="99" r="3.4" fill="#facc15" stroke-width="2.2"/>
+    <rect x="49" y="106" width="30" height="13" rx="3" fill="#92400e" stroke-width="2.4"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Sturdy Friendly Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="56" y="75" width="16" height="13" rx="5" fill="#c08050"/>
+    <circle cx="40" cy="60" r="5.8" fill="#ce8e5e"/>
+    <circle cx="88" cy="60" r="5.8" fill="#ce8e5e"/>
+    <rect x="41" y="38" width="46" height="44" rx="19" fill="#d99a6a"/>
+  </g>
+
+  <!-- Iconic Helm Proyek Kuning (Bright Yellow Ribbed Construction Hard Hat!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Dome of hard hat popping high -->
+    <path d="M33 43 C32 19 46 12 64 12 C82 12 96 19 95 43 Z" fill="#facc15"/>
+    <!-- Raised central protective rib -->
+    <path d="M57 12 C57 9 71 9 71 12 L73 36 H55 Z" fill="#eab308"/>
+    <!-- Glossy yellow helmet shine -->
+    <path d="M41 25 Q47 19 52 21" stroke="#fef9c3" stroke-width="3" fill="none"/>
+    <!-- Sturdy protruding front brim -->
+    <path d="M25 44 C38 36 90 36 103 44 C88 50 40 50 25 44 Z" fill="#facc15"/>
+  </g>
+
+  <!-- Cheerful Hardworking Builder Face -->
+  <ellipse cx="49" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <ellipse cx="79" cy="65" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.4"/>
+  <circle cx="55" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="57" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="55.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 L60 51" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M68 51 L79 50" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+  <!-- Big confident grin -->
+  <path d="M55 67 Q64 76 73 67 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic Palu (Chunky Carpenter's Claw Hammer Raised Front-Right!) -->
+  <g transform="rotate(24 98 86)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sturdy wooden handle -->
+    <rect x="94" y="75" width="9" height="47" rx="4" fill="#d97706"/>
+    <!-- Grip band near bottom -->
+    <rect x="94" y="102" width="9" height="17" rx="3" fill="#1e293b"/>
+    <!-- Heavy steel hammer head with curved claw -->
+    <path d="M77 65 H108 C115 65 120 70 120 77 C115 73 110 73 105 76 H77 Z" fill="#64748b"/>
+    <!-- Hammer striking face -->
+    <rect x="74" y="62" width="8" height="16" rx="2.5" fill="#94a3b8"/>
+    <!-- Metallic sheen -->
+    <line x1="85" y1="69" x2="104" y2="69" stroke="#e2e8f0" stroke-width="2.4"/>
+  </g>
+</svg>

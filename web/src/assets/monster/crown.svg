@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" fill="none">
+  <defs>
+    <linearGradient id="mo-cr-gold" x1="18" y1="14" x2="80" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="52%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="mo-cr-gold-back" x1="32" y1="18" x2="68" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="mo-cr-band" x1="20" y1="49" x2="80" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="mo-cr-red" x1="46" y1="53" x2="54" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="45%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="mo-cr-blue" x1="29" y1="53.5" x2="36" y2="60.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="48%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="mo-cr-green" x1="64" y1="53.5" x2="71" y2="60.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="48%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Two back rounded crown points (peeking behind the front valleys) -->
+  <g stroke="#0f0b1e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 48 L27.5 24 C28.5 16.5 37.5 16.5 38.5 24 L42 48 Z" fill="url(#mo-cr-gold-back)"/>
+    <path d="M58 48 L61.5 24 C62.5 16.5 71.5 16.5 72.5 24 L76 48 Z" fill="url(#mo-cr-gold-back)"/>
+  </g>
+  <!-- Subtle gold rim glints on back points -->
+  <path d="M30.5 23.5 C31.5 20.5 34 20.2 35.5 22" stroke="#fde047" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M64.5 23.5 C65.5 20.5 68 20.2 69.5 22" stroke="#fde047" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main front crown body (3 bold rounded points, 5 points total) -->
+  <path
+    d="M20 51 L11.5 29.5 C9.5 22.5 17.5 19.5 21.5 26 C25 32.5 28.5 39 33 39 C37.5 39 41.2 30 43 21 C44.5 12 55.5 12 57 21 C58.8 30 62.5 39 67 39 C71.5 39 75 32.5 78.5 26 C82.5 19.5 90.5 22.5 88.5 29.5 L80 51 Z"
+    fill="url(#mo-cr-gold)"
+    stroke="#0f0b1e"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Glossy cartoon highlights & subtle warm shading on crown body -->
+  <path d="M46.5 22 C47.5 17 51.8 16.8 53 20.5 L47.2 49.5 H40 Z" fill="#fef9c3" fill-opacity="0.55"/>
+  <path d="M16 26.5 L26 49.5 H21.2 L14 29 Z" fill="#fef9c3" fill-opacity="0.48"/>
+  <path d="M73.5 49.5 L83 27.5 L85.8 29.5 L78.5 49.5 Z" fill="#b45309" fill-opacity="0.22"/>
+  <!-- Crisp specular arcs on the front rounded peaks -->
+  <path d="M46.8 19.6 C47.8 16.8 50.8 16.4 52.6 18" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M14.6 26.6 C14.6 24.7 16.4 24 18 24.9" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M82.2 24.9 C83.7 24.1 85.4 24.8 85.4 26.6" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Chunky bottom band with flat underside at y=64 -->
+  <path
+    d="M19 50 H81 Q82 50 81.5 53 L80 60.5 Q79.3 64 75.5 64 H24.5 Q20.7 64 20 60.5 L18.5 53 Q18 50 19 50 Z"
+    fill="url(#mo-cr-band)"
+    stroke="#0f0b1e"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Band top highlight & lower bevel shadow -->
+  <path d="M22.5 52.8 H77.5" stroke="#ffffff" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22.5 60.5 H77.5 L76.8 62.2 H23.2 Z" fill="#92400e" fill-opacity="0.28"/>
+
+  <!-- Coloured gems on the crown band: blue (left), red (center), green (right) -->
+  <g stroke="#0f0b1e" stroke-width="2.6" stroke-linejoin="round">
+    <ellipse cx="32.5" cy="57" rx="4.4" ry="3.6" fill="url(#mo-cr-blue)"/>
+    <ellipse cx="50" cy="57" rx="5.4" ry="4.2" fill="url(#mo-cr-red)"/>
+    <ellipse cx="67.5" cy="57" rx="4.4" ry="3.6" fill="url(#mo-cr-green)"/>
+  </g>
+  <!-- Gem specular glints -->
+  <circle cx="31.1" cy="55.7" r="1.15" fill="#ffffff" fill-opacity="0.9"/>
+  <circle cx="48.2" cy="55.4" r="1.4" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="66.1" cy="55.7" r="1.15" fill="#ffffff" fill-opacity="0.9"/>
+
+  <!-- 4 small sparkle stars around the crown -->
+  <g stroke="#0f0b1e" stroke-width="1.6" stroke-linejoin="round">
+    <!-- Top-left sparkle -->
+    <path d="M12 3 L13.7 7.3 L18 9 L13.7 10.7 L12 15 L10.3 10.7 L6 9 L10.3 7.3 Z" fill="#fef08a"/>
+    <!-- Top-right sparkle -->
+    <path d="M88 5.5 L89.6 9.4 L93.5 11 L89.6 12.6 L88 16.5 L86.4 12.6 L82.5 11 L86.4 9.4 Z" fill="#fef08a"/>
+    <!-- Upper-left-center mini sparkle -->
+    <path d="M31 3.2 L32.1 5.9 L34.8 7 L32.1 8.1 L31 10.8 L29.9 8.1 L27.2 7 L29.9 5.9 Z" fill="#ffffff"/>
+    <!-- Right flank mini sparkle -->
+    <path d="M93 37 L94.1 39.9 L97 41 L94.1 42.1 L93 45 L91.9 42.1 L89 41 L91.9 39.9 Z" fill="#ffffff"/>
+  </g>
+</svg>

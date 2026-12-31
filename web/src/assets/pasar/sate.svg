@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="sate-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="sate-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#sate-bg)"/>
+
+  <!-- Clipped Charcoal-Brown Tee & Dark Grill Apron -->
+  <g clip-path="url(#sate-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#9a3412"/>
+    <!-- Dark red collar -->
+    <path d="M51 83 Q64 95 77 83" fill="#fef3c7"/>
+    <!-- Grill apron front -->
+    <path d="M38 94 H90 L94 124 H34 Z" fill="#451a03"/>
+    <path d="M44 85 V96 M84 85 V96" stroke="#f59e0b" stroke-width="4.5"/>
+    <path d="M44 85 V96 M84 85 V96" stroke="#0f0b1e" stroke-width="2.2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="56" y="74" width="16" height="14" rx="6" fill="#c28252"/>
+    <circle cx="40" cy="58" r="5.8" fill="#ce8e5e"/>
+    <circle cx="88" cy="58" r="5.8" fill="#ce8e5e"/>
+    <!-- Spiky dark hair peeking above headband -->
+    <path d="M41 42 C41 23 87 23 87 42 Z" fill="#1c1917"/>
+    <!-- Face -->
+    <rect x="41" y="34" width="46" height="46" rx="21" fill="#d99a6a"/>
+  </g>
+
+  <!-- Iconic Ikat Kepala Merah (Bold Crimson Headband knotted on left) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Knot tails sticking out left -->
+    <path d="M40 37 L23 29 L28 42 Z" fill="#dc2626"/>
+    <path d="M41 42 L22 48 L33 52 Z" fill="#b91c1c"/>
+    <!-- Main wrapped headband -->
+    <path d="M37 45 C37 33 48 28 64 28 C80 28 91 33 91 45 C79 40 49 40 37 45 Z" fill="#dc2626"/>
+    <!-- Gold woven accent stripe -->
+    <path d="M42 38 Q64 34 86 38" stroke="#facc15" stroke-width="3.2" fill="none"/>
+    <!-- Knot center on left -->
+    <circle cx="38" cy="41" r="5.5" fill="#ef4444"/>
+  </g>
+
+  <!-- Cheerful Sate Seller Face -->
+  <ellipse cx="50" cy="63" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="63" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 79 49" stroke="#0f0b1e" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M55 66 Q64 75 73 66 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic Kipas Anyaman Bambu (Woven Bamboo Fan on lower-left) -->
+  <g transform="rotate(-18 26 98)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bamboo handle -->
+    <path d="M26 105 L26 123" stroke="#92400e" stroke-width="6"/>
+    <path d="M26 105 L26 123" stroke="#0f0b1e" stroke-width="2.6"/>
+    <!-- Square woven fan blade -->
+    <rect x="8" y="76" width="34" height="31" rx="5" fill="#f59e0b"/>
+    <!-- Weave cross lines -->
+    <path d="M16 78 V105 M25 78 V105 M34 78 V105" stroke="#b45309" stroke-width="2.4"/>
+    <path d="M10 86 H40 M10 96 H40" stroke="#fef08a" stroke-width="2.4"/>
+  </g>
+
+  <!-- Iconic Tusuk Sate (Three Sizzling Satay Skewers held front-right) -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Grill smoke wisps -->
+    <path d="M90 68 Q87 62 91 58" stroke="#f8fafc" stroke-width="2.8" fill="none"/>
+    <path d="M104 65 Q101 59 105 55" stroke="#f8fafc" stroke-width="2.8" fill="none"/>
+    <!-- Bamboo skewer sticks -->
+    <line x1="88" y1="117" x2="79" y2="75" stroke="#d97706" stroke-width="3.6"/>
+    <line x1="95" y1="118" x2="96" y2="72" stroke="#d97706" stroke-width="3.6"/>
+    <line x1="102" y1="117" x2="112" y2="75" stroke="#d97706" stroke-width="3.6"/>
+    <!-- Left skewer meat cubes -->
+    <rect x="76" y="76" width="10" height="8" rx="3" transform="rotate(-12 81 80)" fill="#78350f"/>
+    <rect x="78" y="86" width="10" height="8" rx="3" transform="rotate(-12 83 90)" fill="#92400e"/>
+    <rect x="80" y="96" width="10" height="8" rx="3" transform="rotate(-12 85 100)" fill="#78350f"/>
+    <!-- Center skewer meat cubes -->
+    <rect x="91" y="73" width="10" height="8" rx="3" fill="#92400e"/>
+    <rect x="91" y="83" width="10" height="8" rx="3" fill="#78350f"/>
+    <rect x="91" y="93" width="10" height="8" rx="3" fill="#92400e"/>
+    <!-- Right skewer meat cubes -->
+    <rect x="105" y="76" width="10" height="8" rx="3" transform="rotate(14 110 80)" fill="#78350f"/>
+    <rect x="103" y="86" width="10" height="8" rx="3" transform="rotate(14 108 90)" fill="#92400e"/>
+    <rect x="101" y="96" width="10" height="8" rx="3" transform="rotate(14 106 100)" fill="#78350f"/>
+    <!-- Peanut sauce glossy drizzle -->
+    <path d="M81 89 Q96 84 109 89" stroke="#f59e0b" stroke-width="3" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="satpam-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="satpam-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#satpam-bg)"/>
+
+  <!-- Clipped Dark Navy Security Uniform -->
+  <g clip-path="url(#satpam-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Uniform torso -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#1e3a8a"/>
+    <!-- Epaulettes (shoulder tabs) -->
+    <rect x="26" y="88" width="17" height="7" rx="3" fill="#facc15" stroke-width="2.5"/>
+    <rect x="85" y="88" width="17" height="7" rx="3" fill="#facc15" stroke-width="2.5"/>
+    <!-- White undershirt & collar -->
+    <path d="M51 83 L64 101 L77 83 Z" fill="#f8fafc"/>
+    <path d="M46 84 L57 96 L64 89 L71 96 L82 84" fill="#1d4ed8"/>
+    <!-- White lanyard cord on shoulder -->
+    <path d="M36 93 Q42 108 52 106" stroke="#f8fafc" stroke-width="3.5" fill="none"/>
+    <!-- Gold security shield badge -->
+    <path d="M77 98 H89 V106 C89 111 83 114 83 114 C83 114 77 111 77 106 Z" fill="#facc15" stroke-width="2.8"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="55" y="75" width="18" height="13" rx="5" fill="#c98b5b"/>
+    <circle cx="40" cy="60" r="6" fill="#d99b68"/>
+    <circle cx="88" cy="60" r="6" fill="#d99b68"/>
+    <!-- Square-jaw friendly face -->
+    <rect x="41" y="38" width="46" height="44" rx="19" fill="#df9f6c"/>
+  </g>
+
+  <!-- Iconic Topi Satpam (Peaked Security Cap) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crown of cap popping above circle -->
+    <path d="M34 38 L28 21 C44 12 84 12 100 21 L94 38 Z" fill="#1e3a8a"/>
+    <!-- White/gold cap band -->
+    <rect x="36" y="32" width="56" height="8" rx="3" fill="#f8fafc"/>
+    <!-- Glossy dark brim/visor -->
+    <path d="M33 41 Q64 35 95 41 Q64 49 33 41 Z" fill="#0f172a"/>
+    <!-- Gold cap emblem -->
+    <circle cx="64" cy="24" r="6" fill="#facc15" stroke-width="2.8"/>
+  </g>
+
+  <!-- Eyes & Eyebrows -->
+  <ellipse cx="49" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.4"/>
+  <ellipse cx="79" cy="65" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.4"/>
+  <circle cx="55" cy="56" r="3.6" fill="#0f0b1e"/>
+  <circle cx="56.3" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.6" fill="#0f0b1e"/>
+  <circle cx="74.3" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 L60 51" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M68 51 L79 50" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Bold Handlebar Mustache (Kumis) -->
+  <path d="M64 64 C59 61 48 63 45 69 C51 71 58 70 64 67 C70 70 77 71 83 69 C80 63 69 61 64 64 Z" fill="#1e293b" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Friendly smile peeking underneath -->
+  <path d="M58 73 Q64 77 70 73" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

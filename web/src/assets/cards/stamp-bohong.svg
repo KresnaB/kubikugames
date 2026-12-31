@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90" fill="none">
+  <defs>
+    <!-- Authentic Rubber-Stamp Distressed Ink Mask -->
+    <mask id="stamp-bohong-mask">
+      <rect x="0" y="0" width="200" height="90" fill="#ffffff"/>
+      <!-- Distress scratches & subtle ink-gap specks -->
+      <path d="M18 24 L36 16 M158 72 L182 62 M74 14 L88 22 M122 68 L138 76" stroke="#000000" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="28" cy="64" r="2.2" fill="#000000" opacity="0.65"/>
+      <circle cx="52" cy="22" r="1.8" fill="#000000" opacity="0.7"/>
+      <circle cx="96" cy="70" r="2.4" fill="#000000" opacity="0.65"/>
+      <circle cx="148" cy="20" r="2.1" fill="#000000" opacity="0.7"/>
+      <circle cx="176" cy="48" r="1.9" fill="#000000" opacity="0.65"/>
+      <circle cx="42" cy="44" r="1.6" fill="#000000" opacity="0.55"/>
+      <circle cx="114" cy="34" r="1.7" fill="#000000" opacity="0.55"/>
+      <circle cx="164" cy="36" r="1.5" fill="#000000" opacity="0.6"/>
+      <rect x="64" y="42" width="6" height="1.8" rx="0.9" transform="rotate(-12 67 43)" fill="#000000" opacity="0.55"/>
+      <rect x="130" y="52" width="7" height="1.8" rx="0.9" transform="rotate(8 133 53)" fill="#000000" opacity="0.55"/>
+    </mask>
+  </defs>
+
+  <g transform="rotate(-5 100 45)" mask="url(#stamp-bohong-mask)">
+    <!-- Translucent Stamp Ink Wash -->
+    <rect x="10" y="13" width="180" height="64" rx="11" fill="#e11d48" fill-opacity="0.14"/>
+    <!-- Heavy Outer Rubber Stamp Border -->
+    <rect x="10" y="13" width="180" height="64" rx="11" stroke="#e11d48" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Inner Double Stamp Border -->
+    <rect x="17" y="20" width="166" height="50" rx="6.5" stroke="#e11d48" stroke-width="2"/>
+
+    <!-- Tiny Corner Ink Dots -->
+    <circle cx="23.5" cy="26.5" r="2" fill="#e11d48"/>
+    <circle cx="176.5" cy="26.5" r="2" fill="#e11d48"/>
+    <circle cx="23.5" cy="63.5" r="2" fill="#e11d48"/>
+    <circle cx="176.5" cy="63.5" r="2" fill="#e11d48"/>
+
+    <!-- Bold Chunky Stamp Text: "BOHONG!" (pure crisp vector paths, optically centered) -->
+    <g fill="#e11d48" fill-rule="evenodd" transform="translate(27 30) scale(0.935 1)">
+      <!-- B (x: 0..20) -->
+      <path d="M0 0 H12.5 C17.5 0 20 2.8 20 7.2 C20 10.6 18.4 13 15.6 14.1 C19.1 15.1 20.8 18 20.8 22 C20.8 27 17.8 30 12.2 30 H0 Z M6.2 5.2 V12.2 H11.4 C13.2 12.2 14.2 11 14.2 8.7 C14.2 6.4 13.2 5.2 11.4 5.2 Z M6.2 17.2 V24.8 H11.8 C13.8 24.8 14.8 23.5 14.8 21 C14.8 18.5 13.8 17.2 11.8 17.2 Z"/>
+      <!-- O (x: 24..46) -->
+      <path d="M35 0 C41.8 0 46 5.6 46 15 C46 24.4 41.8 30 35 30 C28.2 30 24 24.4 24 15 C24 5.6 28.2 0 35 0 Z M35 5.8 C31.8 5.8 30.2 9.4 30.2 15 C30.2 20.6 31.8 24.2 35 24.2 C38.2 24.2 39.8 20.6 39.8 15 C39.8 9.4 38.2 5.8 35 5.8 Z"/>
+      <!-- H (x: 50..70) -->
+      <path d="M50 0 H56.2 V11.8 H63.8 V0 H70 V30 H63.8 V17.6 H56.2 V30 H50 Z"/>
+      <!-- O (x: 74..96) -->
+      <path d="M85 0 C91.8 0 96 5.6 96 15 C96 24.4 91.8 30 85 30 C78.2 30 74 24.4 74 15 C74 5.6 78.2 0 85 0 Z M85 5.8 C81.8 5.8 80.2 9.4 80.2 15 C80.2 20.6 81.8 24.2 85 24.2 C88.2 24.2 89.8 20.6 89.8 15 C89.8 9.4 88.2 5.8 85 5.8 Z"/>
+      <!-- N (x: 100..120) -->
+      <path d="M100 0 H106 L114 17.5 V0 H120 V30 H114 L106 12.5 V30 H100 Z"/>
+      <!-- G (x: 124..145) -->
+      <path d="M135.2 0 C140.8 0 144.4 3.4 145 9.2 H138.8 C138.4 6.8 137 5.6 135 5.6 C131.8 5.6 130.2 9.2 130.2 15 C130.2 20.8 131.8 24.4 135.2 24.4 C137.8 24.4 139.4 22.8 139.6 19.6 H134.8 V14.2 H145.4 V30 H140.4 L139.8 26.8 C138.4 29 136.4 30 133.8 30 C127.8 30 124 24.4 124 15 C124 5.6 128.2 0 135.2 0 Z"/>
+      <!-- ! (x: 149..156) -->
+      <path d="M149 0 H156 L154.8 20.5 H150.2 Z M149.2 26.8 A3.3 3.3 0 1 0 155.8 26.8 A3.3 3.3 0 1 0 149.2 26.8 Z"/>
+    </g>
+  </g>
+</svg>

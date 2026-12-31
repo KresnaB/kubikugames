@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90" fill="none">
+  <defs>
+    <!-- Authentic Rubber-Stamp Distressed Ink Mask -->
+    <mask id="stamp-jujur-mask">
+      <rect x="0" y="0" width="200" height="90" fill="#ffffff"/>
+      <!-- Distress scratches & subtle ink-gap specks -->
+      <path d="M22 66 L40 58 M154 24 L176 16 M80 72 L96 64 M118 18 L134 25" stroke="#000000" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="32" cy="24" r="2.1" fill="#000000" opacity="0.65"/>
+      <circle cx="58" cy="68" r="1.9" fill="#000000" opacity="0.7"/>
+      <circle cx="104" cy="20" r="2.2" fill="#000000" opacity="0.65"/>
+      <circle cx="146" cy="70" r="2.1" fill="#000000" opacity="0.7"/>
+      <circle cx="174" cy="46" r="1.9" fill="#000000" opacity="0.65"/>
+      <circle cx="46" cy="46" r="1.6" fill="#000000" opacity="0.55"/>
+      <circle cx="124" cy="42" r="1.7" fill="#000000" opacity="0.55"/>
+      <rect x="70" y="38" width="6" height="1.8" rx="0.9" transform="rotate(10 73 39)" fill="#000000" opacity="0.55"/>
+      <rect x="136" y="54" width="7" height="1.8" rx="0.9" transform="rotate(-9 139 55)" fill="#000000" opacity="0.55"/>
+    </mask>
+  </defs>
+
+  <g transform="rotate(-5 100 45)" mask="url(#stamp-jujur-mask)">
+    <!-- Translucent Stamp Ink Wash -->
+    <rect x="10" y="13" width="180" height="64" rx="11" fill="#16a34a" fill-opacity="0.14"/>
+    <!-- Heavy Outer Rubber Stamp Border -->
+    <rect x="10" y="13" width="180" height="64" rx="11" stroke="#16a34a" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Inner Double Stamp Border -->
+    <rect x="17" y="20" width="166" height="50" rx="6.5" stroke="#16a34a" stroke-width="2"/>
+
+    <!-- Tiny Corner Ink Dots -->
+    <circle cx="23.5" cy="26.5" r="2" fill="#16a34a"/>
+    <circle cx="176.5" cy="26.5" r="2" fill="#16a34a"/>
+    <circle cx="23.5" cy="63.5" r="2" fill="#16a34a"/>
+    <circle cx="176.5" cy="63.5" r="2" fill="#16a34a"/>
+
+    <!-- Decorative Star Accents Flanking "JUJUR!" -->
+    <path d="M30 39 L31.8 43.2 L36 45 L31.8 46.8 L30 51 L28.2 46.8 L24 45 L28.2 43.2 Z" fill="#16a34a"/>
+    <path d="M170 39 L171.8 43.2 L176 45 L171.8 46.8 L170 51 L168.2 46.8 L164 45 L168.2 43.2 Z" fill="#16a34a"/>
+
+    <!-- Bold Chunky Stamp Text: "JUJUR!" (pure crisp vector paths, optically centered) -->
+    <g fill="#16a34a" fill-rule="evenodd" transform="translate(38 30)">
+      <!-- J (x: 0..17) -->
+      <path d="M10.4 0 H16.8 V20.2 C16.8 26.8 13.4 30 7.6 30 C2.6 30 0 26.8 0 21.4 V19.6 H6 V21.2 C6 23.4 6.7 24.4 8.2 24.4 C9.7 24.4 10.4 23.4 10.4 20.6 Z"/>
+      <!-- U (x: 22..42) -->
+      <path d="M22 0 H28.2 V19.8 C28.2 22.8 29.6 24.3 32 24.3 C34.4 24.3 35.8 22.8 35.8 19.8 V0 H42 V20 C42 26.6 38.2 30 32 30 C25.8 30 22 26.6 22 20 Z"/>
+      <!-- J (x: 46..63) -->
+      <path d="M56.4 0 H62.8 V20.2 C62.8 26.8 59.4 30 53.6 30 C48.6 30 46 26.8 46 21.4 V19.6 H52 V21.2 C52 23.4 52.7 24.4 54.2 24.4 C55.7 24.4 56.4 23.4 56.4 20.6 Z"/>
+      <!-- U (x: 68..88) -->
+      <path d="M68 0 H74.2 V19.8 C74.2 22.8 75.6 24.3 78 24.3 C80.4 24.3 81.8 22.8 81.8 19.8 V0 H88 V20 C88 26.6 84.2 30 78 30 C71.8 30 68 26.6 68 20 Z"/>
+      <!-- R (x: 93..113) -->
+      <path d="M93 0 H105 C110.4 0 113.2 3.2 113.2 8.8 C113.2 13 111.5 15.8 108.4 17 L113.8 30 H107.2 L102.5 18 H99.2 V30 H93 Z M99.2 5.4 V12.8 H104.2 C106.2 12.8 107.2 11.4 107.2 9 C107.2 6.6 106.2 5.4 104.2 5.4 Z"/>
+      <!-- ! (x: 117..124) -->
+      <path d="M117 0 H124 L122.8 20.5 H118.2 Z M117.2 26.8 A3.3 3.3 0 1 0 123.8 26.8 A3.3 3.3 0 1 0 117.2 26.8 Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="buah-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="buah-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fecdd3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#buah-bg)"/>
+
+  <!-- Clipped Cheerful Crimson-Coral Vendor Shirt -->
+  <g clip-path="url(#buah-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#e11d48"/>
+    <!-- Soft cream collar -->
+    <path d="M51 83 Q64 94 77 83" fill="#fef3c7"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#cf9364"/>
+    <circle cx="41" cy="59" r="5.5" fill="#dda172"/>
+    <circle cx="87" cy="59" r="5.5" fill="#dda172"/>
+    <rect x="42" y="36" width="44" height="45" rx="20" fill="#e5ad7e"/>
+    <!-- Dark hair peeking out beneath small straw cap -->
+    <path d="M40 50 C41 42 46 39 50 42" fill="#27272a" stroke-width="2.5"/>
+    <path d="M88 50 C87 42 82 39 78 42" fill="#27272a" stroke-width="2.5"/>
+  </g>
+
+  <!-- Iconic Topi Anyaman Bulat Kecil (Small Snug Round Woven Straw Dome Cap!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Small round woven straw dome sitting neatly on top -->
+    <path d="M38 40 C38 22 49 16 64 16 C79 16 90 22 90 40 C78 36 50 36 38 40 Z" fill="#f59e0b"/>
+    <!-- Woven criss-cross basketry texture -->
+    <path d="M45 27 Q64 22 83 27" stroke="#fef08a" stroke-width="2.6" fill="none"/>
+    <path d="M41 34 Q64 29 87 34" stroke="#b45309" stroke-width="2.6" fill="none"/>
+    <path d="M54 18 L51 36 M64 17 V35 M74 18 L77 36" stroke="#b45309" stroke-width="2.2"/>
+    <!-- Narrow rolled straw edge -->
+    <path d="M35 41 Q64 35 93 41" stroke="#d97706" stroke-width="5" fill="none"/>
+    <path d="M35 41 Q64 35 93 41" stroke="#0f0b1e" stroke-width="2.4" fill="none"/>
+  </g>
+
+  <!-- Warm Fruit Vendor Face -->
+  <ellipse cx="49" cy="64" rx="4.4" ry="2.6" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="79" cy="64" rx="4.4" ry="2.6" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M56 67 Q64 74 72 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Semangka Besar Dipeluk (Giant Striped Green Watermelon Hugged in Front!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Curly watermelon vine stem -->
+    <path d="M64 83 C64 77 70 76 72 79" stroke="#15803d" stroke-width="3.2" fill="none"/>
+    <!-- Giant plump watermelon orb -->
+    <ellipse cx="64" cy="103" rx="26" ry="20" fill="#16a34a"/>
+    <!-- Iconic wavy dark-green & light-lime watermelon stripes -->
+    <path d="M48 88 Q43 103 48 118" stroke="#14532d" stroke-width="5" fill="none"/>
+    <path d="M58 84 Q55 103 58 122" stroke="#86efac" stroke-width="3.5" fill="none"/>
+    <path d="M70 84 Q73 103 70 122" stroke="#14532d" stroke-width="5" fill="none"/>
+    <path d="M80 88 Q85 103 80 118" stroke="#86efac" stroke-width="3.5" fill="none"/>
+    <!-- Re-outline watermelon cleanly -->
+    <ellipse cx="64" cy="103" rx="26" ry="20" fill="none"/>
+    <!-- Glossy fruit shine -->
+    <path d="M51 92 Q56 89 61 91" stroke="#dcfce7" stroke-width="2.8" fill="none"/>
+    <!-- Friendly hands hugging both sides of the watermelon -->
+    <ellipse cx="38" cy="105" rx="7" ry="5.5" transform="rotate(15 38 105)" fill="#e5ad7e"/>
+    <ellipse cx="90" cy="105" rx="7" ry="5.5" transform="rotate(-15 90 105)" fill="#e5ad7e"/>
+  </g>
+</svg>

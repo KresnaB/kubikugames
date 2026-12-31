@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" fill="none">
+  <defs>
+    <linearGradient id="jr-chc-wood" x1="14" y1="38" x2="82" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="55%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="jr-chc-lid" x1="14" y1="14" x2="82" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="jr-chc-gold" x1="14" y1="14" x2="82" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="jr-chc-steel" x1="40" y1="36" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="48" cy="73" rx="37" ry="5.5" fill="#0f0b1e" fill-opacity="0.45"/>
+
+  <!-- Lower Chest Box Front (identical base to chest-open.svg) -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 39 H82 L79 68 Q78.5 72 74 72 H22 Q17.5 72 17 68 Z" fill="url(#jr-chc-wood)"/>
+    <!-- Wood plank seams -->
+    <path d="M16 51 H80 M17 62 H79" stroke="#0f0b1e" stroke-opacity="0.45" stroke-width="2.2"/>
+    <!-- Left & Right Golden Vertical Straps -->
+    <path d="M14 39 H25 L26 72 H21 Q17.5 72 17 68 Z" fill="url(#jr-chc-gold)" stroke-width="3.2"/>
+    <path d="M71 39 H82 L79 68 Q78.5 72 75 72 H70 Z" fill="url(#jr-chc-gold)" stroke-width="3.2"/>
+    <!-- Bottom gold trim -->
+    <rect x="24" y="65" width="48" height="7" fill="url(#jr-chc-gold)" stroke-width="3"/>
+  </g>
+
+  <!-- Closed Domed Chest Lid -->
+  <g stroke="#0f0b1e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 39 C12 20 24 14 48 14 C72 14 84 20 84 39 Z" fill="url(#jr-chc-lid)"/>
+    <!-- Lid wood plank curve -->
+    <path d="M16 28 Q48 25 80 28" stroke="#0f0b1e" stroke-opacity="0.45" stroke-width="2.2"/>
+    <!-- Left & Right Curved Gold Lid Bands -->
+    <path d="M14 39 C15 24 21 18 28 16 L32 15.5 C26 19 24 26 24 39 Z" fill="url(#jr-chc-gold)" stroke-width="3"/>
+    <path d="M82 39 C81 24 75 18 68 16 L64 15.5 C70 19 72 26 72 39 Z" fill="url(#jr-chc-gold)" stroke-width="3"/>
+    <!-- Center Rim Lip -->
+    <rect x="11" y="36" width="74" height="7.5" rx="3" fill="url(#jr-chc-gold)" stroke-width="3.2"/>
+  </g>
+
+  <!-- Specular white highlights on domed lid & straps -->
+  <path d="M29 20 Q46 17 64 20" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="20.5" cy="54" r="1.8" fill="#0f0b1e"/>
+  <circle cx="75.5" cy="54" r="1.8" fill="#0f0b1e"/>
+
+  <!-- Chunky Padlock on Front -->
+  <g stroke="#0f0b1e" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Steel shackle loop -->
+    <path d="M41.5 48 V41 C41.5 36.5 54.5 36.5 54.5 41 V48" stroke="#0f0b1e" stroke-width="8"/>
+    <path d="M41.5 48 V41 C41.5 36.5 54.5 36.5 54.5 41 V48" stroke="url(#jr-chc-steel)" stroke-width="3.6"/>
+    <!-- Padlock golden body -->
+    <rect x="37" y="45" width="22" height="19" rx="5" fill="url(#jr-chc-gold)" stroke-width="3.4"/>
+    <!-- Keyhole -->
+    <circle cx="48" cy="52.5" r="2.7" fill="#0f0b1e" stroke="none"/>
+    <path d="M46.6 54 L45.6 59.5 H50.4 L49.4 54 Z" fill="#0f0b1e" stroke="none"/>
+  </g>
+  <!-- Padlock corner glint -->
+  <path d="M41 48.5 H47" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+</svg>

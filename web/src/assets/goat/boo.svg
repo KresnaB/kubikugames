@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="gu-boo-bg" x1="16" y1="8" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="gu-boo-skin1" x1="24" y1="24" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="gu-boo-skin2" x1="56" y1="24" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="gu-boo-hat" x1="20" y1="12" x2="44" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="65%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="gu-boo-arr" x1="20" y1="58" x2="74" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#fee2e2"/>
+      <stop offset="100%" stop-color="#fecaca"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Round orange-red badge -->
+  <circle cx="48" cy="48" r="43" fill="url(#gu-boo-bg)" stroke="#0f0b1e" stroke-width="4"/>
+  <circle cx="48" cy="48" r="37.5" stroke="#fed7aa" stroke-opacity="0.58" stroke-width="2.4"/>
+  <!-- Top badge gloss -->
+  <path d="M22 24 A34 34 0 0 1 48 12" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Grumpy comic anger vein accent -->
+  <path d="M45 14 Q48 16.5 51 14 M45 20 Q48 17.5 51 20 M44 17 H46.5 M49.5 17 H52" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Villager 1 (Left, grumpy with caping & big thumbs down) -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tunic -->
+    <path d="M23 44 H41 L43 56 H21 Z" fill="#475569"/>
+    <!-- Head -->
+    <circle cx="32" cy="35" r="9.5" fill="url(#gu-boo-skin1)"/>
+    <!-- Low-tilted grumpy caping -->
+    <path d="M18 31 L32 17 L46 31 Q32 27.5 18 31 Z" fill="url(#gu-boo-hat)"/>
+    <!-- Chunky Thumbs-Down Hand (outer left) -->
+    <path d="M13 43 H22 Q24 43 24 45.5 V50 Q24 52 21.5 52 H19.5 V56.5 Q19.5 58.5 17.2 58.5 Q15 58.5 15 56 V52 H13 Q11 52 11 49.5 V45.5 Q11 43 13 43 Z" fill="url(#gu-boo-skin1)"/>
+  </g>
+  <!-- Grumpy face 1 -->
+  <path d="M27 33 L30.8 34.8 M37 33 L33.2 34.8" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="29" cy="36.2" r="1.4" fill="#0f0b1e"/>
+  <circle cx="35" cy="36.2" r="1.4" fill="#0f0b1e"/>
+  <path d="M29 41 Q32 38.2 35 41" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Villager 2 (Right, grumpy with headband & big thumbs down) -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tunic -->
+    <path d="M55 44 H73 L75 56 H53 Z" fill="#6366f1"/>
+    <!-- Head -->
+    <circle cx="64" cy="35" r="9.5" fill="url(#gu-boo-skin2)"/>
+    <!-- Hair & Purple Headband -->
+    <path d="M55 32 C55 24 73 24 73 32 Z" fill="#451a03"/>
+    <path d="M54.5 30.5 Q64 26.5 73.5 30.5 L73 34 Q64 30.2 55 34 Z" fill="#a855f7"/>
+    <!-- Chunky Thumbs-Down Hand (outer right) -->
+    <path d="M83 43 H74 Q72 43 72 45.5 V50 Q72 52 74.5 52 H76.5 V56.5 Q76.5 58.5 78.8 58.5 Q81 58.5 81 56 V52 H83 Q85 52 85 49.5 V45.5 Q85 43 83 43 Z" fill="url(#gu-boo-skin2)"/>
+  </g>
+  <!-- Grumpy face 2 -->
+  <path d="M59 34 L62.8 35.8 M69 34 L65.2 35.8" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="61" cy="37.2" r="1.4" fill="#0f0b1e"/>
+  <circle cx="67" cy="37.2" r="1.4" fill="#0f0b1e"/>
+  <path d="M61 41.5 Q64 38.5 67 41.5" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Bold Backward Arrow "←" (pure vector path, no text) -->
+  <path d="M75 63 H45 V56 L20 69.5 L45 83 V76 H75 Q78 76 78 73 V66 Q78 63 75 63 Z" fill="url(#gu-boo-arr)" stroke="#0f0b1e" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M72 67 H46" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

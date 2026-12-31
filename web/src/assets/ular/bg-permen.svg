@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <clipPath id="ul-prm-clip">
+      <rect x="0" y="0" width="1000" height="1000"/>
+    </clipPath>
+    <linearGradient id="ul-prm-base" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8bfd9"/>
+      <stop offset="50%" stop-color="#e7b8f5"/>
+      <stop offset="100%" stop-color="#d2b1fa"/>
+    </linearGradient>
+
+    <!-- Pink swirl lollipop -->
+    <g id="ul-prm-lolli-p" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-3.5" y="14" width="7" height="28" rx="3.5" fill="#fff7fb"/>
+      <circle cx="0" cy="0" r="20" fill="#f472b6"/>
+      <path d="M0 0 C4 -4 8 -2 8 2 C8 8 -2 12 -8 8 C-14 4 -14 -10 -4 -14 C6 -18 16 -10 15 2" stroke="#fdf2f8" stroke-width="4.2" fill="none"/>
+      <circle cx="0" cy="0" r="20" fill="none"/>
+    </g>
+
+    <!-- Mint swirl lollipop -->
+    <g id="ul-prm-lolli-m" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-3.5" y="14" width="7" height="28" rx="3.5" fill="#fff7fb"/>
+      <circle cx="0" cy="0" r="19" fill="#5eead4"/>
+      <path d="M0 0 C4 -4 8 -2 8 2 C8 8 -2 12 -8 8 C-14 4 -14 -9 -4 -13 C6 -17 15 -9 14 2" stroke="#f0fdfa" stroke-width="4" fill="none"/>
+      <circle cx="0" cy="0" r="19" fill="none"/>
+    </g>
+
+    <!-- Wrapped bonbon candy (sky blue) -->
+    <g id="ul-prm-candy-b" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-14 0 L-28 -11 L-24 0 L-28 11 Z" fill="#7dd3fc"/>
+      <path d="M14 0 L28 -11 L24 0 L28 11 Z" fill="#7dd3fc"/>
+      <ellipse cx="0" cy="0" rx="16" ry="12" fill="#38bdf8"/>
+      <path d="M-7 -10 Q-2 0 -7 10 M5 -10 Q10 0 5 10" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <ellipse cx="0" cy="0" rx="16" ry="12" fill="none"/>
+    </g>
+
+    <!-- Wrapped bonbon candy (lemon yellow) -->
+    <g id="ul-prm-candy-y" stroke="#0f0b1e" stroke-opacity="0.58" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-14 0 L-27 -10 L-23 0 L-27 10 Z" fill="#fde047"/>
+      <path d="M14 0 L27 -10 L23 0 L27 10 Z" fill="#fde047"/>
+      <ellipse cx="0" cy="0" rx="15" ry="11.5" fill="#facc15"/>
+      <path d="M-6 -9 Q-1 0 -6 9 M5 -9 Q10 0 5 9" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="0" cy="0" rx="15" ry="11.5" fill="none"/>
+    </g>
+
+    <!-- Whipped cream dollop with pastel berry -->
+    <g id="ul-prm-cream" stroke="#0f0b1e" stroke-opacity="0.52" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M0 -20 C8 -20 12 -12 18 -10 C24 -6 22 6 15 10 C16 18 6 22 0 18 C-6 22 -16 18 -15 10 C-22 6 -24 -6 -18 -10 C-12 -12 -8 -20 0 -20 Z" fill="#fff5fa"/>
+      <path d="M-10 -2 C-8 -10 8 -10 10 -2 C12 6 -8 10 -10 -2 Z" fill="#fce7f3" stroke="none"/>
+      <circle cx="0" cy="-1" r="6" fill="#fb7185"/>
+      <circle cx="-2" cy="-3" r="1.8" fill="#ffffff" stroke="none"/>
+    </g>
+
+    <!-- Mini pastel frosted donut -->
+    <g id="ul-prm-donut" stroke="#0f0b1e" stroke-opacity="0.56" stroke-width="2.5">
+      <circle cx="0" cy="0" r="20" fill="#f9a8d4"/>
+      <circle cx="0" cy="0" r="7.5" fill="#e9bff2"/>
+      <path d="M-11 -6 L-7 -9 M8 -10 L12 -7 M10 7 L6 11 M-11 7 L-7 11" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reusable sprinkle cluster (taburan meses) -->
+    <g id="ul-prm-sprinkles">
+      <rect x="-24" y="-14" width="13" height="5" rx="2.5" transform="rotate(-24 -18 -12)" fill="#f472b6"/>
+      <rect x="8" y="-22" width="13" height="5" rx="2.5" transform="rotate(32 14 -20)" fill="#38bdf8"/>
+      <rect x="-6" y="4" width="13" height="5" rx="2.5" transform="rotate(15 0 6)" fill="#facc15"/>
+      <rect x="20" y="10" width="13" height="5" rx="2.5" transform="rotate(-42 26 12)" fill="#4ade80"/>
+      <rect x="-22" y="18" width="13" height="5" rx="2.5" transform="rotate(48 -16 20)" fill="#a855f7"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#ul-prm-clip)">
+    <!-- Pastel cotton-candy base -->
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#ul-prm-base)"/>
+
+    <!-- Soft creamy frosting waves & pastel clouds (calm medium contrast) -->
+    <g fill="#fde6f2" fill-opacity="0.46">
+      <path d="M-40 165 Q120 95 290 160 Q460 225 650 145 Q840 70 1040 155 V275 Q840 205 645 275 Q450 345 270 265 Q110 195 -40 265 Z"/>
+      <path d="M-40 605 Q175 535 385 605 Q595 675 810 590 Q930 545 1040 595 V730 Q840 665 620 745 Q400 825 190 735 Q70 685 -40 725 Z"/>
+    </g>
+    <g fill="#e9d5ff" fill-opacity="0.48">
+      <ellipse cx="220" cy="425" rx="190" ry="100" transform="rotate(-10 220 425)"/>
+      <ellipse cx="775" cy="435" rx="195" ry="105" transform="rotate(12 775 435)"/>
+      <ellipse cx="500" cy="895" rx="250" ry="100"/>
+      <ellipse cx="140" cy="920" rx="165" ry="85"/>
+    </g>
+    <!-- Soft icing drip accents along top & bottom edges -->
+    <path d="M0 0 H1000 V58 C940 88 880 35 820 68 C760 100 700 38 630 72 C560 102 490 40 420 70 C350 98 280 38 210 72 C140 102 70 42 0 72 Z" fill="#fff1f7" fill-opacity="0.42"/>
+    <path d="M0 1000 H1000 V942 C930 910 865 962 795 930 C725 898 655 960 585 928 C515 896 445 958 375 928 C305 898 235 958 165 928 C95 898 45 948 0 928 Z" fill="#f3e8ff" fill-opacity="0.42"/>
+
+    <!-- Colorful sprinkles (taburan meses) evenly spread across the whole map -->
+    <g fill-opacity="0.78">
+      <use href="#ul-prm-sprinkles" transform="translate(115 110) rotate(12)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(365 95) rotate(-18)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(635 120) rotate(25)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(885 115) rotate(-12)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(215 260) rotate(30)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(500 235) rotate(-22)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(765 265) rotate(15)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(95 405) rotate(-28)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(365 415) rotate(18)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(645 405) rotate(-15)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(905 425) rotate(24)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(225 570) rotate(-20)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(505 565) rotate(28)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(775 585) rotate(-12)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(105 745) rotate(16)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(365 735) rotate(-24)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(645 755) rotate(20)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(895 735) rotate(-18)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(225 905) rotate(10)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(515 895) rotate(-14)"/>
+      <use href="#ul-prm-sprinkles" transform="translate(785 905) rotate(22)"/>
+    </g>
+
+    <!-- Whipped cream dollops -->
+    <g>
+      <use href="#ul-prm-cream" transform="translate(185 160) scale(0.95)"/>
+      <use href="#ul-prm-cream" transform="translate(725 170) scale(0.9)"/>
+      <use href="#ul-prm-cream" transform="translate(120 515) scale(0.92)"/>
+      <use href="#ul-prm-cream" transform="translate(555 465) scale(0.8)"/>
+      <use href="#ul-prm-cream" transform="translate(885 520) scale(0.95)"/>
+      <use href="#ul-prm-cream" transform="translate(285 820) scale(0.92)"/>
+      <use href="#ul-prm-cream" transform="translate(720 840) scale(0.92)"/>
+    </g>
+
+    <!-- Mini frosted donuts -->
+    <g>
+      <use href="#ul-prm-donut" transform="translate(465 135) rotate(15) scale(0.92)"/>
+      <use href="#ul-prm-donut" transform="translate(875 265) rotate(-20) scale(0.9)"/>
+      <use href="#ul-prm-donut" transform="translate(265 465) rotate(28) scale(0.84)"/>
+      <use href="#ul-prm-donut" transform="translate(725 655) rotate(-12) scale(0.86)"/>
+      <use href="#ul-prm-donut" transform="translate(135 855) rotate(18) scale(0.94)"/>
+      <use href="#ul-prm-donut" transform="translate(575 885) rotate(-25) scale(0.9)"/>
+    </g>
+
+    <!-- Wrapped candies -->
+    <g>
+      <use href="#ul-prm-candy-b" transform="translate(95 280) rotate(-22) scale(0.92)"/>
+      <use href="#ul-prm-candy-y" transform="translate(335 225) rotate(28) scale(0.88)"/>
+      <use href="#ul-prm-candy-b" transform="translate(615 280) rotate(-18) scale(0.86)"/>
+      <use href="#ul-prm-candy-y" transform="translate(915 355) rotate(16) scale(0.9)"/>
+      <use href="#ul-prm-candy-b" transform="translate(415 585) rotate(-25) scale(0.84)"/>
+      <use href="#ul-prm-candy-y" transform="translate(185 695) rotate(20) scale(0.9)"/>
+      <use href="#ul-prm-candy-b" transform="translate(835 725) rotate(-16) scale(0.9)"/>
+      <use href="#ul-prm-candy-y" transform="translate(425 895) rotate(14) scale(0.92)"/>
+      <use href="#ul-prm-candy-b" transform="translate(885 885) rotate(-24) scale(0.92)"/>
+    </g>
+
+    <!-- Swirl lollipops -->
+    <g>
+      <use href="#ul-prm-lolli-p" transform="translate(82 95) rotate(-24) scale(0.95)"/>
+      <use href="#ul-prm-lolli-m" transform="translate(565 105) rotate(20) scale(0.9)"/>
+      <use href="#ul-prm-lolli-p" transform="translate(918 115) rotate(28) scale(0.95)"/>
+      <use href="#ul-prm-lolli-m" transform="translate(195 365) rotate(-18) scale(0.82)"/>
+      <use href="#ul-prm-lolli-p" transform="translate(765 365) rotate(24) scale(0.82)"/>
+      <use href="#ul-prm-lolli-m" transform="translate(645 555) rotate(-22) scale(0.78)"/>
+      <use href="#ul-prm-lolli-p" transform="translate(315 675) rotate(16) scale(0.84)"/>
+      <use href="#ul-prm-lolli-m" transform="translate(912 645) rotate(-26) scale(0.9)"/>
+      <use href="#ul-prm-lolli-p" transform="translate(86 915) rotate(22) scale(0.95)"/>
+      <use href="#ul-prm-lolli-m" transform="translate(705 935) rotate(-16) scale(0.92)"/>
+    </g>
+  </g>
+</svg>

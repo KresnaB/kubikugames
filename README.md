@@ -1,0 +1,81 @@
+# Kubiku Games
+
+Platform game party multiplayer: tanpa login, cukup isi nama, buat party, lalu bagikan link atau kode 6 karakter.
+
+- **Backend:** Rust (Axum + Tokio, WebSocket) dengan SQLite (rusqlite). Satu binary sekitar 3 MB yang sudah berisi frontend.
+- **Frontend:** Svelte 5 + Vite + Tailwind v4 (sekitar 40 KB JS setelah gzip).
+
+## Game
+
+| Game | Pemain | Ringkasan |
+|---|---|---|
+| Jawab atau Dor! | 2–12 | Topik muncul, pemain menjawab bergiliran dengan timer. Kalau waktu habis, penjaga menembak dan nyawa berkurang 1. Topik ganti setelah N kali gagal. Salah ketik tetap diterima asal jawabannya benar. |
+| Tebak Coretan | 2–12 | Satu orang menggambar, yang lain menebak. Petunjuk huruf terbuka bertahap. |
+| Bisik Gambar | 3–12 | Rantai tulis → gambar → tebak. Album disimpan di riwayat party. |
+| Siapa Penyusup | 4–12 | Satu orang dapat kata berbeda. Pemain memberi petunjuk, lalu voting. |
+| Cerita Berantai | 3–10 | Tiap pemain melanjutkan cerita orang lain dengan hanya melihat kalimat terakhirnya. Ceritanya tersimpan di riwayat. |
+| Bual-bualan | 3–8 | Panggung teater 3D (Three.js; tampilan datar kalau tanpa WebGL). Fakta aneh dengan jawaban kosong: karang jawaban palsu, lalu tebak yang asli. +2 kalau benar, +1 untuk tiap orang yang tertipu. |
+| Desa & Serigala | 6–15 | Ada peran serigala, peramal, dokter, dan warga. Malam: memangsa, mengintip, melindungi. Siang: diskusi lalu voting. |
+| Pasar Penyamar | 2–8 | Hidden identity di papan 12x12 sampai 20x20: tiap pemain diam-diam menyamar jadi salah satu warga pasar. Dadu menentukan aksi: pindahkan warga masuk/keluar distrik berwarna dari lokasi sebelahnya, pindah bebas ke lokasi sebelahnya, atau wajib menyerang warga di lokasi yang sama (sendirian = bunuh diri). Garis kuning menandai gerakan terakhir dan warga yang diserang meninggalkan jejak di petaknya. Yang terakhir selamat menang. |
+| Habisin! | 2–10 | Game kartu warna-angka: cocokkan warna/angka, Lewati, Balik, +2, Bebas, Bebas +4 (bisa ditantang), teriak "Tinggal satu!" (lupa = +2), satu ronde = satu game, pemenang dapat poin dari sisa kartu lawan. Mode Tanpa Ampun: 168 kartu, tumpuk sampai +10, Rolet Warna, Lewati Semua, Buang Semua, 0 oper tangan, 7 tukar tangan, gugur di 25 kartu. Opsi Buang angka kembar: kartu angka yang sama dibuang sekaligus. Bisa diisi bot. |
+| Awas Dijarah! | 3–8 | Semua memilih diam-diam dan serentak: lompat ke pulau harta (sendirian = dapat semua, rebutan = bentrok, 0), rampok markas lawan, atau bertahan (koin masuk brankas + bom jebakan). Jumlah pulau = 0,7 x pemain. Bisa diisi bot. |
+| Tangga Kartu | 2–6 | Game kartu rummy 10 tahap (mekanik mengikuti aturan resmi Phase 10): kumpulan, urutan, satu warna; tempel kartu ke tahap lawan, Bebas & Lewati, poin penalti sisa kartu. Bisa diisi bot. |
+| Ludo | 2–10 | Papan segi-4 (2–4 pemain), segi-5 s/d segi-10 sesuai jumlah pemain. Opsi 2 dadu: keluar kandang dengan jumlah ≥ 10, maju sebanyak jumlah dadu, giliran lagi kalau kembar. Mode 1 dadu: butuh 6 untuk keluar kandang, makan bidak lawan (kecuali di petak ⭐/start), dapat giliran lagi saat lempar 6, makan, atau finis; tiga kali 6 berturut-turut hangus. Jumlah bidak 1–4 bisa diatur host. |
+| Truth or Dare | 2–12 | Truth berupa pertanyaan sesuai topik pilihan host, dare berupa tantangan yang aman. Pemain lain menilai sah atau tidak. |
+| Gelinding Nekat | 1–8 | Petualangan bola 3D (three.js) kerja sama: hewan kecil dalam bola bening menuruni 30 papan balok dan menara (10 mudah, 10 sedang, 10 sulit), pakai waktu atau santai. Fisika satu sumber di `src/games/gundu_fisika.rs` untuk server dan browser (WASM); setelah mengubahnya jalankan `node web/wasm/build.mjs`. Papan baru cukup taruh JSON di `src/games/gundu_peta/`, lalu `node web/wasm/cek.mjs --tulis <berkas>` membuktikan papan bisa ditamatkan sendiri dan berdua. |
+| Golf Kacau | 2–12 | Mini golf 3D (three.js) yang dimainkan bersamaan: 100 lubang di 10 lapangan, item usil, bola saling senggol, kursi kosong diisi bot. Fisika di `src/games/golf_fisika.rs` (menumpang `gundu_fisika.rs`) dipakai server dan browser (WASM); setelah mengubahnya jalankan `node web/wasm/build.mjs`. Lubang baru cukup taruh JSON di `src/games/golf_peta/`, lalu `node web/wasm/golf.mjs --tulis <berkas>` mengukur sulitnya dan mengisi par. |
+| Mahyong | 4 | Mahyong Hong Kong di meja otomatis 3D (three.js): 144 ubin, bunga, kong dan rampok kong, nilai 0–10 faan, minimum faan bisa diatur, kursi kosong diisi bot. Aturan dan bot di `src/games/mahyong.rs`; server tidak pernah mengirim ubin lawan, jadi mesin 3D (`mahyongEngine.js`) mencocokkan ubin per tempat lalu menganimasikannya. |
+
+## Development
+
+```bash
+cargo run                      # server di 127.0.0.1:8080 (butuh web/dist; jalankan build web dulu sekali)
+cd web && npm i && npm run dev # Vite di :5173, /api dan /ws di-proxy ke :8080
+cargo test                     # uji fuzzy matcher + kebersihan bank soal
+node test/e2e.mjs http://127.0.0.1:8080   # simulasi 2–4 pemain memainkan keempat game
+```
+
+## Deploy ke Debian dengan cloudflared
+
+```bash
+# sekali saja
+sudo apt install -y build-essential curl git
+curl https://sh.rustup.rs -sSf | sh            # Rust
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt install -y nodejs
+
+# build (bisa diulang tiap update)
+./build.sh
+sudo useradd -r -s /usr/sbin/nologin kubiku || true
+sudo mkdir -p /opt/kubiku-games && sudo cp target/release/kubiku-games /opt/kubiku-games/
+sudo chown -R kubiku: /opt/kubiku-games
+sudo cp deploy/kubiku-games.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now kubiku-games
+```
+
+Untuk cloudflared, salin `deploy/cloudflared.yml` ke `/etc/cloudflared/config.yml`, isi ID tunnel dan hostname-mu, lalu jalankan `cloudflared tunnel route dns <tunnel> games.domainmu.com` dan restart cloudflared. WebSocket langsung jalan; server mengirim ping tiap 25 detik supaya koneksi tidak diputus.
+
+Variabel environment:
+- `ADDR`: alamat bind (default `127.0.0.1:8080`, cukup untuk cloudflared). Isi `0.0.0.0:8080` kalau mau diakses juga dari LAN.
+- `DB_PATH`: lokasi file database (default `kubiku.db`).
+
+## Menambah topik, kata, dan pasangan kata
+
+Bank soal diisi dari `seed.json` saat database masih kosong. Setelah itu, edit langsung di SQLite tanpa perlu rebuild. Perubahan berlaku di game berikutnya.
+
+```bash
+sqlite3 /opt/kubiku-games/kubiku.db
+-- tiap jawaban: "Nama" atau ["Nama tampil", "alias", ...]; decoys = jawaban salah yang mirip
+INSERT INTO topics(title, answers, decoys) VALUES ('Negara ASEAN', '["Indonesia", ["Malaysia","Malay"]]', '["Papua Nugini"]');
+INSERT INTO words(word) VALUES ('kapal pinisi');          -- Tebak Coretan
+INSERT INTO pairs(a, b) VALUES ('nasi uduk', 'nasi kuning');  -- Siapa Penyusup
+INSERT INTO bluffs(q, a) VALUES ('Hewan nasional Indonesia adalah ____.', 'komodo');  -- Bual-bualan, wajib ada ____
+INSERT INTO tod(kind, topic, text) VALUES ('truth', 'hobi', 'Apa hobimu yang paling mahal?');  -- topik: umum, masa_kecil, sekolah_kerja, hobi, makanan, cinta, andai
+INSERT INTO tod(kind, topic, text) VALUES ('dare', 'umum', 'Tirukan suara {pemain} saat tertawa.');  -- {pemain} = nama pemain lain secara acak
+```
+
+Aturan pencocokan jawaban di *Jawab atau Dor!*:
+- Jawaban 4 huruf ke bawah harus persis.
+- 5–6 huruf boleh 1 typo.
+- 7 huruf ke atas boleh 2 typo.
+- Awalan minimal 60% juga diterima, misalnya `malay` → Malaysia.
+- Kalau tebakan sama dekatnya dengan dua kandidat, atau lebih dekat ke *decoy*, jawaban ditolak. Contohnya `Niger` ditolak untuk topik negara Afrika berpantai. Tambahkan decoy untuk topik yang punya jebakan seperti itu.

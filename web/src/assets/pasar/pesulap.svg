@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="pesulap-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="pesulap-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#pesulap-bg)"/>
+
+  <!-- Clipped Iconic Jubah Merah (Red Magician Cape & Tuxedo Front) -->
+  <g clip-path="url(#pesulap-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Dramatic crimson red magician cape -->
+    <path d="M14 124 C16 92 34 84 64 84 C94 84 112 92 114 124 Z" fill="#dc2626"/>
+    <!-- Black inner tuxedo suit & crisp white shirt V -->
+    <path d="M40 86 L64 124 L88 86 Z" fill="#1e1b4b"/>
+    <path d="M51 85 L64 110 L77 85 Z" fill="#f8fafc"/>
+    <!-- Gold cape clasp chain -->
+    <circle cx="43" cy="96" r="4" fill="#facc15" stroke-width="2.4"/>
+    <circle cx="85" cy="96" r="4" fill="#facc15" stroke-width="2.4"/>
+    <!-- Classic red bowtie -->
+    <path d="M64 93 L54 88 V98 Z" fill="#ef4444" stroke-width="2.4"/>
+    <path d="M64 93 L74 88 V98 Z" fill="#ef4444" stroke-width="2.4"/>
+    <circle cx="64" cy="93" r="2.8" fill="#facc15" stroke-width="2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- High Dramatic Upturned Red Cape Collars behind neck -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 88 L26 68 L48 74 Z" fill="#dc2626"/>
+    <path d="M84 88 L102 68 L80 74 Z" fill="#dc2626"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="76" width="14" height="12" rx="5" fill="#e2b38e"/>
+    <circle cx="42" cy="61" r="5.5" fill="#f0c4a0"/>
+    <circle cx="86" cy="61" r="5.5" fill="#f0c4a0"/>
+    <rect x="42" y="40" width="44" height="42" rx="19" fill="#f4cba9"/>
+  </g>
+
+  <!-- Iconic Topi Tinggi Hitam (Towering Black Top Hat Popping Above Circle!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tall top hat cylinder -->
+    <path d="M42 40 L38 8 C52 5 76 5 90 8 L86 40 Z" fill="#1e1b4b"/>
+    <!-- Red satin hat ribbon -->
+    <path d="M41 31 H87 L86 40 H42 Z" fill="#dc2626"/>
+    <!-- Glossy vertical sheen on hat -->
+    <line x1="49" y1="13" x2="50" y2="27" stroke="#6366f1" stroke-width="3.5"/>
+    <!-- Wide curved top hat brim -->
+    <path d="M26 42 Q64 34 102 42 Q64 49 26 42 Z" fill="#0f172a"/>
+  </g>
+
+  <!-- Charming Playful Magician Face -->
+  <ellipse cx="49" cy="66" rx="4" ry="2.4" fill="#ec4899" fill-opacity="0.4"/>
+  <ellipse cx="79" cy="66" rx="4" ry="2.4" fill="#ec4899" fill-opacity="0.4"/>
+  <circle cx="55" cy="58" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="56.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="58" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="56.8" r="1.2" fill="#f8fafc"/>
+  <!-- Playful raised right eyebrow -->
+  <path d="M49 52 L60 52" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M68 51 Q73 46 79 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Charming grin -->
+  <path d="M56 69 Q64 75 72 68" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Tongkat Sulap (Black & White Magic Wand with Gold Star Sparkles!) -->
+  <g transform="rotate(28 100 84)" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="97" y="64" width="7" height="50" rx="3" fill="#0f172a"/>
+    <rect x="97" y="64" width="7" height="12" rx="2.5" fill="#f8fafc"/>
+  </g>
+  <!-- Magic Star Sparkles bursting from wand tip -->
+  <path d="M111 49 L114 56 L121 59 L114 62 L111 69 L108 62 L101 59 L108 56 Z" fill="#facc15" stroke="#0f0b1e" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="96" cy="54" r="3" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="kubik-clip">
+      <path d="M58 22 C62 19 66 19 70 22 L99 39 C103 41 105 45 105 50 V82 C105 87 103 91 99 93 L70 110 C66 113 62 113 58 110 L29 93 C25 91 23 87 23 82 V50 C23 45 25 41 29 39 Z"/>
+    </clipPath>
+    <linearGradient id="kubik-top" x1="28" y1="18" x2="100" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="kubik-left" x1="22" y1="46" x2="64" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="kubik-right" x1="64" y1="46" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Isometric Rounded Golden Cube Gem (cleanly clipped to rounded corners) -->
+  <g clip-path="url(#kubik-clip)">
+    <path d="M64 16 L108 42 L64 66 L20 42 Z" fill="url(#kubik-top)"/>
+    <path d="M20 42 L64 66 V116 L20 90 Z" fill="url(#kubik-left)"/>
+    <path d="M108 42 L64 66 V116 L108 90 Z" fill="url(#kubik-right)"/>
+    <!-- Inner Gem Bevel Facet -->
+    <path d="M64 28 L90 43 L64 57 L38 43 Z" fill="#ffffff" fill-opacity="0.38"/>
+    <!-- Internal Cube Ridges -->
+    <path d="M23 43 L64 66 L105 43 M64 66 V112" stroke="#0f0b1e" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Glossy Specular Glints -->
+    <path d="M35 42 L61 27" stroke="#ffffff" stroke-opacity="0.94" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M32 58 V82" stroke="#fef9c3" stroke-opacity="0.78" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M95 59 V81" stroke="#fde047" stroke-opacity="0.55" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp Rounded-Hexagon Cube Outer Outline -->
+  <path d="M58 22 C62 19 66 19 70 22 L99 39 C103 41 105 45 105 50 V82 C105 87 103 91 99 93 L70 110 C66 113 62 113 58 110 L29 93 C25 91 23 87 23 82 V50 C23 45 25 41 29 39 Z" stroke="#0f0b1e" stroke-width="7.2" stroke-linejoin="round"/>
+
+  <!-- Bold Collectible Sparkles -->
+  <g stroke="#0f0b1e" stroke-width="4.4" stroke-linejoin="round">
+    <path d="M104 10 L108 21 L119 25 L108 29 L104 40 L100 29 L89 25 L100 21 Z" fill="#fef08a"/>
+    <path d="M21 89 L24 97 L32 100 L24 103 L21 111 L18 103 L10 100 L18 97 Z" fill="#ffffff"/>
+  </g>
+  <circle cx="22" cy="24" r="5.2" fill="#fef08a" stroke="#0f0b1e" stroke-width="4"/>
+</svg>

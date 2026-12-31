@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="vlogger-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="vlogger-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#vlogger-bg)"/>
+
+  <!-- Clipped Trendy Dark Streetwear Hoodie -->
+  <g clip-path="url(#vlogger-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#18181b"/>
+    <!-- Coral hood collar fold -->
+    <path d="M40 84 Q64 100 88 84 L82 99 Q64 106 46 99 Z" fill="#f43f5e"/>
+    <!-- Cyan hoodie drawstrings -->
+    <path d="M55 98 V116 M73 98 V116" stroke="#22d3ee" stroke-width="3.5"/>
+    <!-- Bold geometric stripe on chest -->
+    <path d="M26 112 H50" stroke="#f43f5e" stroke-width="4.5"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d9a176"/>
+    <circle cx="42" cy="59" r="5.5" fill="#e5b085"/>
+    <circle cx="86" cy="59" r="5.5" fill="#e5b085"/>
+    <rect x="42" y="36" width="44" height="45" rx="20" fill="#eeb98f"/>
+    <!-- Cool swoopy bangs peeking under backwards cap -->
+    <path d="M43 44 Q55 37 68 44 Q77 41 85 45 L84 37 H44 Z" fill="#18181b"/>
+  </g>
+
+  <!-- Iconic Topi Terbalik (Backwards Coral Cap with Brim Jutting Left!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Long flat backwards cap brim sticking out to the LEFT -->
+    <path d="M39 39 L15 38 C13 38 13 31 19 30 L42 29 Z" fill="#18181b"/>
+    <!-- Rounded cap dome -->
+    <path d="M38 41 C37 21 51 16 65 16 C79 16 90 23 89 41 C75 37 53 37 38 41 Z" fill="#f43f5e"/>
+    <!-- Backwards snapback cutout arch on forehead -->
+    <path d="M54 39 C54 32 74 32 74 39 Z" fill="#18181b" stroke-width="2.6"/>
+    <!-- Top cap button -->
+    <circle cx="64" cy="15" r="3.2" fill="#22d3ee" stroke-width="2.4"/>
+  </g>
+
+  <!-- Energetic Vlogger Face -->
+  <ellipse cx="50" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="78" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <!-- Playful wink + bright eye -->
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M69 56 Q74 51 79 56" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M49 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Big excited smile -->
+  <path d="M56 66 Q64 76 72 66 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic HP di Tongsis + Ring Light Kecil (Smartphone on Selfie Stick with Glowing Ring Light!) -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Telescoping selfie stick (tongsis) -->
+    <line x1="91" y1="121" x2="102" y2="91" stroke="#64748b" stroke-width="5.5"/>
+    <line x1="91" y1="121" x2="102" y2="91" stroke="#0f0b1e" stroke-width="2.2"/>
+    <!-- Hand grip at bottom of tongsis -->
+    <rect x="86" y="109" width="10" height="14" rx="4" transform="rotate(20 91 116)" fill="#18181b"/>
+    <!-- Glowing Mini Ring Light clipped on top of smartphone -->
+    <circle cx="108" cy="56" r="11" fill="none" stroke="#0f0b1e" stroke-width="7"/>
+    <circle cx="108" cy="56" r="11" fill="none" stroke="#f8fafc" stroke-width="3.8"/>
+    <circle cx="108" cy="56" r="11" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <!-- Smartphone body held vertically -->
+    <rect x="94" y="65" width="22" height="34" rx="4" transform="rotate(14 105 82)" fill="#1e293b"/>
+    <!-- Bright live-stream screen -->
+    <rect x="97" y="69" width="16" height="25" rx="2" transform="rotate(14 105 81)" fill="#38bdf8" stroke-width="2"/>
+    <!-- Red REC dot on screen -->
+    <circle cx="102" cy="74" r="2.6" fill="#ef4444" stroke="none"/>
+  </g>
+</svg>

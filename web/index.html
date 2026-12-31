@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // tema sebelum cat pertama: pilihan tersimpan, kalau tidak ada ikut perangkat
+      (function () {
+        var p = null
+        try { p = localStorage.getItem('kubiku:theme') } catch (e) {}
+        var dark = p === 'dark' || (p !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name=theme-color]').content = dark ? '#15141b' : '#f7f3ea'
+      })()
+    </script>
+    <meta name="description" content="Game party multiplayer: tanpa daftar, cukup bagikan kode party." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta name="application-name" content="Kubiku Games" />
+    <meta name="apple-mobile-web-app-title" content="Kubiku Games" />
+    <meta property="og:site_name" content="Kubiku Games" />
+    <meta property="og:title" content="Kubiku Games" />
+    <meta property="og:description" content="Game party multiplayer: tanpa daftar, cukup bagikan kode party." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <!-- server mengubah /og.jpg menjadi URL absolut sesuai domain yang diakses -->
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kubiku Games: kumpul makin seru, main game party bareng teman" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og.jpg" />
+    <!-- site key Cloudflare Turnstile, diisi server untuk akses lewat tunnel -->
+    <meta name="turnstile" content="" />
+    <title>Kubiku Games</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

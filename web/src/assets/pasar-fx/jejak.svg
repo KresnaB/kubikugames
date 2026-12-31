@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="jejak-burst-fill" cx="50%" cy="48%" r="54%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="52%" stop-color="#f97316"/>
+      <stop offset="82%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </radialGradient>
+    <radialGradient id="jejak-core-fill" cx="50%" cy="48%" r="52%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="58%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </radialGradient>
+    <linearGradient id="jejak-x-fill" x1="36" y1="34" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffef7"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Irregular red-orange comic impact burst / ground scuff -->
+  <path
+    d="M72 7 Q80 42 113 23 Q88 56 122 69 Q90 77 107 110 Q73 88 58 121 Q50 90 18 106 Q40 72 6 60 Q38 51 20 20 Q56 44 72 7 Z"
+    fill="url(#jejak-burst-fill)"
+    stroke="#0f0b1e"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner bright comic scorch burst -->
+  <path
+    d="M84 29 Q76 50 100 50 Q80 65 98 84 Q74 80 73 101 Q59 82 41 98 Q48 75 26 74 Q46 60 30 42 Q53 48 54 27 Q68 45 84 29 Z"
+    fill="url(#jejak-core-fill)"
+  />
+
+  <!-- Small comic impact sparks around the perimeter -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-left 4-point gold spark -->
+    <path d="M44 5 L46.8 10.5 L52.5 13 L46.8 15.5 L44 21 L41.2 15.5 L35.5 13 L41.2 10.5 Z" fill="#facc15"/>
+    <!-- Bottom-right 4-point gold spark -->
+    <path d="M85 107 L87.6 112.4 L93 115 L87.6 117.6 L85 123 L82.4 117.6 L77 115 L82.4 112.4 Z" fill="#facc15"/>
+    <!-- Right orange spark diamond -->
+    <path d="M117 39 L122 45 L117 51 L112 45 Z" fill="#fb923c"/>
+    <!-- Bottom-left warm yellow spark dot -->
+    <circle cx="12" cy="85" r="4.8" fill="#fde047"/>
+    <!-- Top-right small cream spark dot -->
+    <circle cx="95" cy="11" r="3.6" fill="#fef3c7"/>
+  </g>
+
+  <!-- Bold dark-outlined white-cream X cross in the center -->
+  <g transform="rotate(-4 64 64)">
+    <!-- Chunky comic drop shadow -->
+    <path
+      d="M37 52 Q36 39 49 40 L65 56 L81 40 Q94 39 93 52 L77 68 L93 84 Q94 97 81 96 L65 80 L49 96 Q36 97 37 84 L53 68 Z"
+      fill="#0f0b1e"
+      stroke="#0f0b1e"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+    />
+    <!-- Cream-white X foreground -->
+    <path
+      d="M36 48 Q35 35 48 36 L64 52 L80 36 Q93 35 92 48 L76 64 L92 80 Q93 93 80 92 L64 76 L48 92 Q35 93 36 80 L52 64 Z"
+      fill="url(#jejak-x-fill)"
+      stroke="#0f0b1e"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>

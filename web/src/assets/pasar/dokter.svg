@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="dokter-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="dokter-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef6ff"/>
+      <stop offset="100%" stop-color="#c4d7ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#dokter-bg)"/>
+
+  <!-- Clipped Crisp White Doctor Lab Coat (Jas Putih) & Blue Scrubs -->
+  <g clip-path="url(#dokter-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp white lab coat -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#f8fafc"/>
+    <!-- Cyan-blue medical scrub shirt V underneath -->
+    <path d="M47 83 L64 116 L81 83 Z" fill="#0891b2"/>
+    <!-- Wide white doctor coat lapels -->
+    <path d="M41 84 L55 111 L61 105 L49 83 Z" fill="#e2e8f0"/>
+    <path d="M87 84 L73 111 L67 105 L79 83 Z" fill="#e2e8f0"/>
+    <!-- Breast pocket with pen & ID card -->
+    <rect x="78" y="104" width="16" height="14" rx="2.5" fill="#f8fafc" stroke-width="2.6"/>
+    <rect x="81" y="99" width="4" height="7" rx="1.5" fill="#0284c7" stroke-width="2"/>
+    <rect x="87" y="100" width="4" height="6" rx="1.5" fill="#10b981" stroke-width="2"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="74" width="14" height="13" rx="5" fill="#d9a177"/>
+    <circle cx="41" cy="58" r="5.5" fill="#e6af84"/>
+    <circle cx="87" cy="58" r="5.5" fill="#e6af84"/>
+    <rect x="42" y="34" width="44" height="46" rx="21" fill="#efbc93"/>
+    <!-- Neat professional parted dark hair -->
+    <path d="M39 50 C38 25 53 19 65 19 C81 19 90 28 89 50 C82 39 73 35 61 38 C51 39 45 43 39 50 Z" fill="#1e293b"/>
+    <path d="M51 27 Q62 23 74 26" stroke="#475569" stroke-width="2.6" fill="none"/>
+  </g>
+
+  <!-- Warm Reassuring Doctor Face -->
+  <ellipse cx="50" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.42"/>
+  <ellipse cx="78" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.42"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M50 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 78 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M57 67 Q64 73 71 67" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Iconic Stetoskop (Chunky Stethoscope Draped Around Neck with Big Metallic Chestpiece!) -->
+  <g stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thick stethoscope tubing looping around neck -->
+    <path d="M46 82 C36 93 34 104 41 110" fill="none" stroke="#0f0b1e" stroke-width="8"/>
+    <path d="M46 82 C36 93 34 104 41 110" fill="none" stroke="#0ea5e9" stroke-width="3.6"/>
+    <path d="M82 82 C93 93 92 108 81 110" fill="none" stroke="#0f0b1e" stroke-width="8"/>
+    <path d="M82 82 C93 93 92 108 81 110" fill="none" stroke="#0ea5e9" stroke-width="3.6"/>
+    <!-- Left stainless steel ear tips -->
+    <path d="M42 108 L34 117 M44 109 L51 118" stroke="#94a3b8" stroke-width="4.5"/>
+    <path d="M42 108 L34 117 M44 109 L51 118" stroke="#0f0b1e" stroke-width="2"/>
+    <circle cx="33" cy="118" r="3.4" fill="#1e293b" stroke-width="2.2"/>
+    <circle cx="52" cy="119" r="3.4" fill="#1e293b" stroke-width="2.2"/>
+    <!-- Right big iconic round silver chestpiece (diafragma stetoskop) -->
+    <circle cx="74" cy="109" r="11" fill="#cbd5e1"/>
+    <circle cx="74" cy="109" r="6" fill="#0284c7" stroke-width="2.4"/>
+    <circle cx="72" cy="107" r="2" fill="#f8fafc" stroke="none"/>
+  </g>
+</svg>

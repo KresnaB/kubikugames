@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M24.5 5 L39.5 5 C41.2 5 42.1 7 41 8.3 L33.6 16.3 C32.7 17.2 31.3 17.2 30.4 16.3 L23 8.3 C21.9 7 22.8 5 24.5 5 Z" fill="currentColor"/>
+  <circle cx="32" cy="40" r="17.5" fill="none" stroke="currentColor" stroke-width="5"/>
+  <g transform="rotate(18 32 40)">
+    <path d="M32 40 L14.5 40 A17.5 17.5 0 0 1 32 22.5 Z" fill="currentColor"/>
+    <path d="M32 40 L49.5 40 A17.5 17.5 0 0 1 32 57.5 Z" fill="currentColor"/>
+  </g>
+</svg>

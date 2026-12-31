@@ -1,0 +1,13 @@
+services:
+  kubiku-games:
+    build: .
+    container_name: kubiku-games
+    restart: unless-stopped
+    ports:
+      - "3010:8080" # JANGAN DIGANTI: port 3010 sudah dihubungkan ke cloudflared tunnel
+    environment:
+      # Cloudflare Turnstile (anti-bot saat buat party); isi di file .env di server, kosong = nonaktif
+      - TURNSTILE_SITEKEY=${TURNSTILE_SITEKEY:-}
+      - TURNSTILE_SECRET=${TURNSTILE_SECRET:-}
+    volumes:
+      - ./data:/data

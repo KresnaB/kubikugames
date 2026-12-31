@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="gamer-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="gamer-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#gamer-bg)"/>
+
+  <!-- Clipped Iconic Hoodie Ungu (Cozy Vivid Purple Gaming Hoodie!) -->
+  <g clip-path="url(#gamer-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Deep vivid purple hoodie body -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#7c3aed"/>
+    <!-- Thick cozy hood collar folds -->
+    <path d="M37 85 Q64 103 91 85 L84 101 Q64 110 44 101 Z" fill="#5b21b6"/>
+    <!-- Glowing neon cyan hoodie drawstrings -->
+    <path d="M54 100 V119 M74 100 V119" stroke="#22d3ee" stroke-width="3.8"/>
+    <circle cx="54" cy="119" r="2.6" fill="#f472b6" stroke-width="2"/>
+    <circle cx="74" cy="119" r="2.6" fill="#f472b6" stroke-width="2"/>
+    <!-- Minimalist neon chest stripe -->
+    <path d="M26 112 H45 M83 112 H102" stroke="#a78bfa" stroke-width="4"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#d9a277"/>
+    <rect x="42" y="34" width="44" height="46" rx="20" fill="#efb98e"/>
+    <!-- Cool tousled gamer hair bangs -->
+    <path d="M39 51 C37 26 52 21 64 21 C78 21 91 28 89 51 C82 40 75 37 68 43 L62 36 L54 44 C48 39 43 44 39 51 Z" fill="#1e1b4b"/>
+  </g>
+
+  <!-- Iconic Headset Besar dengan Lampu (Oversized RGB Gaming Headset + Boom Mic!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thick arched padded headset band popping above head -->
+    <path d="M32 54 C28 15 44 10 64 10 C84 10 100 15 96 54" fill="none" stroke="#0f0b1e" stroke-width="12"/>
+    <path d="M32 54 C28 15 44 10 64 10 C84 10 100 15 96 54" fill="none" stroke="#1e1b4b" stroke-width="6.5"/>
+    <!-- Neon purple accent strip along top of headband -->
+    <path d="M45 14 Q64 9 83 14" stroke="#a855f7" stroke-width="3.5" fill="none"/>
+    <!-- Huge left over-ear cup with glowing RGB cyan/pink ring -->
+    <rect x="24" y="45" width="17" height="28" rx="8" fill="#1e1b4b"/>
+    <rect x="28" y="51" width="7" height="16" rx="3.5" fill="#22d3ee" stroke-width="2.2"/>
+    <line x1="31.5" y1="54" x2="31.5" y2="64" stroke="#f8fafc" stroke-width="2"/>
+    <!-- Huge right over-ear cup with glowing RGB cyan/pink ring -->
+    <rect x="87" y="45" width="17" height="28" rx="8" fill="#1e1b4b"/>
+    <rect x="93" y="51" width="7" height="16" rx="3.5" fill="#f472b6" stroke-width="2.2"/>
+    <line x1="96.5" y1="54" x2="96.5" y2="64" stroke="#f8fafc" stroke-width="2"/>
+    <!-- Curving headset boom mic with glowing green LED tip -->
+    <path d="M34 69 C38 78 49 77 56 74" fill="none" stroke="#0f0b1e" stroke-width="4.2"/>
+    <ellipse cx="57" cy="74" rx="4.5" ry="3" fill="#1e293b" stroke-width="2.4"/>
+    <circle cx="58.5" cy="74" r="1.4" fill="#4ade80" stroke="none"/>
+  </g>
+
+  <!-- Focused Cheerful Gamer Face -->
+  <ellipse cx="50" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <ellipse cx="78" cy="64" rx="4" ry="2.4" fill="#fb7185" fill-opacity="0.42"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 49 Q55 46 60 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M68 49 Q73 46 79 49" stroke="#0f0b1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M58 67 Q65 73 72 66" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

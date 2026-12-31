@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="badut-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="badut-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#badut-bg)"/>
+
+  <!-- Clipped Cheerful Clown Outfit & Ruffled Collar -->
+  <g clip-path="url(#badut-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bright blue jumpsuit with polka dots -->
+    <path d="M18 124 C20 94 38 84 64 84 C90 84 108 94 110 124 Z" fill="#3b82f6"/>
+    <circle cx="38" cy="108" r="5" fill="#facc15" stroke="none"/>
+    <circle cx="90" cy="108" r="5" fill="#ec4899" stroke="none"/>
+    <circle cx="64" cy="114" r="5" fill="#22c55e" stroke="none"/>
+    <!-- Ruffled yellow clown collar -->
+    <path d="M35 88 Q42 103 52 96 Q64 107 76 96 Q86 103 93 88 Q78 82 64 85 Q50 82 35 88 Z" fill="#facc15"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Iconic Rambut Pelangi (Huge Fluffy Rainbow Side Puffs!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left rainbow hair puffs -->
+    <circle cx="29" cy="59" r="14" fill="#3b82f6"/>
+    <circle cx="25" cy="43" r="14" fill="#22c55e"/>
+    <circle cx="38" cy="29" r="13" fill="#facc15"/>
+    <!-- Right rainbow hair puffs -->
+    <circle cx="99" cy="59" r="14" fill="#a855f7"/>
+    <circle cx="103" cy="43" r="14" fill="#ec4899"/>
+    <circle cx="90" cy="29" r="13" fill="#f97316"/>
+    <!-- Top center red puff -->
+    <circle cx="64" cy="23" r="14" fill="#ef4444"/>
+  </g>
+
+  <!-- Neck & Cheerful Friendly Clown Face -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="12" rx="5" fill="#fff7ed"/>
+    <rect x="41" y="33" width="46" height="47" rx="22" fill="#fff7ed"/>
+  </g>
+
+  <!-- Cheerful Rosy Cheeks & Friendly Eyes -->
+  <circle cx="48" cy="62" r="5" fill="#fb7185" fill-opacity="0.6"/>
+  <circle cx="80" cy="62" r="5" fill="#fb7185" fill-opacity="0.6"/>
+  <!-- Cute blue eyebrows -->
+  <path d="M49 45 Q54 40 59 45" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M69 45 Q74 40 79 45" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Big happy friendly eyes -->
+  <circle cx="54" cy="52" r="3.6" fill="#0f0b1e"/>
+  <circle cx="55.3" cy="50.8" r="1.3" fill="#f8fafc"/>
+  <circle cx="74" cy="52" r="3.6" fill="#0f0b1e"/>
+  <circle cx="75.3" cy="50.8" r="1.3" fill="#f8fafc"/>
+
+  <!-- Joyful Wide Friendly Smile -->
+  <path d="M51 67 Q64 78 77 67" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M54 68 Q64 75 74 68" stroke="#0f0b1e" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Iconic Big Glossy Red Clown Nose (Hidung Merah) -->
+  <circle cx="64" cy="59" r="8.5" fill="#ef4444" stroke="#0f0b1e" stroke-width="3.2"/>
+  <circle cx="61.2" cy="56.2" r="2.6" fill="#f8fafc"/>
+
+  <!-- Oversized Pink Bowtie -->
+  <g stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 91 L46 84 V99 Z" fill="#ec4899"/>
+    <path d="M64 91 L82 84 V99 Z" fill="#ec4899"/>
+    <circle cx="64" cy="91.5" r="4.8" fill="#facc15"/>
+  </g>
+</svg>

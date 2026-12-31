@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="atlet-clip">
+      <circle cx="64" cy="64" r="56"/>
+    </clipPath>
+    <linearGradient id="atlet-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular backdrop -->
+  <circle cx="64" cy="64" r="56" fill="url(#atlet-bg)"/>
+
+  <!-- Clipped Indonesian Red-White Badminton Jersey -->
+  <g clip-path="url(#atlet-clip)" stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Red athletic jersey -->
+    <path d="M16 124 C18 93 36 83 64 83 C92 83 110 93 112 124 Z" fill="#ef4444"/>
+    <!-- Dynamic white athletic V-collar & diagonal chest stripe -->
+    <path d="M48 83 L64 98 L80 83" fill="#f8fafc"/>
+    <path d="M22 114 L54 96 L72 104 L106 90 L110 104 L72 117 L54 110 L20 124 Z" fill="#f8fafc" stroke-width="2.6"/>
+  </g>
+
+  <!-- Circle frame -->
+  <circle cx="64" cy="64" r="56" stroke="#0f0b1e" stroke-width="3.5"/>
+
+  <!-- Neck & Head -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="75" width="14" height="13" rx="5" fill="#cf9364"/>
+    <circle cx="41" cy="59" r="5.5" fill="#dda172"/>
+    <circle cx="87" cy="59" r="5.5" fill="#dda172"/>
+    <!-- Energetic spiky sporty hair above headband -->
+    <path d="M39 40 C37 22 50 15 62 18 C67 13 80 15 84 23 C91 25 91 34 89 41 Z" fill="#1e293b"/>
+    <!-- Face -->
+    <rect x="42" y="35" width="44" height="45" rx="20" fill="#e5ad7e"/>
+  </g>
+
+  <!-- Iconic Sporty Headband (Red & White Sweatband across Forehead!) -->
+  <g stroke="#0f0b1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 45 C39 36 50 32 64 32 C78 32 89 36 90 45 C78 41 50 41 38 45 Z" fill="#f8fafc"/>
+    <path d="M41 40 Q64 36 87 40" stroke="#ef4444" stroke-width="4.5" fill="none"/>
+  </g>
+
+  <!-- Energetic Determined Athlete Face -->
+  <ellipse cx="49" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <ellipse cx="79" cy="64" rx="4.2" ry="2.5" fill="#fb7185" fill-opacity="0.45"/>
+  <circle cx="55" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="56.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <circle cx="73" cy="56" r="3.5" fill="#0f0b1e"/>
+  <circle cx="74.2" cy="54.8" r="1.2" fill="#f8fafc"/>
+  <path d="M49 50 L60 51" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M68 51 L79 50" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M55 66 Q64 75 73 66 Z" fill="#f8fafc" stroke="#0f0b1e" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Iconic Kok Bulu Tangkis (White Feathered Shuttlecock on Lower-Left!) -->
+  <g transform="rotate(-24 25 97)" stroke="#0f0b1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flared white feather skirt -->
+    <path d="M13 84 L37 84 L31 103 H19 Z" fill="#f8fafc"/>
+    <path d="M20 84 L22 103 M25 84 V103 M30 84 L28 103" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Red band around cork base -->
+    <rect x="19" y="101" width="12" height="5" rx="1.5" fill="#ef4444" stroke-width="2.2"/>
+    <!-- Rounded cork tip -->
+    <path d="M19 106 C19 113 31 113 31 106 Z" fill="#f8fafc"/>
+  </g>
+
+  <!-- Iconic Raket Bulu Tangkis (Chunky Badminton Racket with Grid Strings on Right!) -->
+  <g transform="rotate(24 102 82)" stroke="#0f0b1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Racket shaft & yellow grip handle -->
+    <line x1="102" y1="86" x2="102" y2="106" stroke="#1e293b" stroke-width="4.5"/>
+    <rect x="98.5" y="104" width="7" height="19" rx="3" fill="#facc15"/>
+    <!-- Oval racket head frame -->
+    <ellipse cx="102" cy="67" rx="16" ry="20" fill="#f8fafc" fill-opacity="0.72"/>
+    <!-- Crisscross racket strings -->
+    <path d="M94 51 V83 M102 48 V86 M110 51 V83" stroke="#64748b" stroke-width="1.8"/>
+    <path d="M88 60 H116 M87 67 H117 M88 74 H116" stroke="#64748b" stroke-width="1.8"/>
+    <!-- Bold blue outer racket frame rim -->
+    <ellipse cx="102" cy="67" rx="16" ry="20" fill="none" stroke="#0284c7" stroke-width="5.5"/>
+    <ellipse cx="102" cy="67" rx="16" ry="20" fill="none" stroke="#0f0b1e" stroke-width="2.6"/>
+  </g>
+</svg>

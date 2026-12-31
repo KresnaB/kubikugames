@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="mo-min-body" x1="28" y1="14" x2="96" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="40%" stop-color="#a855f7"/>
+      <stop offset="78%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <linearGradient id="mo-min-arm" x1="10" y1="62" x2="42" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="60%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow & slime puddle resting at y=116 -->
+  <ellipse cx="62" cy="114.5" rx="44" ry="4.5" fill="#0f0b1e" fill-opacity="0.36"/>
+  <path d="M22 111 Q42 106 64 107 Q94 106 105 111 Q110 115 100 116 Q64 118 28 116 Q18 115 22 111 Z" fill="#6b21a8" stroke="#0f0b1e" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Trailing tiny slime droplet on right -->
+  <circle cx="109" cy="76" r="4.2" fill="#a855f7" stroke="#0f0b1e" stroke-width="2.8"/>
+  <circle cx="108" cy="74.6" r="1.2" fill="#f3e8ff"/>
+
+  <!-- Back stubby slime arm reaching LEFT -->
+  <path d="M36 62 Q20 56 12 63 Q9 69 16 72 Q25 73 36 72 Z" fill="#7e22ce" stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Main purple slime minion blobby body (bottom at y=116) -->
+  <path d="M26 112
+           C20 98 22 76 24 56
+           C26 32 36 16 54 14
+           C61 13 65 8 71 11
+           C76 14 75 20 81 20
+           C92 22 98 36 98 56
+           C98 72 100 84 103 96
+           C105 105 102 114 92 115
+           C78 117 68 113 58 115
+           C46 117 32 116 26 112 Z" fill="url(#mo-min-body)" stroke="#0f0b1e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Glossy slime highlights & subtle bubbles -->
+  <path d="M35 23 Q46 16 61 18" stroke="#f3e8ff" stroke-opacity="0.78" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="88" cy="48" r="5" fill="#e9d5ff" fill-opacity="0.34"/>
+  <circle cx="85" cy="88" r="6" fill="#e9d5ff" fill-opacity="0.3"/>
+  <circle cx="33" cy="96" r="4.2" fill="#e9d5ff" fill-opacity="0.28"/>
+
+  <!-- Bottom shade & tiny slime drip on side -->
+  <path d="M29 107 Q60 113 96 108 Q94 114 62 114 Q36 114 29 107 Z" fill="#0f0b1e" fill-opacity="0.22"/>
+  <path d="M90 66 Q88 76 92 79 Q96 77 95 67" fill="#a855f7" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cute googly eyes perched high on upper dome, looking LEFT (clear of badge spot) -->
+  <g>
+    <circle cx="42" cy="29" r="7.5" fill="#ffffff" stroke="#0f0b1e" stroke-width="3.2"/>
+    <circle cx="39" cy="29.4" r="3.3" fill="#0f0b1e"/>
+    <circle cx="38" cy="27.8" r="1.2" fill="#ffffff"/>
+
+    <circle cx="60" cy="28" r="8.8" fill="#ffffff" stroke="#0f0b1e" stroke-width="3.4"/>
+    <circle cx="56.5" cy="28.4" r="3.8" fill="#0f0b1e"/>
+    <circle cx="55.3" cy="26.5" r="1.4" fill="#ffffff"/>
+  </g>
+  <!-- Tiny goofy cheeky grin tucked on upper-left cheek (clear of center badge) -->
+  <path d="M28 42 Q34 46 39 42" stroke="#0f0b1e" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Plain round badge spot (34px diameter = r 17, centred at x=60, y=58) -->
+  <circle cx="60" cy="58" r="17" fill="#f1f5f9" stroke="#0f0b1e" stroke-width="2.8"/>
+
+  <!-- Front stubby slime arm reaching LEFT (below & left of badge spot) -->
+  <g stroke="#0f0b1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 76 Q24 77 14 73 Q8 73 9 79 Q10 84 16 84 Q14 89 21 89 Q28 89 39 87" fill="url(#mo-min-arm)"/>
+    <path d="M26 88 Q24 96 28 98 Q32 96 31 87" fill="#a855f7" stroke-width="2.8"/>
+  </g>
+  <path d="M16 77 Q24 79 34 79" stroke="#f3e8ff" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

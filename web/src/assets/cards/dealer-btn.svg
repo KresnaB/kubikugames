@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="dealer-btn-puck" x1="18" y1="12" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="dealer-btn-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- White Casino Dealer Puck -->
+  <circle cx="50" cy="50" r="44" fill="url(#dealer-btn-puck)" stroke="#0f0b1e" stroke-width="5.5"/>
+
+  <!-- Subtle Inner Recessed Ring & Gold Cardinal Dots -->
+  <circle cx="50" cy="50" r="35.5" stroke="#0f0b1e" stroke-width="2.4" stroke-opacity="0.82"/>
+  <circle cx="50" cy="50" r="32" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <circle cx="50" cy="14.5" r="2.6" fill="url(#dealer-btn-rim)" stroke="#0f0b1e" stroke-width="1.4"/>
+  <circle cx="50" cy="85.5" r="2.6" fill="url(#dealer-btn-rim)" stroke="#0f0b1e" stroke-width="1.4"/>
+  <circle cx="14.5" cy="50" r="2.6" fill="url(#dealer-btn-rim)" stroke="#0f0b1e" stroke-width="1.4"/>
+  <circle cx="85.5" cy="50" r="2.6" fill="url(#dealer-btn-rim)" stroke="#0f0b1e" stroke-width="1.4"/>
+
+  <!-- Glossy Top-Left Puck Highlight -->
+  <path d="M23 28 A34 34 0 0 1 46 16.5" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Bold Vector "D" (pure path, evenodd counter) -->
+  <!-- Soft subtle depth shadow -->
+  <path fill="#94a3b8" fill-opacity="0.45" fill-rule="evenodd" transform="translate(1.8 2.2)" d="M33 27 H51.5 C64.5 27 72.5 36.2 72.5 50 C72.5 63.8 64.5 73 51.5 73 H33 C31.3 73 30 71.7 30 70 V30 C30 28.3 31.3 27 33 27 Z M41.5 36.5 V63.5 H50.8 C57.8 63.5 61 58.2 61 50 C61 41.8 57.8 36.5 50.8 36.5 Z"/>
+  <!-- Crisp Ink "D" -->
+  <path fill="#0f0b1e" fill-rule="evenodd" d="M33 27 H51.5 C64.5 27 72.5 36.2 72.5 50 C72.5 63.8 64.5 73 51.5 73 H33 C31.3 73 30 71.7 30 70 V30 C30 28.3 31.3 27 33 27 Z M41.5 36.5 V63.5 H50.8 C57.8 63.5 61 58.2 61 50 C61 41.8 57.8 36.5 50.8 36.5 Z"/>
+</svg>
