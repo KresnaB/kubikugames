@@ -13,6 +13,7 @@
 
 <script>
   import { onMount, onDestroy, untrack } from 'svelte'
+  import Lagi from '../lib/Lagi.svelte'
   import Rules from '../lib/Rules.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, avatarOf } from '../lib/net.svelte.js'
@@ -284,7 +285,7 @@
             {#if v.phase === 'show'}
               <ul class="grid w-full grid-cols-4 gap-1.5">{#each kursi as p (p.id)}<li class="rounded-xl bg-white/8 px-1 py-1 text-center"><span class="block truncate text-xs">{p.name}</span><b class="tabular-nums {hasil.delta[p.i] > 0 ? 'text-[#7dffa8]' : hasil.delta[p.i] < 0 ? 'text-[#ff9a8a]' : 'text-white/60'}">{tanda(hasil.delta[p.i])}</b><span class="block text-[11px] tabular-nums text-white/70">{p.score}</span></li>{/each}</ul>
               {#if saya >= 0}<button type="button" class="go" disabled={sudahSiap} onclick={() => kirim({ a: 'lanjut' })}>{sudahSiap ? `Menunggu yang lain (${detik})` : `Lanjut (${detik})`}</button>{:else}<p class="text-sm">Lanjut dalam {detik} detik</p>{/if}
-            {:else if full}<button type="button" class="go" onclick={toggleFs}>Keluar layar penuh</button>{/if}
+            {:else}<div class="self-center"><Lagi /></div>{#if full}<button type="button" class="go" onclick={toggleFs}>Keluar layar penuh</button>{/if}{/if}
           </div>
         </div>
       {/if}

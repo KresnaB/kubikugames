@@ -25,7 +25,7 @@ export async function sim(bytes) {
     poses: () => floats(x.poses()),
     events() { const e = floats(x.events()), o = []; for (let i = 0; i < e.length; i += 3) o.push([EV[e[i]], e[i + 1], e[i + 2]]); return o },
     bawah: (a, b, c) => x.bawah(a, b, c),
-    // Golf Kacau (golf_fisika.rs)
+    // Golf Bersama (golf_fisika.rs)
     golf(map) { const e = kirim(map, (p, l) => x.golf_mulai(p, l)); if (e) throw new Error(text(e)); return JSON.parse(text(x.meta())) },
     jam: (t) => x.golf_jam(t),
     pukul: (o) => JSON.parse(text(kirim(o, (p, l) => x.golf_pukul(p, l)))),

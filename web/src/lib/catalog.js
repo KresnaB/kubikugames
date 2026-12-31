@@ -211,9 +211,9 @@ export const GAMES = {
     ],
   },
   golf: {
-    name: 'Golf Kacau', icon: golf, min: 2, max: 12, color: 'from-emerald-400 via-lime-300 to-sky-400', bots: true,
+    name: 'Golf Bersama', icon: golf, min: 2, max: 12, color: 'from-emerald-400 via-lime-300 to-sky-400', bots: true,
     cat: 'papan', tag: 'Mini golf 3D rame-rame, semua memukul bersamaan.',
-    desc: 'Mini golf 3D sampai 12 pemain, semua memukul bersamaan. Ada 100 lubang yang tidak gampang di 10 lapangan, dari taman bermain sampai kawah gunung: loop tegak, feri, kincir, ban berjalan, jembatan tanpa pagar, dan lubang yang bergeser. Bola bisa saling senggol, dan kotak item siap mengerjai lawan.',
+    desc: 'Mini golf 3D sampai 12 pemain, semua memukul bersamaan. Ada 200 lubang yang tidak gampang di 20 lapangan, dari taman bermain sampai pangkalan bulan: loop tegak, feri, kincir, meriam, medan gravitasi, gerbang searah, dan lubang yang bergeser. Bola bisa saling senggol, dan 16 macam item siap mengerjai lawan.',
     how: [
       'Semua memukul bersamaan, tidak perlu menunggu giliran. Tarik bolamu ke belakang lalu lepas; makin jauh tarikannya, makin kencang.',
       'Seret di tempat lain untuk memutar kamera, cubit atau roda mouse untuk mendekat. Tombol Peta memperlihatkan seluruh lubang.',
@@ -221,12 +221,12 @@ export const GAMES = {
       'Masukkan bola ke lubang berbendera dengan pukulan sesedikit mungkin. Terlalu kencang, bolanya melompati lubang.',
       'Jatuh ke jurang, kecebur, atau kena benda tajam: tambah 1 pukulan dan bola kembali ke tempat terakhir. Batasnya 12 pukulan per lubang.',
       'Kincir, feri, dan gawang bergerak sama untuk semua pemain, jadi tunggu saat yang pas. Bola boleh berhenti di atas feri.',
-      'Lewati kotak ? untuk dapat 1 item acak: pukulan super, magnet, bola hantu, atau item usil untuk semua lawan.',
+      'Lewati kotak ? untuk dapat item acak, paling banyak 2 disimpan. Ada 16 macam: penolong seperti Bola Pegas dan Teropong, sampai item usil seperti Kabut dan Tukar Tempat. Tidak ada yang berulang sebelum semuanya keluar.',
       'Setelah setengah pemain selesai, sisanya punya 50 detik. Total pukulan paling sedikit menang.',
     ],
     settings: [
       teamsOpt(12),
-      { k: 'course', label: 'Lapangan', def: 'acak', options: [['acak', 'Acak'], ['campur', 'Campuran semua'], ['taman', 'Taman Kacau'], ['pantai', 'Teluk Ombak'], ['rimba', 'Candi Rimba'], ['salju', 'Puncak Beku'], ['malam', 'Pasar Malam'], ['kawah', 'Kawah Garang'], ['pabrik', 'Pabrik Pegas'], ['dapur', 'Dapur Raksasa'], ['langit', 'Negeri Awan'], ['gua', 'Gua Kristal']] },
+      { k: 'course', label: 'Lapangan', def: 'acak', options: [['acak', 'Acak'], ['campur', 'Campuran semua'], ['taman', 'Taman Kacau'], ['pantai', 'Teluk Ombak'], ['rimba', 'Candi Rimba'], ['salju', 'Puncak Beku'], ['malam', 'Pasar Malam'], ['kawah', 'Kawah Garang'], ['pabrik', 'Pabrik Pegas'], ['dapur', 'Dapur Raksasa'], ['langit', 'Negeri Awan'], ['gua', 'Gua Kristal'], ['bulan', 'Pangkalan Bulan'], ['angker', 'Rumah Angker'], ['kue', 'Kota Kue'], ['selancar', 'Taman Selancar'], ['gurun', 'Gurun Pusaran'], ['keraton', 'Taman Keraton'], ['kota', 'Atap Kota'], ['tambang', 'Tambang Tua'], ['karang', 'Dasar Laut'], ['pantul', 'Arena Pantul']] },
       { k: 'holes', label: 'Jumlah lubang', def: 9, min: 3, max: 18 },
       { k: 'items', label: 'Item usil', def: '1', options: [['1', 'Nyala'], ['0', 'Mati']] },
       { k: 'tabrak', label: 'Bola saling senggol', def: '1', options: [['1', 'Ya'], ['0', 'Tidak']] },

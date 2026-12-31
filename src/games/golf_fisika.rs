@@ -1,4 +1,4 @@
-//! Fisika Golf Kacau: satu pukulan dihitung sekaligus sampai bolanya berhenti, di atas benda-benda gundu_fisika.rs.
+//! Fisika Golf Bersama: satu pukulan dihitung sekaligus sampai bolanya berhenti, di atas benda-benda gundu_fisika.rs.
 //! Dipakai server (penentu), bot, pemeriksa lubang (web/wasm/golf.mjs), dan browser (pukulan sendiri langsung terlihat).
 //! Setelah mengubah berkas ini jalankan `node web/wasm/build.mjs`.
 use super::gundu_fisika::*;
@@ -27,10 +27,10 @@ impl End {
     pub fn hukum(self) -> bool { matches!(self, End::Air | End::Jatuh | End::Tajam) }
 }
 #[derive(Clone, Copy, Default)]
-pub struct Mods { pub magnet: bool, pub hantu: bool }
+pub struct Mods { pub magnet: bool, pub hantu: bool, pub licin: bool, pub belok: f32 }
 /// jenis kejadian di sepanjang lintasan: [langkah rekam, jenis, kuat]
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Ev { Bentur, Pantul, Pegas, Pipa, Tabrak, Bibir }
+pub enum Ev { Bentur, Pantul, Pegas, Pipa, Tabrak, Bibir, Meriam }
 pub struct Lintas { pub id: usize, pub t0: f32, pub path: Vec<[i32; 3]>, pub kind: End, pub end: Letak, pub secs: f32, pub ev: Vec<[u32; 3]>, pub kotak: Vec<(usize, f32)> }
 
 impl Lintas {
@@ -42,15 +42,29 @@ impl Lintas {
     }
 }
 
+/// medan gaya melingkar: menarik (atau menolak) ke pusat dan memutar bola di sekelilingnya
+#[derive(Clone)]
+struct Medan { p: V3, r: f32, h: f32, tarik: f32, putar: f32, kedip: Option<[f32; 3]> }
+/// meriam yang larasnya menoleh: bola masuk, ditahan sebentar, lalu ditembakkan ke arah laras saat itu
+#[derive(Clone)]
+struct Meriam { p: V3, laju: f32, naik: f32, dari: f32, ke: f32, t: f32, d: f32 }
+const MERIAM_R: f32 = 1.0;
+const TAHAN: f32 = 0.7;
+impl Meriam {
+    fn arah(&self, t: f32) -> V3 { arah(self.dari + (self.ke - self.dari) * bolak(t, self.t, self.d), 1.0) }
+}
+
 #[derive(Clone)]
 pub struct Lap {
     pub w: World,
     pub air: Vec<(V3, V3)>,
     pub kotak: Vec<V3>,
+    medan: Vec<Medan>, meriam: Vec<Meriam>, gravitasi: f32,
     pub start: V3,
     goal: V3, gerak: Option<(V3, f32, f32)>,
     rute: Vec<V3>, sisa: Vec<f32>,
 }
+/// `pipa` = (nomor pipa, sisa detik); nomor setelah pipa terakhir = sedang di dalam meriam
 struct Bola { id: usize, p: V3, v: V3, gv: V3, n: V3, udara: f32, on: Option<usize>, diam: f32, jejak: V3, usia: f32, pipa: Option<(usize, f32)>, abai: Vec<usize>, bibir: bool, hidup: bool, usai: Option<End>, l: Lintas }
 
 /// bagian yang tidak masuk akal untuk golf: keadaannya bergantung pada bola yang sedang bergulir
@@ -59,7 +73,7 @@ const TOLAK: &[&str] = &["pelat", "tombol", "jungkit", "katrol", "batu", "durian
 impl Lap {
     pub fn new(m: &Value) -> Result<Lap, String> {
         let mut m = m.clone();
-        let (mut air, mut kotak) = (vec![], vec![]);
+        let (mut air, mut kotak, mut medan, mut meriam) = (vec![], vec![], vec![], vec![]);
         for (i, o) in m["isi"].as_array_mut().ok_or("isi kosong")?.iter_mut().enumerate() {
             let k = o["k"].as_str().unwrap_or("").to_string();
             if TOLAK.contains(&k.as_str()) || ["on", "off", "rapuh"].iter().any(|q| !o[*q].is_null()) || !o["jalan"]["on"].is_null() { return Err(format!("isi[{i}] {k}: tidak didukung di golf")); }
@@ -68,10 +82,23 @@ impl Lap {
             match k.as_str() {
                 "air" => { let (a, b, y) = (&o["a"], &o["b"], f(&o["y"], 0.0)); air.push((v3(f(&a[0], 0.0).min(f(&b[0], 0.0)), y, f(&a[1], 0.0).min(f(&b[1], 0.0))), v3(f(&a[0], 0.0).max(f(&b[0], 0.0)), y, f(&a[1], 0.0).max(f(&b[1], 0.0))))); o["k"] = json!("panah"); }
                 "kotak" => { kotak.push(p3(&o["p"]) + UP * 0.5); o["k"] = json!("panah"); }
+                "medan" => {
+                    let k = &o["kedip"];
+                    medan.push(Medan { p: p3(&o["p"]), r: f(&o["r"], 4.0), h: f(&o["h"], 2.5), tarik: f(&o["tarik"], 0.0), putar: f(&o["putar"], 0.0), kedip: k.is_array().then(|| [f(&k[0], 2.0), f(&k[1], 2.0), f(&k[2], 0.0)]) });
+                    o["k"] = json!("panah");
+                }
+                "meriam" => {
+                    let a = f(&o["arah"][0], f(&o["arah"], 0.0));
+                    meriam.push(Meriam { p: p3(&o["p"]), laju: f(&o["laju"], 16.0), naik: f(&o["naik"], 35.0).to_radians(), dari: a.to_radians(), ke: f(&o["arah"][1], a).to_radians(), t: f(&o["t"], 4.0), d: f(&o["d"], 0.0) });
+                    o["k"] = json!("panah");
+                }
                 _ => {}
             }
         }
+        let gravitasi = f(&m["gravitasi"], 1.0);
         let mut w = World::new(&m, 0)?;
+        // lontaran pegas dihitung untuk gravitasi biasa
+        for (q, o) in w.pegas.iter_mut().zip(m["isi"].as_array().unwrap().iter().filter(|o| o["k"] == "pegas")) { if o["ke"].is_array() { q.v.y -= G * (1.0 - gravitasi) * f(&o["t"], 1.2) / 2.0; } }
         let low = w.solids.iter().filter(|s| s.role == "lantai").map(|s| if s.kisi.is_some() || matches!(s.shape, Shape::Cyl(..)) { s.p.y.max(w.kill + 8.0) } else { s.p.y }).fold(f32::MAX, f32::min);
         w.kill = f(&m["kill"], w.kill.max(low - 8.0) + 4.0);
         let (start, goal) = (p3(&m["start"]), p3(&m["goal"]));
@@ -80,7 +107,7 @@ impl Lap {
         rute.insert(0, start); rute.push(goal);
         let mut sisa = vec![0.0; rute.len()];
         for i in (0..rute.len() - 1).rev() { sisa[i] = sisa[i + 1] + (rute[i + 1] - rute[i]).len(); }
-        Ok(Lap { w, air, kotak, start, goal, gerak: g.is_object().then(|| (p3(&g["ke"]), f(&g["t"], 5.0), f(&g["d"], 0.0))), rute, sisa })
+        Ok(Lap { w, air, kotak, medan, meriam, gravitasi, start, goal, gerak: g.is_object().then(|| (p3(&g["ke"]), f(&g["t"], 5.0), f(&g["d"], 0.0))), rute, sisa })
     }
     #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
     pub fn panjang(&self) -> f32 { self.sisa[0] }
@@ -151,16 +178,32 @@ impl Lap {
 
     fn gerak(&self, w: &World, b: &mut Bola, near: &[usize], t: f32, m: Mods, ke: u32) {
         if let Some((k, sisa)) = b.pipa {
-            let (q, s) = (&w.pipa[k], sisa - H);
+            let s = sisa - H;
+            if k >= w.pipa.len() {
+                let q = &self.meriam[k - w.pipa.len()];
+                (b.p, b.pipa) = (q.p + UP * 0.6, Some((k, s)));
+                if s <= 0.0 { let a = q.arah(t); (b.p, b.v, b.pipa, b.udara) = (b.p + a * (MERIAM_R + 0.4) + UP * 0.2, a * (q.laju * q.naik.cos()) + UP * (q.laju * q.naik.sin()), None, 1.0); b.l.ev.push([ke, Ev::Meriam as u32, 1]); }
+                return;
+            }
+            let q = &w.pipa[k];
             if q.l.len() > 1 { let u = (1.0 - s / q.t).clamp(0.0, 0.999) * (q.l.len() - 1) as f32; let i = u as usize; b.p = q.l[i] + (q.l[i + 1] - q.l[i]) * (u - i as f32) + UP * RB; }
             b.pipa = Some((k, s));
             if s <= 0.0 { (b.p, b.v, b.pipa, b.udara) = (q.b + UP * RB, q.v, None, 1.0); b.l.ev.push([ke, Ev::Pipa as u32, 1]); }
             return;
         }
-        b.v.y -= G * H;
+        b.v.y -= G * self.gravitasi * H;
         for z in &w.angin {
             if b.p.x > z.a.x && b.p.x < z.b.x && b.p.y > z.a.y && b.p.y < z.b.y && b.p.z > z.a.z && b.p.z < z.b.z && z.kedip.is_none_or(|k| nyala(k, t)) { b.v = b.v + z.v * H; }
         }
+        for q in &self.medan {
+            let d = (q.p - b.p).flat();
+            let l = d.len();
+            if l < q.r && (b.p.y - q.p.y).abs() < q.h && q.kedip.is_none_or(|k| nyala(k, t)) {
+                let k = ((1.0 - l / q.r) * 2.5).min(1.0) * (l / 0.7).min(1.0) * H / l.max(0.05);
+                b.v = b.v + d * (q.tarik * k) + UP.cross(d) * (q.putar * k);
+            }
+        }
+        if m.belok != 0.0 && b.udara < 0.03 { let u = b.v.flat(); if u.len() > 1.5 { b.v = b.v + UP.cross(u) * (m.belok * H / u.len()); } }
         let goal = self.goal_at(t);
         if m.magnet { let d = goal - b.p; if d.flat().len() < 8.0 && d.y.abs() < 3.0 { b.v = b.v + d.flat() * (16.0 * H / d.flat().len().max(0.1)); } }
         let l = b.v.len();
@@ -170,6 +213,8 @@ impl Lap {
         b.udara += H;
         if b.udara > 0.08 { b.gv = O; b.on = None; }
         b.abai.retain(|&k| w.solids[k].contact(b.p, RB).is_some());
+        // gerbang searah dilewati bebas dari sisi belakangnya
+        for &k in near { if let Some(d) = w.solids[k].searah { if !b.abai.contains(&k) && (b.p - w.solids[k].p).dot(d) < 0.0 && w.solids[k].contact(b.p, RB).is_some() { b.abai.push(k); } } }
         let mut lantai = None;
         for it in 0..5 {
             let Some((k, n, d)) = near.iter().filter(|k| !b.abai.contains(k) && w.solids[**k].on).filter_map(|&k| w.solids[k].contact(b.p, RB).map(|(n, d)| (k, n, d))).max_by(|a, b| a.2.total_cmp(&b.2)) else { break };
@@ -211,7 +256,7 @@ impl Lap {
             let u = b.v - b.gv;
             let tang = u - n * u.dot(n);
             let l = tang.len();
-            let (tahan, seret) = match s.surf { Surf::Lem => (13.0, 1.2), Surf::Es => (0.7, 0.03), _ => (2.9, 0.26) };
+            let (tahan, seret) = match s.surf { Surf::Lem => (13.0, 1.2), Surf::Es => (0.7, 0.03), _ if m.licin => (0.9, 0.05), _ => (2.9, 0.26) };
             let l2 = (l - (tahan + seret * l) * H).max(0.0);
             b.v = b.v - tang * ((l - l2) / l.max(1e-4));
             (b.udara, b.n, b.on) = (0.0, n, Some(k));
@@ -244,10 +289,14 @@ impl Lap {
         for (k, q) in w.pipa.iter().enumerate() {
             if (b.p - q.a - UP * 0.4).len() < 0.85 { (b.pipa, b.v, b.on, b.gv) = (Some((k, q.t)), O, None, O); b.l.ev.push([ke, Ev::Pipa as u32, 0]); break; }
         }
+        for (k, q) in self.meriam.iter().enumerate() {
+            let d = b.p - q.p;
+            if b.pipa.is_none() && d.flat().len() < MERIAM_R && d.y > -0.2 && d.y < 1.4 { (b.pipa, b.v, b.on, b.gv) = (Some((w.pipa.len() + k, TAHAN)), O, None, O); b.l.ev.push([ke, Ev::Meriam as u32, 0]); }
+        }
     }
 
     /// ada yang berubah menurut waktu, jadi saat memukul ikut menentukan
-    fn dinamis(&self) -> bool { self.gerak.is_some() || self.w.solids.iter().any(|s| s.dynamic) || self.w.angin.iter().any(|z| z.kedip.is_some()) }
+    fn dinamis(&self) -> bool { self.gerak.is_some() || self.w.solids.iter().any(|s| s.dynamic) || self.w.angin.iter().any(|z| z.kedip.is_some()) || self.medan.iter().any(|z| z.kedip.is_some()) || self.meriam.iter().any(|q| q.dari != q.ke) }
     /// pukulan pilihan bot: (sudut, tenaga 0..1, tunggu dulu berapa detik). `laju` = kecepatan awal dari sudut & tenaga.
     /// `hemat` = kira-kira seperempat hitungan, untuk bot di dalam permainan (server rumah prosesornya lambat).
     pub fn bidik(&self, dari: Letak, t0: f32, m: Mods, level: u8, hemat: bool, laju: impl Fn(f32, f32) -> V3) -> (f32, f32, f32) {

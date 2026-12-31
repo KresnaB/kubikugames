@@ -1,5 +1,6 @@
 <script>
   import { onDestroy, onMount, untrack } from 'svelte'
+  import Lagi from '../lib/Lagi.svelte'
   import Rules from '../lib/Rules.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, onEv, nameOf } from '../lib/net.svelte.js'
@@ -351,7 +352,7 @@
             {#if host}<button type="button" class="go" onclick={() => act({ a: 'next' })}>Lanjut: {v.next} ({sisa})</button>{:else}<p class="text-sm">Berikutnya <b>{v.next}</b> dalam {sisa} detik</p>{/if}
           {:else if v.phase === 'habis'}
             {#if host}<div class="flex flex-wrap justify-center gap-2"><button type="button" class="go" onclick={() => act({ a: 'retry' })}>Ulangi papan ({sisa})</button><button type="button" class="tool h-auto px-4" onclick={() => act({ a: 'stop' })}>Selesai</button></div>{:else}<p class="text-sm">Menunggu keputusan {nameOf(net.st.host)} ({sisa})</p>{/if}
-          {:else if full}<button type="button" class="go" onclick={toggleFs}>Keluar layar penuh</button>{/if}
+          {:else}<Lagi />{#if full}<button type="button" class="go" onclick={toggleFs}>Keluar layar penuh</button>{/if}{/if}
         </div>
       </div>
     {/if}

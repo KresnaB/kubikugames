@@ -227,7 +227,7 @@ const SFX = {
   card: [0.28, 70, 3], play: [0.32, 40], chip: [0.3, 60], coin: [0.26, 80], dice: [0.34, 200], move: [0.24, 65], hit: [0.36, 90],
   tick: [0.3, 200], win: [0.46, 200], lose: [0.4, 200],
   drum: [0.34, 800], tirai: [0.3, 300], boing: [0.36, 200], tawa: [0.34, 600], tepuk: [0.36, 900], // panggung Bual-bualan
-  putt: [0.36, 60], cup: [0.38, 120], plung: [0.32, 120], // Golf Kacau
+  putt: [0.36, 60], cup: [0.38, 120], plung: [0.32, 120], // Golf Bersama
 }
 const fx = {}, last = {}
 function preloadSfx() {

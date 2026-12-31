@@ -1,4 +1,4 @@
-// node web/wasm/golf.mjs [--tulis] [--rinci] <lubang.json ...> : periksa lubang Golf Kacau: bisa ditamatkan, tidak gampang, bolanya selalu berhenti.
+// node web/wasm/golf.mjs [--tulis] [--rinci] <lubang.json ...> : periksa lubang Golf Bersama: bisa ditamatkan, tidak gampang, bolanya selalu berhenti.
 // --tulis menyimpan par hasil pemeriksaan ke berkasnya; --rinci mencetak jejak pukulan [akhir, posisi, sudut, tenaga].
 import { readFileSync, writeFileSync } from 'node:fs'
 import { sim } from '../src/games/gunduSim.js'

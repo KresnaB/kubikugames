@@ -1,5 +1,6 @@
 <script>
   import { onDestroy, onMount, untrack } from 'svelte'
+  import Lagi from '../lib/Lagi.svelte'
   import Rules from '../lib/Rules.svelte'
   import Icon from '../lib/Icon.svelte'
   import { GAMES } from '../lib/catalog.js'
@@ -641,6 +642,7 @@
               </li>
             {/each}
           </ol>
+          {#if v.phase === 'over'}<Lagi />{/if}
           {#if full && v.phase === 'over'}<button type="button" class="go mx-auto" onclick={toggleFs}>Keluar layar penuh</button>{/if}
         </div>
       </div>

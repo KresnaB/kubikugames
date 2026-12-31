@@ -45,7 +45,7 @@ for (const t of [1, 2, 3]) assert.deepEqual(papan.filter(([, m]) => m.tier === t
 const gjs = read('games/gunduSound.js')
 for (const f of readdirSync(new URL('assets/gundu/audio/', web))) if (f.endsWith('.mp3')) assert(new RegExp(`\\b${f.slice(0, -4)}\\b`).test(gjs), `tak terpakai: gundu/${f}`)
 console.log('ok gundu', papan.length, 'papan')
-// Golf Kacau: tiap lubang punya lapangan yang bertema dan tercantum di lobi
+// Golf Bersama: tiap lubang punya lapangan yang bertema dan tercantum di lobi
 const gdir = new URL('../src/games/golf_peta/', import.meta.url), lubang = readdirSync(gdir).map((f) => [f, JSON.parse(readFileSync(new URL(f, gdir), 'utf8'))])
 const { LAPANGAN } = await import('../web/src/games/golfTema.js')
 const pilih = [...read('lib/catalog.js').split("{ k: 'course'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(2).map((m) => m[1] + m[2])

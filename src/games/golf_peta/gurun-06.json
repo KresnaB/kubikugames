@@ -1,0 +1,11 @@
+{"id":"gurun-06","name":"Piring Badai","theme":"gurun","par": 3,"desc":"Tiga badai menari di piring tanpa pagar. Lubangnya pun suka meniup!","start":[0,0,17.5],"goal":[0,0,-8.4],"rute":[[0,0,13.5],[7,0,6.5],[8.4,0,-3],[7,0,-8.4]],"isi":[
+ {"k":"lantai","a":[-2,14],"b":[2,19],"y":0,"rel":"s"},
+ {"k":"bundar","p":[0,0],"r":14,"y":0},
+ {"k":"medan","p":[0,0,0],"r":6.2,"putar":15,"h":1.4},
+ {"k":"medan","p":[9.8,0,-1.5],"r":3.5,"putar":-14,"h":1.4},
+ {"k":"medan","p":[-9.8,0,-1.5],"r":3.5,"putar":-14,"h":1.4},
+ {"k":"tembok","a":[-4.2,7.6],"b":[4.2,8.2],"y":0,"h":1.6},
+ {"k":"medan","p":[0,0,-8.4],"r":3.6,"tarik":-13,"h":1.4},
+ {"k":"tembok","a":[-4.2,-5.5],"b":[4.2,-5],"y":0,"h":1.4},
+ {"k":"kotak","p":[12.8,0,-1]},
+ {"k":"kotak","p":[-6,0,-11.4]}]}

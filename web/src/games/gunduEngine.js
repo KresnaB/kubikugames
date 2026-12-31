@@ -59,14 +59,15 @@ function lantaiMat(map, tepi, o = {}, petak = 1) {
       if (abs(vDunia.y - uLubang.y) < .3 && distance(vDunia.xz, uLubang.xz) < uLubang.w) discard;
 float dE = min(vE.z - abs(vE.x), vE.w - abs(vE.y)); vec2 gP = vMapUv * 2., gW = fwidth(gP) * 1.2, gL = abs(fract(gP - .5) - .5);
       diffuseColor.rgb *= 1. - .3 * uPetak * (1. - min(smoothstep(.022, .022 + gW.x, gL.x), smoothstep(.022, .022 + gW.y, gL.y)));
-      diffuseColor.rgb = mix(tepi, diffuseColor.rgb, smoothstep(.13, .17, dE));`)
+      float wE = max(.02, fwidth(dE) * .75); diffuseColor.rgb = mix(tepi, diffuseColor.rgb, smoothstep(.15 - wE, .15 + wE, dE));`)
   }
   return tembus(m)
 }
 
 /** dinding balok: menggelap ke bawah sampai menyatu dengan jurang, bergaris tiap 2 satuan supaya ketinggiannya terbaca (vE.x = tinggi, vE.y = jarak dari puncak) */
 function balokMat(warna, jurang, dasar) {
-  const m = new THREE.MeshLambertMaterial({ color: warna })
+  // sisi lantai berada tepat di bidang yang sama: dinding didorong ke belakang supaya keduanya tidak berebut (berkedip)
+  const m = new THREE.MeshLambertMaterial({ color: warna, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })
   m.onBeforeCompile = (s) => {
     // warna jurang dicampur sesudah konversi warna, seperti kabut
     s.uniforms.jurang = { value: new THREE.Color(jurang).convertLinearToSRGB() }; s.uniforms.dasar = { value: dasar }
@@ -256,7 +257,7 @@ export class GunduEngine {
     this.scene.background = jurang
     this.scene.fog = new THREE.Fog(jurang, 42, 130)
     const mBalok = (this.mBalok = own(balokMat(new THREE.Color(T.sisi).multiplyScalar(th.night ? 1.5 : 1.12), jurang, dasar)))
-    const mBadan = own(tembus(new THREE.MeshLambertMaterial({ color: T.sisi }))), mRel = own(tembus(new THREE.MeshLambertMaterial({ color: T.rel }))), mTembok = own(tembus(new THREE.MeshLambertMaterial({ color: T.tembok })))
+    const mBadan = own(tembus(new THREE.MeshLambertMaterial({ color: T.sisi, polygonOffset: true, polygonOffsetFactor: 0.25, polygonOffsetUnits: 1 }))), mRel = own(tembus(new THREE.MeshLambertMaterial({ color: T.rel, polygonOffset: true, polygonOffsetFactor: 0.5, polygonOffsetUnits: 2 }))), mTembok = own(tembus(new THREE.MeshLambertMaterial({ color: T.tembok })))
     const mTopTembok = own(tembus(new THREE.MeshLambertMaterial({ color: new THREE.Color(T.tembok).lerp(new THREE.Color('#ffffff'), 0.35) })))
     const tex = own(motifTex(T.lantai, T.motif, aniso))
     const esTex = own(kanvasTex(256, 256, (g) => { g.fillStyle = '#c8efff'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#ffffff'; g.lineWidth = 7; g.lineCap = 'round'; for (const [x, y, l] of [[30, 60, 60], [140, 40, 80], [80, 150, 90], [190, 190, 40], [20, 230, 50]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y - l * 0.5); g.stroke() } }, aniso))
@@ -277,6 +278,7 @@ export class GunduEngine {
       if (s.k === 'pita') { if (role !== 'rel') { const c = s.m, n = s.p.length / 3 / c; for (let q = 0; q < n - 1; q += 2) { const l = [0, c - 1].flatMap((j) => [q, Math.min(n - 1, q + 2)].map((w) => (w * c + j) * 3)), X = l.map((w) => s.p[w]), Y = l.map((w) => s.p[w + 1]), Z = l.map((w) => s.p[w + 2]); this.kotak.push([Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z), 1, Math.min(...Y)]) } } }
       else if (role !== 'rel') this.kotak.push([p.x - s.h[0], p.z - s.h[2], p.x + s.h[0], p.z + s.h[2], rad, p.y])
       if (!badan[role]) return this.benda(role, s, i, o, m)
+      if (o.searah) return this.gerbang(s, o, m, i)
       const arah = s.s === 'ban' ? ((l) => [o.v[0] / l, o.v[1] / l])(Math.hypot(...o.v)) : null
       const susun = (m, a, b) => (s.k === 'pita' ? rakitPita(s, a, b, 0.5, o.k === 'bukit' && role !== 'rel' ? o : null) : rakit(s, m, a, b, arah))
       if (!s.dyn && s.k === 'cyl' && s.h[1] > 1) {
@@ -344,6 +346,11 @@ export class GunduEngine {
       const [hx, hy, hz] = s.h
       this.mesh(bake([0, 1, 2, 3].map((q) => [rbox((hx * 2) / 4, hy * 2, hz * 2, 0.06), q % 2 ? '#fffdf5' : '#ff4d5e', [-hx + (hx / 4) * (2 * q + 1), 0, 0]])), mat, true, g)
       const h = this.mesh(bake([[cyl(0.42, 0.5, 1.1, 14), '#3b2a6b', [0, 0.05, 0]], [ball(0.34, 10, 8), '#ffd23d', [0, 0.62, 0]]]), mat)
+      h.position.set(o.p[0], (o.y ?? 0) + 0.5, o.p[1])
+    } else if (role === 'sapu') {
+      const [hx, hy, hz] = s.h
+      this.mesh(bake([[rbox(hx * 2, hy * 1.7, hz * 2, 0.16), '#19c9d8'], [rbox(hx * 2 - 0.3, hy * 0.7, hz * 2 + 0.04, 0.05), '#ffffff'], [cyl(hz * 1.25, hz * 1.25, hy * 2, 14), '#ffd23d', [hx - 0.1, 0, 0]], [cyl(hz * 1.25, hz * 1.25, hy * 2, 14), '#ffd23d', [0.1 - hx, 0, 0]]]), mat, true, g)
+      const h = this.mesh(bake([[cyl(0.4, 0.48, 1.1, 14), '#0f5f78', [0, 0.05, 0]], [ball(0.32, 10, 8), '#ffd23d', [0, 0.62, 0]]]), mat)
       h.position.set(o.p[0], (o.y ?? 0) + 0.5, o.p[1])
     } else if (role === 'gergaji') {
       const t = [], K = 14

@@ -1,4 +1,4 @@
-// Mesin Golf Kacau: lubang 3D (three.js). Dunianya digambar oleh GunduEngine, fisikanya dari gundu.wasm (golf_fisika.rs).
+// Mesin Golf Bersama: lubang 3D (three.js). Dunianya digambar oleh GunduEngine, fisikanya dari gundu.wasm (golf_fisika.rs).
 // Server menghitung lintasan pukulan; di sini hanya diputar menurut jam lubang. Pukulan sendiri dihitung lokal dulu supaya terasa seketika.
 import * as THREE from 'three'
 import { nameTag } from './kartEngine.js'
@@ -11,7 +11,7 @@ const PI = Math.PI, INK = '#1b1430'
 const V = new THREE.Vector3(), V2 = new THREE.Vector3(), Q = new THREE.Quaternion(), MX = new THREE.Matrix4(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0)
 const damp = (r, dt) => 1 - Math.exp(-r * dt), lerp = (a, b, t) => a + (b - a) * t, jepit = (x, a, b) => Math.max(a, Math.min(b, x))
 const PARTY = ['#ff5a5f', '#ffc928', '#3fd6f2', '#ff5fb0', '#2fce6b', '#fffdf5']
-const EV = ['bentur', 'pantul', 'pegas', 'pipa', 'tabrak', 'bibir']
+const EV = ['bentur', 'pantul', 'pegas', 'pipa', 'tabrak', 'bibir', 'meriam']
 // sama dengan bolak() di gundu_fisika.rs: 0..1..0 dengan berhenti sebentar di kedua ujung
 const halus = (u) => { u = jepit(u, 0, 1); return u * u * (3 - 2 * u) }
 const bolak = (t, per, d = 0) => { const u = (((t / per + d) % 1) + 1) % 1; return u < 0.5 ? halus((u - 0.08) / 0.38) : 1 - halus((u - 0.58) / 0.38) }
@@ -30,7 +30,7 @@ export class GolfEngine extends GunduEngine {
   constructor(canvas, myId, cb) {
     super(canvas, myId, cb)
     this.bebas = true // kamera bebas berputar: hiasan latar selalu lebih rendah dari lintasan
-    Object.assign(this.cam, { fov: 52, near: 0.25, far: 520 })
+    Object.assign(this.cam, { fov: 52, near: 0.5, far: 520 })
     this.yaw = this.yawWant = 0; this.pitch = this.pitchWant = 0.5; this.jarak = this.jarakWant = 9.5
     this.bola = []; this.lubang = 0; this.dasarJam = 0; this.peta3 = false
     this.gBola = { geo: new THREE.SphereGeometry(1, 26, 18), bay: new THREE.CircleGeometry(1, 24).rotateX(-PI / 2), mbay: new THREE.MeshBasicMaterial({ color: '#0d0820', transparent: true, opacity: 0.36, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }) }
@@ -84,13 +84,36 @@ export class GolfEngine extends GunduEngine {
       this.mesh(g, mAir, false).position.set((o.a[0] + o.b[0]) / 2, (o.y ?? 0) - 0.02, (o.a[1] + o.b[1]) / 2)
     }
     // angin: garis-garis yang meluncur searah tiupan; saat jeda tetap terlihat samar supaya daerahnya terbaca
-    const wA = ['malam', 'kawah', 'gua', 'pantai'].includes(peta.theme) ? '#ffffff' : '#2f7fe0', gA = own(new THREE.BoxGeometry(0.11, 0.11, 1))
+    const wA = ['malam', 'kawah', 'gua', 'pantai', 'bulan', 'angker', 'pantul', 'karang'].includes(peta.theme) ? '#ffffff' : '#2f7fe0', gA = own(new THREE.BoxGeometry(0.11, 0.11, 1))
     this.hembus = this.angin.map(({ o, a, b }) => {
       const u = b.map((x, i) => x - a[i]), arah = new THREE.Vector3(...o.v).normalize(), L = Math.abs(arah.x) * u[0] + Math.abs(arah.y) * u[1] + Math.abs(arah.z) * u[2]
       const n = jepit(Math.round(u[0] * u[1] * u[2] / L * 1.1), 12, 40), m = own(new THREE.MeshBasicMaterial({ color: wA, transparent: true, opacity: 0.6, depthWrite: false })), im = new THREE.InstancedMesh(gA, m, n)
       const isi = Array.from({ length: n }, (_, i) => { const q = u.map((d, k) => a[k] + d * (0.06 + 0.88 * (((i + 1) * [0.7549, 0.5698, 0.3247][k]) % 1))), p = new THREE.Vector3(...q); return { p: p.addScaledVector(arah, -arah.dot(V.set(...a.map((x, k) => (x + b[k]) / 2)).sub(p).negate())), u: (i * 0.618) % 1 } })
       im.frustumCulled = false; im.renderOrder = 3; W.add(im)
       return { o, im, m, isi, arah, L, q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), arah), laju: 3 + Math.hypot(...o.v) * 0.35, k: 1 }
+    })
+    // medan: cakram pusaran di lantai; ungu = menarik, jingga = menolak, biru = memutar
+    this.medan = peta.isi.filter((o) => o.k === 'medan').map((o) => {
+      const r = o.r ?? 4, tarik = o.tarik ?? 0, putar = o.putar ?? 0, c = tarik < 0 ? '#ff8a2b' : Math.abs(putar) > tarik ? '#2f9bff' : '#a24bff', arah = putar ? -Math.sign(putar) : -Math.sign(tarik)
+      const tex = own(kanvasTex(256, 256, (g) => {
+        g.translate(128, 128); g.lineCap = 'round'
+        for (let k = 0; k < 5; k++) { g.rotate((PI * 2) / 5); g.beginPath(); for (let i = 0; i <= 24; i++) { const u = i / 24, a = arah * u * 2.2, d = 14 + u * 104; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * d, Math.sin(a) * d) } g.lineWidth = 11; g.strokeStyle = c; g.stroke(); g.lineWidth = 4; g.strokeStyle = '#ffffff'; g.stroke() }
+        g.lineWidth = 6; g.strokeStyle = c; g.beginPath(); g.arc(0, 0, 122, 0, 7); g.stroke()
+        if (tarik) { g.fillStyle = tarik > 0 ? '#1a0b33' : '#fff3c4'; g.beginPath(); g.arc(0, 0, 15, 0, 7); g.fill() }
+      }))
+      const m = own(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }))
+      const q = this.mesh(new THREE.CircleGeometry(r, 48).rotateX(-PI / 2), m, false); q.position.set(o.p[0], o.p[1] + 0.04, o.p[2]); q.receiveShadow = false
+      return { o, m, q, laju: arah * (0.8 + (Math.abs(tarik) + Math.abs(putar)) * 0.09), k: 1 }
+    })
+    // meriam: larasnya menoleh menurut jam lubang
+    this.meriam = peta.isi.filter((o) => o.k === 'meriam').map((o) => {
+      const g = new THREE.Group(), e = ((o.naik ?? 35) * PI) / 180, laras = new THREE.Group()
+      this.mesh(bake([[cyl(1, 1.12, 0.12, 28), INK, [0, 0.05, 0]], [torus(0.92, 0.07, 6, 28), '#ffd23d', [0, 0.12, 0], [PI / 2, 0, 0]]]), mat, false, g)
+      this.mesh(bake([[ball(0.78, 18, 14), '#3a3560', [0, 0, 0]], [cyl(0.5, 0.62, 1.5, 18), '#4b4580', [0.95, 0, 0], [0, 0, -PI / 2]], [torus(0.52, 0.11, 8, 20), '#ffd23d', [1.68, 0, 0], [0, PI / 2, 0]], [torus(0.62, 0.08, 8, 20), '#ff4d5e', [0.5, 0, 0], [0, PI / 2, 0]], [cyl(0.42, 0.42, 0.06, 18), '#0c0916', [1.72, 0, 0], [0, 0, -PI / 2]]]), mat, true, laras)
+      laras.rotation.z = e; laras.position.y = 0.72
+      const poros = new THREE.Group(); poros.add(laras); g.add(poros); g.position.set(...o.p); W.add(g)
+      const a = [].concat(o.arah ?? 0)
+      return { o, poros, laras, a: (a[0] * PI) / 180, b: ((a[1] ?? a[0]) * PI) / 180, k: 0 }
     })
     // kotak item
     const tanya = own(kanvasTex(128, 128, (g) => { g.fillStyle = '#ffb81f'; g.fillRect(0, 0, 128, 128); g.lineWidth = 12; g.strokeStyle = '#fff3c4'; g.strokeRect(6, 6, 116, 116); g.fillStyle = '#4a1f8a'; g.font = '900 92px Fredoka, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 64, 70) }))
@@ -101,6 +124,23 @@ export class GolfEngine extends GunduEngine {
     const tee = this.mesh(bake([[rbox(1.7, 0.05, 1.7, 0.02), '#fffdf5', [0, 0.02, 0]], [rbox(1.5, 0.06, 1.5, 0.02), T.rel, [0, 0.025, 0]], [cyl(0.2, 0.2, 0.07, 20), '#fffdf5', [0, 0.03, 0]]]), mat, false)
     tee.position.set(sx, sy, sz)
   }
+  /** gerbang searah: tirai bening berpanah, tiang di kedua ujungnya */
+  gerbang(s, o, m, i) {
+    const [hx, hy, hz] = s.h, x = hx > hz, L = (x ? hx : hz) * 2, H = hy * 2, g = new THREE.Group(), ke = x ? Math.sign(o.searah[1]) : Math.sign(o.searah[0]), own = (q) => this.own(q)
+    const tex = own(kanvasTex(128, 128, (q) => { q.clearRect(0, 0, 128, 128); q.fillStyle = 'rgba(46,214,110,.38)'; q.fillRect(0, 0, 128, 128); q.strokeStyle = '#ffffff'; q.lineWidth = 13; q.lineCap = q.lineJoin = 'round'; for (const y of [44, 82]) { q.beginPath(); q.moveTo(34, y + 18); q.lineTo(64, y - 12); q.lineTo(94, y + 18); q.stroke() } }))
+    tex.repeat.set(Math.max(1, Math.round(L / Math.max(H, 0.8))), 1)
+    const bidang = new THREE.PlaneGeometry(L, H)
+    this.mesh(bidang, own(new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false })), false, g)
+    // panah di lantai menunjukkan arah lewatnya
+    const f = new THREE.Shape([[-0.45, 0], [0, 0.7], [0.45, 0], [0, 0.2]].map(([a, b]) => new THREE.Vector2(a, b))), p = this.mesh(new THREE.ShapeGeometry(f).rotateX(PI / 2), own(new THREE.MeshBasicMaterial({ color: '#2ed66e', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })), false, g)
+    p.position.set(0, 0.03 - hy, 0.45)
+    this.mesh(bake([-1, 1].flatMap((q) => [[cyl(0.13, 0.15, H + 0.25, 10), '#159a4c', [(q * L) / 2, 0.08, 0]], [ball(0.19, 10, 8), '#ffd23d', [(q * L) / 2, hy + 0.28, 0]]])), (this.mToon ??= toon()), true, g)
+    // sumbu +z setempat = arah lewat
+    g.rotation.y = x ? (ke > 0 ? 0 : PI) : (ke > 0 ? PI / 2 : -PI / 2); g.position.setFromMatrixPosition(m); this.world.add(g)
+    if (s.dyn) this.dyn.push({ i, g: this.bungkus(g), k: 1, turun: 0, rapuh: -1 })
+  }
+  /** benda bergerak ditata ulang tiap bingkai dari pose fisika: putarannya sendiri disimpan di dalam */
+  bungkus(g) { const w = new THREE.Group(); g.position.set(0, 0, 0); this.world.remove(g); w.add(g); this.world.add(w); return w }
   /** lubang sungguhan (lantainya dibolongi di shader) dengan tiang bendera */
   finis(peta) {
     const T = this.tema, own = (x) => this.own(x), r = this.K.cup, g = (this.cup = new THREE.Group())
@@ -175,11 +215,18 @@ export class GolfEngine extends GunduEngine {
     out.set(lerp(P[i * 3], P[j * 3], k), lerp(P[i * 3 + 1], P[j * 3 + 1], k), lerp(P[i * 3 + 2], P[j * 3 + 2], k))
     return true
   }
+  /** rumus yang sama dengan Efek::vel dan Efek::mods di golf.rs */
+  hitung(ang, pow, t) {
+    const p = this.v.players[this.me], f = p.fx, laju = Math.max(0.02, pow) * this.K.vmax * (f.super ? 1.45 : 1) * (f.glue ? 0.5 : 1), a = ang + (f.flip ? PI : 0)
+    const diam = !this.v.tabrak ? [] : this.v.players.flatMap((q, i) => (i === this.me || q.done || q.tee || q.moving ? [] : [[i, ...q.p, q.naik]]))
+    return this.sim.pukul({ id: this.me, p: p.p, naik: p.naik, v: [Math.cos(a) * laju, f.lompat ? 10 : 0, Math.sin(a) * laju], t, magnet: f.magnet, hantu: f.ghost, licin: f.licin, belok: f.belok * 5, diam })
+  }
+  /** percikan di bola pemain-pemain ini (tukar tempat) */
+  kilat(ids) { this.v.players.forEach((p, i) => { if (ids.includes(p.id)) { const { x, y, z } = this.bola[i].pos; this.bits.burst(x, y + 0.3, z, 30, ['#b45cff', '#3fd6f2', '#ffffff'], 6, 0.2, 0.9); this.bola[i].muncul = 1 } }) }
   /** pukulan sendiri: langsung dihitung di sini, lalu dikirim beserta jam lubangnya */
   tembak(ang, pow) {
-    const p = this.v.players[this.me], t = this.jam(), f = p.fx, laju = Math.max(0.02, pow) * this.K.vmax * (f.super ? 1.45 : 1) * (f.glue ? 0.5 : 1), a = ang + (f.flip ? PI : 0)
-    const diam = !this.v.tabrak ? [] : this.v.players.flatMap((q, i) => (i === this.me || q.done || q.tee || q.moving ? [] : [[i, ...q.p, q.naik]]))
-    this.mainkan(this.sim.pukul({ id: this.me, p: p.p, naik: p.naik, v: [Math.cos(a) * laju, 0, Math.sin(a) * laju], t, magnet: f.magnet, hantu: f.ghost, diam }), true)
+    const t = this.jam()
+    this.mainkan(this.hitung(ang, pow, t), true)
     this.cb.pukul?.(pow)
     this.cb.kirim?.({ a: 'shot', ang, pow, jam: t, hole: this.v.hole })
   }
@@ -199,6 +246,10 @@ export class GolfEngine extends GunduEngine {
     this.kendaliTombol(dt)
     this.kameraGolf(dt, G)
     this.gambarBidik()
+    // item Kabut: hanya sekitar bola yang terlihat
+    const kabut = this.me >= 0 && this.v.phase === 'play' && this.v.players[this.me].fx.kabut_ms > 0
+    this.tebal = (this.tebal ?? 0) + ((kabut ? 1 : 0) - (this.tebal ?? 0)) * damp(5, dt)
+    this.scene.fog.near = lerp(70, 2, this.tebal); this.scene.fog.far = lerp(230, 15, this.tebal); if (kabut) this.pin.visible = false
     this.airTex.offset.set(t * 0.03, Math.sin(t * 0.5) * 0.05)
     this.kotak3.forEach((k, i) => {
       const ada = this.v.items && !this.v.taken[i]
@@ -206,6 +257,11 @@ export class GolfEngine extends GunduEngine {
       k.ada = ada; k.k += ((ada ? 1 : 0) - k.k) * damp(9, dt)
       k.m.visible = k.k > 0.02; k.m.scale.setScalar(k.k); k.m.rotation.set(0.35, this.t * 1.6, 0); k.m.position.y = k.y + Math.sin(this.t * 2.4 + i) * 0.1
     })
+    for (const q of this.medan) {
+      const [a, b, c] = q.o.kedip ?? [1, 0, 0], on = (((t + (c ?? 0)) % (a + b)) + a + b) % (a + b) < a
+      q.k += ((on ? 1 : 0.22) - q.k) * damp(12, dt); q.m.opacity = 0.85 * q.k; q.q.rotation.y = (q.q.rotation.y + q.laju * q.k * dt) % (PI * 2)
+    }
+    for (const q of this.meriam) { q.k = Math.max(0, q.k - dt * 3); q.poros.rotation.y = -(q.a + (q.b - q.a) * bolak(t, q.o.t ?? 4, q.o.d ?? 0)); q.laras.scale.set(1 - q.k * 0.25, 1 + q.k * 0.18, 1 + q.k * 0.18) }
     for (const h of this.hembus) {
       const [a, b, c] = h.o.kedip ?? [1, 0, 0], on = (((t + (c ?? 0)) % (a + b)) + a + b) % (a + b) < a
       h.k += ((on ? 1 : 0.3) - h.k) * damp(on ? 14 : 7, dt); h.m.opacity = 0.75 * h.k
@@ -272,6 +328,7 @@ export class GolfEngine extends GunduEngine {
     else if (nama === 'pantul') { this.cb.sfx?.('pantul', 1, v); let d = 9, n; for (const q of this.bemper) { const s = q.g.position.distanceTo(b.pos); if (s < d) { d = s; n = q } } if (n && d < 2.2) n.hit = 1; this.bits.burst(x, y, z, 7, ['#ffd23d', '#ffffff'], 4, 0.14, 0.4) }
     else if (nama === 'pegas') { this.cb.sfx?.('pegas', 1, v); for (const q of this.pegas) if (Math.hypot(q.p[0] - x, q.p[2] - z) < 1.6) q.k = 1 }
     else if (nama === 'pipa') this.cb.sfx?.('pipa', k ? 1.3 : 0.9, v)
+    else if (nama === 'meriam') { this.cb.sfx?.(k ? 'pegas' : 'pipa', k ? 0.8 : 0.9, v); if (k) { for (const q of this.meriam) if (Math.hypot(q.o.p[0] - x, q.o.p[2] - z) < 2.6) q.k = 1; this.bits.burst(x, y, z, 18, ['#ffd23d', '#ffffff', '#ff8a3c'], 6, 0.2, 0.6) } }
     else if (nama === 'tabrak') { this.cb.sfx?.('tabrak', 1.2, v); this.bits.burst(x, y, z, 10, ['#ffd23d', '#ffffff'], 4, 0.14, 0.4) }
     else if (nama === 'bibir') { this.cb.sfx?.('lepas', 1, v); if (aku) this.cb.bibir?.() }
   }
@@ -311,8 +368,9 @@ export class GolfEngine extends GunduEngine {
     this.pin.position.copy(G).y += 3.75
     const dekat = cam.position.distanceTo(G), bening = jepit((dekat - 3) / 5, 0.15, 1)
     this.pin.visible = dekat > 16; this.mTiang.opacity = this.kain.material.opacity = bening
-    const g = 48 / 2048 * 4
-    this.sun.target.position.set(Math.round(this.look.x / g) * g, Math.round(this.look.y / g) * g, Math.round(this.look.z / g) * g)
+    // bayangan digeser per texel penuh menurut sumbu matahari, jadi tepinya tidak bergetar saat kamera mengikuti bola
+    const g = 48 / 2048, x = V.crossVectors(UP, this.sunDir).normalize(), y = V2.crossVectors(this.sunDir, x), a = Math.round(this.look.dot(x) / g) * g, c = Math.round(this.look.dot(y) / g) * g
+    this.sun.target.position.copy(this.sunDir).multiplyScalar(Math.round(this.look.dot(this.sunDir))).addScaledVector(x, a).addScaledVector(y, c)
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDir, 60)
   }
   jamIntro() { return Math.max(0, 4.5 - this.jam()) }
@@ -331,7 +389,10 @@ export class GolfEngine extends GunduEngine {
     this.mata = new THREE.Mesh(new THREE.ShapeGeometry(f).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 }))
     this.cincin = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.54, 40).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }))
     this.mata.visible = this.cincin.visible = false
-    this.scene.add(this.titikIm, this.mata, this.cincin)
+    // teropong: titik-titik di seluruh lintasan
+    this.panduIm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, depthWrite: false }), 120)
+    this.panduIm.frustumCulled = false; this.panduIm.visible = false
+    this.scene.add(this.titikIm, this.mata, this.cincin, this.panduIm)
   }
   gambarBidik() {
     const b = this.bola[this.me], boleh = b && this.bisa(), a = boleh ? this.bidik : null
@@ -341,6 +402,13 @@ export class GolfEngine extends GunduEngine {
     this.cincin.visible = f > -900 && !this.peta3
     if (this.cincin.visible) { this.cincin.position.set(b.pos.x, f + 0.03, b.pos.z); this.cincin.scale.setScalar(1 + Math.sin(this.t * 5) * 0.07) }
     this.titikIm.visible = this.mata.visible = !!a && a.pow > 0.02
+    this.panduIm.visible = this.titikIm.visible && this.v.players[this.me].fx.pandu
+    if (this.panduIm.visible && this.t - (this.panduT ?? 0) > 0.07) {
+      this.panduT = this.t
+      const d = this.hitung(a.ang, a.pow, this.jam())[0].d, p = [0, 0, 0], jarak = 0.55; let n = 0, sisa = 0
+      for (let i = 0; i < d.length && n < 120; i += 3) { const l = i ? Math.hypot(d[i], d[i + 1], d[i + 2]) / 100 : 0; for (let k = 0; k < 3; k++) p[k] += d[i + k] / 100; sisa += l; if (sisa > jarak || i === d.length - 3) { sisa = 0; const s = i === d.length - 3 ? 2 : 1; this.panduIm.setMatrixAt(n++, MX.makeScale(s, s, s).setPosition(...p)) } }
+      this.panduIm.count = n; this.panduIm.instanceMatrix.needsUpdate = true
+    }
     if (!this.titikIm.visible) return
     const warna = new THREE.Color().setHSL((1 - a.pow) * 0.33, 0.95, 0.55), L = 1.6 + a.pow * 5.4, dx = Math.cos(a.ang), dz = Math.sin(a.ang)
     this.titikIm.material.color.copy(warna); this.mata.material.color.copy(warna)
@@ -420,7 +488,7 @@ export class GolfEngine extends GunduEngine {
     for (const [k, f] of Object.entries(this.pendengar)) this.canvas.removeEventListener(k, f)
     uLubang.value.w = 0
     this.bola.forEach((q) => this.buang(q)); this.balls = []
-    for (const m of [this.titikIm, this.mata, this.cincin]) { m.geometry.dispose(); m.material.dispose() }
+    for (const m of [this.titikIm, this.mata, this.cincin, this.panduIm]) { m.geometry.dispose(); m.material.dispose() }
     const g = this.gBola; g.geo.dispose(); g.bay.dispose(); g.mbay.dispose(); this.gBola = null
     super.dispose()
   }

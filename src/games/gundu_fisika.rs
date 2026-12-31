@@ -111,6 +111,8 @@ pub struct Solid {
     pub surf: Surf,
     pub c0: V3, r0: M3, pub piv: V3, pub anim: Anim,
     pub kill: bool, pub knock: f32,
+    /// gerbang searah (hanya golf): menahan bola yang sudah berada di sisi ini
+    pub searah: Option<V3>,
     gate: Option<(usize, bool)>, pub kedip: Option<[f32; 3]>, rapuh: Option<usize>,
     pub p: V3, pub r: M3, pub on: bool, pub v: V3, pub w: V3, pub wc: V3,
     pub dynamic: bool, lo: V3, hi: V3,
@@ -370,7 +372,7 @@ impl World {
             Some(x) => return Err(format!("permukaan {x}")),
         };
         let mut s = Solid {
-            shape: Shape::Ball(1.0), kisi: None, part, role: "lantai", surf, c0: O, r0: ID, piv: O, anim: Anim::Diam, kill: false, knock: 0.0, gate, kedip: kedip(&o["kedip"]), rapuh: None,
+            shape: Shape::Ball(1.0), kisi: None, part, role: "lantai", surf, c0: O, r0: ID, piv: O, anim: Anim::Diam, kill: false, knock: 0.0, searah: None, gate, kedip: kedip(&o["kedip"]), rapuh: None,
             p: O, r: ID, on: true, v: O, w: O, wc: O, dynamic: false, lo: O, hi: O,
         };
         let (x0, x1) = (f(&a[0], 0.0).min(f(&b[0], 0.0)), f(&a[0], 0.0).max(f(&b[0], 0.0)));
@@ -500,7 +502,7 @@ impl World {
                 (s.shape, s.kisi) = (Shape::Pita, Some(Arc::new(Kisi::new(7, q))));
             }
             "bundar" => { let t = f(&o["tebal"], 0.6) / 2.0; s.shape = Shape::Cyl(f(&o["r"], 2.0), t); s.c0 = v3(f(&p[0], 0.0), y - t, f(&p[1], 0.0)); }
-            "tembok" => { let h = f(&o["h"], 1.4) / 2.0; s.role = "tembok"; s.shape = Shape::Box(v3(hx, h, hz)); s.c0 = v3(cx, y + h, cz); }
+            "tembok" => { let h = f(&o["h"], 1.4) / 2.0; s.role = "tembok"; s.shape = Shape::Box(v3(hx, h, hz)); s.c0 = v3(cx, y + h, cz); if o["searah"].is_array() { s.searah = Some(v3(f(&o["searah"][0], 0.0), 0.0, f(&o["searah"][1], 0.0))); } }
             "bemper" => { s.role = "bemper"; s.shape = Shape::Cyl(f(&o["r"], 0.7), 0.55); s.c0 = v3(f(&p[0], 0.0), y + 0.55, f(&p[1], 0.0)); s.knock = 9.0; }
             "baling" => {
                 let (len, n, v) = (f(&o["len"], 3.0), o["n"].as_u64().unwrap_or(2), f(&o["v"], 1.5));
@@ -512,6 +514,14 @@ impl World {
                     self.add(Solid { c0: c + r0[0] * (len / 2.0), r0, ..s.clone() });
                 }
                 return Ok(());
+            }
+            "sapu" => {
+                // palang yang mengibas bolak-balik di atas lantai, seperti pemukul di meja pinball
+                let (len, c) = (f(&o["len"], 3.0), v3(f(&p[0], 0.0), y + 0.5, f(&p[1], 0.0)));
+                s.r0 = rot(UP, -f(&o["arah"], 0.0).to_radians());
+                (s.role, s.piv, s.knock, s.c0) = ("sapu", c, 2.5, c + s.r0[0] * (len / 2.0));
+                s.shape = Shape::Box(v3(len / 2.0, 0.32, 0.22));
+                s.anim = Anim::Ayun(UP, f(&o["amp"], 40.0).to_radians(), f(&o["t"], 2.4), f(&o["d"], 0.0));
             }
             "palu" => {
                 let (c, len, r) = (p3(p), f(&o["len"], 4.0), f(&o["r"], 0.9));

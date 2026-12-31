@@ -1,6 +1,7 @@
 <script>
   import { onMount, onDestroy, untrack } from 'svelte'
   import Timer from '../lib/Timer.svelte'
+  import Lagi from '../lib/Lagi.svelte'
   import Rank from '../lib/Rank.svelte'
   import { art } from '../lib/party.js'
   import { sfx } from '../lib/sound.svelte.js'
@@ -246,8 +247,8 @@
             <div class="mb-2 flex items-center justify-between gap-2"><h3 class="font-bold">Siapa memilih apa</h3><button type="button" class="tool" onclick={() => (rincian = false)}>Tutup</button></div>
             {@render kartu()}
           </div>
-        {:else if v.phase === 'over' && full}
-          <button type="button" class="btn-primary absolute left-1/2 -translate-x-1/2" style="top:calc({kepala}px + 2%)" onclick={toggleFs}>Keluar layar penuh</button>
+        {:else if v.phase === 'over'}
+          <div class="absolute left-1/2 flex w-max max-w-[94%] -translate-x-1/2 flex-col items-center gap-2" style="top:calc({kepala}px + 2%)"><Lagi />{#if full}<button type="button" class="tool" onclick={toggleFs}>Keluar layar penuh</button>{/if}</div>
         {/if}
       {/if}
     </div>

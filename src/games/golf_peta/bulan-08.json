@@ -1,0 +1,11 @@
+{"id":"bulan-08","name":"Kursi Satelit","theme":"bulan","par": 5,"desc":"Oper dari satelit ke satelit yang berputar. Tunggu menghadap, baru menyeberang.","gravitasi":0.5,"start":[0,11,3],"goal":[20,7.8,-31.5],"goal_jalan":{"ke":[0,0,6],"t":6},"rute":[[0,11,-1],[0,10.2,-8],[7,9.4,-15],[15.5,8.6,-15.7],[20,8.6,-19],[20,7.8,-25]],"isi":[
+ {"k":"bundar","p":[0,2.5],"r":3,"y":11},
+ {"k":"bundar","p":[0,-8],"r":4.8,"y":10.2,"putar":0.7,"s":"lem"},
+ {"k":"tembok","a":[-3.2,-8.2],"b":[3.2,-7.8],"y":10.2,"h":0.9,"putar":0.7},
+ {"k":"bundar","p":[8.2,-15.8],"r":4,"y":9.4,"putar":-0.9,"s":"lem"},
+ {"k":"tembok","a":[8,-18.4],"b":[8.4,-13.2],"y":9.4,"h":0.9,"putar":-0.9},
+ {"k":"lantai","a":[14.2,-19.5],"b":[19.6,-13.7],"y":8.6,"s":"lem","alas":false,"jalan":{"ke":[3.6,0,0],"t":6}},
+ {"k":"lantai","a":[15,-34],"b":[25,-22],"y":7.8,"rel":"n"},
+ {"k":"kotak","p":[-3.6,10.2,-10.4]},
+ {"k":"kotak","p":[23.8,7.8,-32.6]}
+]}

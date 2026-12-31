@@ -1,4 +1,4 @@
-//! "Golf Kacau": mini golf 3D. Semua pemain memukul kapan saja.
+//! "Golf Bersama": mini golf 3D. Semua pemain memukul kapan saja.
 //! Server menghitung seluruh lintasan pukulan sekaligus (golf_fisika.rs, fisika 3D langkah tetap), mengirim lintasannya
 //! (event "shot"), lalu klien memutar animasinya. Hasil pukulan (posisi, masuk, kecebur, item) baru berlaku
 //! saat bola tiba (`Pend`), jadi state yang dikirim tidak membocorkan hasil sebelum animasinya selesai.
@@ -34,21 +34,46 @@ const INTRO: f32 = 4.5; // kamera terbang menyusuri lubang, belum boleh memukul
 const KOTAK_LAGI: f32 = 9.0; // kotak item muncul lagi setelah sekian detik
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Item { Super, Magnet, Hantu, Lem, Es, Gempa, Balik }
-const ITEMS: [Item; 7] = [Item::Super, Item::Magnet, Item::Hantu, Item::Lem, Item::Es, Item::Gempa, Item::Balik];
+pub enum Item { Super, Magnet, Hantu, Lompat, Pandu, Hapus, Jaring, Perisai, Lem, Es, Gempa, Balik, Licin, Belok, Kabut, Tukar }
+const ITEMS: [Item; 16] = [Item::Super, Item::Magnet, Item::Hantu, Item::Lompat, Item::Pandu, Item::Hapus, Item::Jaring, Item::Perisai, Item::Lem, Item::Es, Item::Gempa, Item::Balik, Item::Licin, Item::Belok, Item::Kabut, Item::Tukar];
+const SLOT: usize = 2;
+const KABUT: f32 = 8.0;
 impl Item {
     fn key(self) -> &'static str {
-        match self { Item::Super => "super", Item::Magnet => "magnet", Item::Hantu => "hantu", Item::Lem => "lem", Item::Es => "es", Item::Gempa => "gempa", Item::Balik => "balik" }
+        self.info().0
     }
     fn name(self) -> &'static str {
-        match self { Item::Super => "Pukulan Super", Item::Magnet => "Magnet", Item::Hantu => "Bola Hantu", Item::Lem => "Lem", Item::Es => "Bekukan", Item::Gempa => "Gempa", Item::Balik => "Kebalik" }
+        self.info().1
+    }
+    fn info(self) -> (&'static str, &'static str) {
+        match self {
+            Item::Super => ("super", "Pukulan Super"), Item::Magnet => ("magnet", "Magnet"), Item::Hantu => ("hantu", "Bola Hantu"), Item::Lompat => ("lompat", "Bola Pegas"),
+            Item::Pandu => ("pandu", "Teropong"), Item::Hapus => ("hapus", "Penghapus"), Item::Jaring => ("jaring", "Jaring Pengaman"), Item::Perisai => ("perisai", "Perisai"),
+            Item::Lem => ("lem", "Lem"), Item::Es => ("es", "Bekukan"), Item::Gempa => ("gempa", "Gempa"), Item::Balik => ("balik", "Kebalik"),
+            Item::Licin => ("licin", "Minyak Licin"), Item::Belok => ("belok", "Bola Oleng"), Item::Kabut => ("kabut", "Kabut"), Item::Tukar => ("tukar", "Tukar Tempat"),
+        }
     }
     /// item usil: kena ke semua lawan, bukan ke diri sendiri
-    fn prank(self) -> bool { matches!(self, Item::Lem | Item::Es | Item::Gempa | Item::Balik) }
+    fn prank(self) -> bool { matches!(self, Item::Lem | Item::Es | Item::Gempa | Item::Balik | Item::Licin | Item::Belok | Item::Kabut) }
 }
 
 /// hasil pukulan yang berlaku saat bola tiba
 struct Pend { at: f32, start: Letak, end: Letak, kind: End, kick: bool, boxes: Vec<(usize, f32)> } // boxes: (indeks, jam lubang saat dilewati)
+
+/// yang mengubah pukulan berikutnya; habis begitu bola dipukul
+#[derive(Clone, Copy, PartialEq, Default, Debug)]
+struct Efek { sup: bool, magnet: bool, ghost: bool, lompat: bool, pandu: bool, glue: bool, flip: bool, licin: bool, belok: i8 }
+impl Efek {
+    fn mods(self) -> Mods { Mods { magnet: self.magnet, hantu: self.ghost, licin: self.licin, belok: self.belok as f32 * 5.0 } }
+    fn vel(self, ang: f32, pow: f32) -> V3 {
+        let mut sp = pow.clamp(0.02, 1.0) * VMAX;
+        if self.sup { sp *= 1.45; }
+        if self.glue { sp *= 0.5; }
+        let mut v = arah(if self.flip { ang + PI } else { ang }, sp);
+        if self.lompat { v.y = 10.0; }
+        v
+    }
+}
 
 struct Pl {
     pos: Letak,
@@ -57,25 +82,36 @@ struct Pl {
     done: bool,
     sunk: bool,
     card: Vec<u32>, // skor tiap lubang
-    item: Option<Item>,
-    sup: bool,
-    magnet: bool,
-    ghost: bool,
-    glue: bool,
-    flip: bool,
+    items: Vec<Item>,
+    kantong: Vec<Item>, // item yang belum keluar: diaduk, jadi tidak ada yang berulang sebelum semuanya kebagian
+    efek: Efek,
+    jaring: bool, // jatuh berikutnya tidak dihukum
+    perisai: bool, // menangkal satu item usil
+    kabut: f32, // penglihatan tertutup sampai jam lubang ini
     frozen: f32, // tidak bisa memukul sampai jam lubang ini
     pend: Option<Pend>,
 }
 
-/// `kunci` = (lubang, pukulan ke-, kebalik, letak) yang dihitung, supaya hasil basi tidak dipakai; hasil = (sudut, tenaga, jam lubang);
+/// `kunci` = (lubang, pukulan ke-, efek, letak) yang dihitung, supaya hasil basi tidak dipakai; hasil = (sudut, tenaga, jam lubang);
 /// `kabar` = room sudah dibangunkan setelah hasilnya siap
 #[derive(Default)]
-struct Bidik { kunci: Option<(usize, u32, bool, Letak)>, hasil: Option<(f32, f32, f32)>, kabar: bool }
+struct Bidik { kunci: Option<(usize, u32, Efek, Letak)>, hasil: Option<(f32, f32, f32)>, kabar: bool }
 /// membidik itu mahal (ratusan simulasi): semua bot di server ini bergantian memakai paling banyak dua inti
 static GILIR: [Mutex<()>; 2] = [Mutex::new(()), Mutex::new(())];
 
 impl Pl {
-    fn baru(pos: Letak, card: Vec<u32>, item: Option<Item>) -> Pl { Pl { pos, tee: true, strokes: 0, done: false, sunk: false, card, item, sup: false, magnet: false, ghost: false, glue: false, flip: false, frozen: 0.0, pend: None } }
+    fn baru(pos: Letak, card: Vec<u32>, items: Vec<Item>, kantong: Vec<Item>) -> Pl { Pl { pos, tee: true, strokes: 0, done: false, sunk: false, card, items, kantong, efek: Efek::default(), jaring: false, perisai: false, kabut: 0.0, frozen: 0.0, pend: None } }
+    fn ambil(&mut self) -> Item {
+        if self.kantong.is_empty() {
+            self.kantong = ITEMS.to_vec();
+            fastrand::shuffle(&mut self.kantong);
+            // putaran baru tidak dimulai dengan item yang sedang dipegang
+            if self.kantong.last().is_some_and(|k| self.items.contains(k)) { self.kantong.rotate_right(3); }
+        }
+        let it = self.kantong.pop().unwrap();
+        self.items.push(it);
+        it
+    }
 }
 
 #[derive(PartialEq, Clone, Copy)]
@@ -125,7 +161,7 @@ impl Golf {
         let ya = |v: &Value| match v { Value::String(x) => x != "0", Value::Bool(b) => *b, Value::Number(x) => x.as_u64() != Some(0), _ => true };
         let lv = Lap::new(&PETA[holes[0]].v).unwrap();
         let mut g = Golf {
-            k: teams(s, n), pl: (0..n).map(|_| Pl::baru(lv.tee(), vec![], None)).collect(), ps, lv, holes, hi: 0, ph: Ph::Play,
+            k: teams(s, n), pl: (0..n).map(|_| Pl::baru(lv.tee(), vec![], vec![], vec![])).collect(), ps, lv, holes, hi: 0, ph: Ph::Play,
             start: Instant::now(), limit: num(s, "time", 150, 60, 300), end_at: Instant::now(), short: false, until: None,
             items: ya(&s["items"]), tabrak: ya(&s["tabrak"]), taken: vec![], fast: s["fast"].as_bool().unwrap_or(false), detak: 0.0, bidik: (0..n).map(|_| Arc::default()).collect(), log: VecDeque::new(),
         };
@@ -143,7 +179,7 @@ impl Golf {
         self.lv = Lap::new(&self.peta().v).unwrap();
         self.taken = vec![0.0; self.lv.kotak.len()];
         let tee = self.lv.tee();
-        for p in &mut self.pl { *p = Pl::baru(tee, std::mem::take(&mut p.card), p.item); }
+        for p in &mut self.pl { *p = Pl::baru(tee, std::mem::take(&mut p.card), std::mem::take(&mut p.items), std::mem::take(&mut p.kantong)); }
         self.start = Instant::now();
         self.detak = 0.0;
         self.end_at = self.start + Duration::from_secs(self.limit) + Duration::from_secs_f32(self.intro());
@@ -156,13 +192,6 @@ impl Golf {
 
     fn peta(&self) -> &'static Peta { &PETA[self.holes[self.hi]] }
     fn intro(&self) -> f32 { if self.fast { 0.0 } else { INTRO } }
-    fn shoot_vel(&self, i: usize, ang: f32, pow: f32) -> V3 {
-        let p = &self.pl[i];
-        let mut sp = pow.clamp(0.02, 1.0) * VMAX;
-        if p.sup { sp *= 1.45; }
-        if p.glue { sp *= 0.5; }
-        arah(if p.flip { ang + PI } else { ang }, sp)
-    }
 
     /// hitung pukulan lalu umumkan lintasannya; `kick` = bola terlempar bukan karena pukulan pemiliknya
     fn launch(&mut self, i: usize, v: V3, t0: f32, m: Mods, kick: bool, e: &mut Evs) {
@@ -190,10 +219,9 @@ impl Golf {
         }
         grabs.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (_, i, b) in grabs {
-            if !self.items || self.taken[b] > now || self.pl[i].item.is_some() { continue; }
-            let it = ITEMS[fastrand::usize(..ITEMS.len())];
+            if !self.items || self.taken[b] > now || self.pl[i].items.len() >= SLOT { continue; }
+            let it = self.pl[i].ambil();
             self.taken[b] = now + KOTAK_LAGI;
-            self.pl[i].item = Some(it);
             let name = self.ps[i].name.clone();
             self.say(format!("🎁 {name} dapat {}", it.name()));
         }
@@ -224,10 +252,11 @@ impl Golf {
                 }
                 k => {
                     p.pos = x.start;
-                    let hukum = k.hukum() && !x.kick;
+                    let jaring = k.hukum() && !x.kick && std::mem::take(&mut p.jaring);
+                    let hukum = k.hukum() && !x.kick && !jaring;
                     if hukum { p.strokes += 1; }
                     let apa = match k { End::Air => "💦 {} kecebur", End::Jatuh => "🕳️ {} jatuh dari lintasan", End::Tajam => "🪚 {} kena benda tajam", _ => "🌀 {} tersangkut" }.replace("{}", &name);
-                    Some(if hukum { format!("{apa}! +1 pukulan") } else { format!("{apa}, balik ke posisi semula") })
+                    Some(if hukum { format!("{apa}! +1 pukulan") } else if jaring { format!("{apa}, tapi ditangkap jaring: tidak dihukum") } else { format!("{apa}, balik ke posisi semula") })
                 }
             };
             let cap = !p.done && p.strokes >= MAX_STROKES;
@@ -290,17 +319,47 @@ impl Golf {
         self.say(format!("🏆 {} menang dengan {} pukulan!", win.join(" & "), best));
     }
 
-    fn use_item(&mut self, i: usize, e: &mut Evs) -> bool {
-        let Some(it) = self.pl[i].item else { return false };
-        let now = self.clock();
-        if !it.prank() && self.pl[i].done { return false; }
-        let foes: Vec<usize> = (0..self.pl.len()).filter(|&j| !self.mate(i, j) && !self.pl[j].done).collect();
+    /// lawan yang bolanya diam dan paling dekat ke lubang, kalau memang lebih dekat dari bola sendiri
+    fn sasaran_tukar(&self, i: usize) -> Option<usize> {
+        let nilai = |j: usize| self.lv.nilai(self.lv.di(self.pl[j].pos, self.clock()));
+        (0..self.pl.len()).filter(|&j| !self.mate(i, j) && !self.pl[j].done && self.pl[j].pend.is_none()).map(|j| (nilai(j), j)).min_by(|a, b| a.0.total_cmp(&b.0)).filter(|q| q.0 + 1.0 < nilai(i)).map(|q| q.1)
+    }
+    /// item ini ada gunanya dipakai sekarang?
+    fn bisa_pakai(&self, i: usize, it: Item) -> bool {
+        let p = &self.pl[i];
         match it {
-            Item::Super => self.pl[i].sup = true,
-            Item::Magnet => self.pl[i].magnet = true,
-            Item::Hantu => self.pl[i].ghost = true,
-            Item::Lem => for &j in &foes { self.pl[j].glue = true },
-            Item::Balik => for &j in &foes { self.pl[j].flip = true },
+            Item::Hapus => !p.done && p.strokes > 0,
+            Item::Tukar => !p.done && p.pend.is_none() && self.sasaran_tukar(i).is_some(),
+            _ => it.prank() || !p.done,
+        }
+    }
+
+    fn use_item(&mut self, i: usize, slot: usize, e: &mut Evs) -> bool {
+        let Some(&it) = self.pl[i].items.get(slot) else { return false };
+        let now = self.clock();
+        if !self.bisa_pakai(i, it) { return false; }
+        let mut foes: Vec<usize> = if it.prank() { (0..self.pl.len()).filter(|&j| !self.mate(i, j) && !self.pl[j].done).collect() } else if it == Item::Tukar { self.sasaran_tukar(i).into_iter().collect() } else { vec![] };
+        let tangkis: Vec<u32> = foes.iter().filter(|&&j| self.pl[j].perisai).map(|&j| self.ps[j].id).collect();
+        foes.retain(|&j| !std::mem::take(&mut self.pl[j].perisai));
+        match it {
+            Item::Super => self.pl[i].efek.sup = true,
+            Item::Magnet => self.pl[i].efek.magnet = true,
+            Item::Hantu => self.pl[i].efek.ghost = true,
+            Item::Lompat => self.pl[i].efek.lompat = true,
+            Item::Pandu => self.pl[i].efek.pandu = true,
+            Item::Hapus => self.pl[i].strokes -= 1,
+            Item::Jaring => self.pl[i].jaring = true,
+            Item::Perisai => self.pl[i].perisai = true,
+            Item::Lem => for &j in &foes { self.pl[j].efek.glue = true },
+            Item::Balik => for &j in &foes { self.pl[j].efek.flip = true },
+            Item::Licin => for &j in &foes { self.pl[j].efek.licin = true },
+            Item::Belok => for &j in &foes { self.pl[j].efek.belok = if fastrand::bool() { 1 } else { -1 } },
+            Item::Kabut => for &j in &foes { self.pl[j].kabut = now + KABUT },
+            Item::Tukar => for &j in &foes {
+                let (a, b) = ((self.pl[i].pos, self.pl[i].tee), (self.pl[j].pos, self.pl[j].tee));
+                (self.pl[i].pos, self.pl[i].tee) = b;
+                (self.pl[j].pos, self.pl[j].tee) = a;
+            },
             Item::Es => { let d = if self.fast { 0.0 } else { 4.0 }; for &j in &foes { self.pl[j].frozen = now + d } }
             Item::Gempa => {
                 for &j in &foes {
@@ -309,10 +368,12 @@ impl Golf {
                 }
             }
         }
-        self.pl[i].item = None;
-        bc(e, "item", json!({"id": self.ps[i].id, "item": it.key(), "prank": it.prank()}));
+        self.pl[i].items.remove(slot);
+        let kena: Vec<u32> = foes.iter().map(|&j| self.ps[j].id).collect();
+        bc(e, "item", json!({"id": self.ps[i].id, "item": it.key(), "prank": it.prank(), "kena": kena, "tangkis": tangkis}));
         let name = self.ps[i].name.clone();
-        self.say(if it.prank() { format!("😜 {name} memakai {} ke semua lawan!", it.name()) } else { format!("✨ {name} memakai {}", it.name()) });
+        for id in tangkis { let q = self.idx(id).unwrap(); self.say(format!("🛡️ Perisai {} menangkis {}", self.ps[q].name, it.name())); }
+        self.say(if it == Item::Tukar { foes.first().map_or(format!("🔀 {name} gagal bertukar tempat"), |&j| format!("🔀 {name} bertukar tempat dengan {}", self.ps[j].name)) } else if it.prank() { format!("😜 {name} memakai {} ke semua lawan!", it.name()) } else { format!("✨ {name} memakai {}", it.name()) });
         true
     }
 
@@ -327,7 +388,7 @@ impl Golf {
                         d = d.min(self.inst(x.at));
                         if let Some(&(_, b)) = x.boxes.first() { d = d.min(self.inst(b)); }
                     }
-                    if p.frozen > now { d = d.min(self.inst(p.frozen)); }
+                    for t in [p.frozen, p.kabut] { if t > now { d = d.min(self.inst(t)); } }
                 }
                 // kotak item yang muncul lagi, dan akhir pratinjau
                 for &t in self.taken.iter().chain(&[self.intro()]) { if t > now { d = d.min(self.inst(t)); } }
@@ -360,15 +421,13 @@ impl Game for Golf {
                 // jam yang dilihat pemain saat melepas pukulan, supaya kincir dan feri cocok dengan layarnya; boleh sedikit ke depan (bot menunggu saat yang tepat)
                 let now = self.clock();
                 let t0 = a["jam"].as_f64().filter(|t| t.is_finite()).map_or(now, |t| (t as f32).clamp(now - 0.35, now + 2.5)).max(0.0);
-                let vel = self.shoot_vel(i, ang as f32, pow as f32);
                 let p = &mut self.pl[i];
-                let mods = Mods { magnet: p.magnet, hantu: p.ghost };
                 p.strokes += 1;
-                (p.sup, p.magnet, p.ghost, p.glue, p.flip) = (false, false, false, false, false);
-                self.launch(i, vel, t0, mods, false, e);
+                let q = std::mem::take(&mut p.efek);
+                self.launch(i, q.vel(ang as f32, pow as f32), t0, q.mods(), false, e);
                 true
             }
-            Some("use") => self.use_item(i, e),
+            Some("use") => self.use_item(i, num(a, "slot", 0, 0, SLOT as u64 - 1) as usize, e),
             _ => false,
         };
         if ok && self.fast { self.advance(); }
@@ -381,7 +440,7 @@ impl Game for Golf {
         // pratinjau selesai, es mencair, atau kotak item muncul lagi: siarkan, sekaligus membangunkan bot
         let now = self.clock();
         let lalu = std::mem::replace(&mut self.detak, now);
-        let sibuk = sibuk || self.ph == Ph::Play && self.taken.iter().copied().chain(self.pl.iter().map(|p| p.frozen)).chain([self.intro()]).any(|t| t > lalu && t <= now);
+        let sibuk = sibuk || self.ph == Ph::Play && self.taken.iter().copied().chain(self.pl.iter().flat_map(|p| [p.frozen, p.kabut])).chain([self.intro()]).any(|t| t > lalu && t <= now);
         if sibuk { self.advance(); }
         // bidikan bot baru siap: siarkan supaya timer bot dipasang lagi; selama menunggu jangan menyiarkan keadaan yang sama
         let siap = self.bidik.iter().any(|b| b.lock().is_ok_and(|mut b| b.hasil.is_some() && !std::mem::replace(&mut b.kabar, true)));
@@ -407,12 +466,14 @@ impl Game for Golf {
             "items": self.items, "tabrak": self.tabrak, "taken": self.taken.iter().map(|&t| t > now).collect::<Vec<_>>(), "teams": self.k, "max": MAX_STROKES,
             "players": self.ps.iter().enumerate().map(|(i, ps)| {
                 let p = &self.pl[i];
+                let fx = json!({"super": p.efek.sup, "magnet": p.efek.magnet, "ghost": p.efek.ghost, "lompat": p.efek.lompat, "pandu": p.efek.pandu, "glue": p.efek.glue, "flip": p.efek.flip, "licin": p.efek.licin, "belok": p.efek.belok,
+                           "jaring": p.jaring, "perisai": p.perisai, "kabut_ms": ((p.kabut - now).max(0.0) * 1000.0) as u64,
+                           "frozen_ms": ((p.frozen - now).max(0.0) * 1000.0) as u64});
                 json!({
                     "id": ps.id, "name": ps.name, "color": i, "team": (self.k > 0).then(|| team(i, self.k)),
                     "p": [r3(p.pos.p.x), r3(p.pos.p.y), r3(p.pos.p.z)], "naik": self.lv.bagian(p.pos.naik), "tee": p.tee, "moving": p.pend.is_some(), "strokes": p.strokes,
-                    "done": p.done, "sunk": p.sunk, "card": p.card, "total": totals[i], "item": p.item.map(Item::key),
-                    "fx": {"super": p.sup, "magnet": p.magnet, "ghost": p.ghost, "glue": p.glue, "flip": p.flip,
-                           "frozen_ms": ((p.frozen - now).max(0.0) * 1000.0) as u64},
+                    "done": p.done, "sunk": p.sunk, "card": p.card, "total": totals[i], "items": p.items.iter().map(|it| it.key()).collect::<Vec<_>>(),
+                    "fx": fx,
                 })
             }).collect::<Vec<_>>(),
             "log": self.log,
@@ -431,23 +492,18 @@ impl Game for Golf {
         let i = self.idx(id)?;
         if self.ph != Ph::Play { return None; }
         let p = &self.pl[i];
-        if let Some(it) = p.item {
-            if it.prank() || !p.done { return Some(json!({"a": "use"})); }
-        }
+        if let Some(s) = p.items.iter().position(|&it| self.bisa_pakai(i, it)) { return Some(json!({"a": "use", "slot": s})); }
         if !self.can_shoot(i) { return None; }
-        let mods = Mods { magnet: p.magnet, hantu: p.ghost };
-        // bot ikut kena Kebalik: membidik seolah normal, lalu server membalik arahnya
-        let balik = if p.flip { PI } else { 0.0 };
-        let (tenaga, dari, kunci) = (VMAX * if p.sup { 1.45 } else { 1.0 } * if p.glue { 0.5 } else { 1.0 }, p.pos, (self.hi, p.strokes, p.flip, p.pos));
-        let hitung = move |lv: &Lap, t: f32| { let (a, w, d) = lv.bidik(dari, t, mods, level.min(3), true, |a, w| arah(a + balik, w.max(0.02) * tenaga)); (a, w, t + d) };
+        // efek yang sedang menempel ikut dihitung, jadi bot mengimbanginya seperti pemain yang jeli
+        let (dari, efek, kunci) = (p.pos, p.efek, (self.hi, p.strokes, p.efek, p.pos));
+        let hitung = move |lv: &Lap, t: f32| { let (a, w, d) = lv.bidik(dari, t, efek.mods(), level.min(3), true, |a, w| efek.vel(a, w)); (a, w, t + d) };
         let (ang, pow, t) = if self.fast { hitung(&self.lv, self.clock()) } else {
             let mut b = self.bidik[i].lock().unwrap();
             if b.kunci != Some(kunci) {
                 *b = Bidik { kunci: Some(kunci), ..Bidik::default() };
                 let (slot, lv, start) = (self.bidik[i].clone(), self.lv.clone(), self.start);
                 // bot lain di letak yang sama (biasanya semua di titik mulai) memakai hitungan yang sudah ada
-                let polos = |p: &Pl| !(p.magnet || p.ghost || p.sup || p.glue);
-                let teman: Vec<_> = if polos(p) { (0..self.pl.len()).filter(|&j| j != i && polos(&self.pl[j])).map(|j| self.bidik[j].clone()).collect() } else { vec![] };
+                let teman: Vec<_> = (0..self.pl.len()).filter(|&j| j != i).map(|j| self.bidik[j].clone()).collect();
                 std::thread::spawn(move || {
                     let _giliran = GILIR[i % 2].lock();
                     let now = start.elapsed().as_secs_f32();
@@ -460,7 +516,7 @@ impl Game for Golf {
             }
             b.hasil?
         };
-        let meleset = [0.09, 0.045, 0.018][(level.clamp(1, 3) - 1) as usize];
+        let meleset = [0.09, 0.045, 0.018][(level.clamp(1, 3) - 1) as usize] * if p.kabut > self.clock() { 2.5 } else if p.efek.pandu { 0.4 } else { 1.0 };
         let acak = |x: f32| (fastrand::f32() * 2.0 - 1.0) * x;
         Some(json!({"a": "shot", "ang": ang + acak(meleset), "pow": (pow * (1.0 + acak(meleset * 2.5))).clamp(0.02, 1.0), "jam": t}))
     }
@@ -489,7 +545,7 @@ mod t {
         }
         let mut nama: Vec<_> = PETA.iter().map(|p| &p.name).collect(); nama.sort(); nama.dedup();
         assert_eq!(nama.len(), PETA.len(), "nama lubang kembar");
-        assert_eq!(PETA.len(), 100);
+        assert_eq!(PETA.len(), 200);
         assert_eq!(pick_holes("campur", 18).len(), 18);
         assert_eq!(pick_holes("ngawur", 9).len(), 9);
         let h = pick_holes("taman", 4);
@@ -563,7 +619,7 @@ mod t {
                 None
             });
             let h = hasil.lock().unwrap();
-            println!("tingkat {level} hemat {hemat}: {:.2} pukulan, {} masuk, {:.0} ms per bidikan (terlama {})", h.0 as f32 / 100.0, h.1, h.3 as f32 / h.2 as f32, h.4);
+            println!("tingkat {level} hemat {hemat}: {:.2} pukulan, {} masuk, {:.0} ms per bidikan (terlama {})", h.0 as f32 / PETA.len() as f32, h.1, h.3 as f32 / h.2 as f32, h.4);
         } }
     }
 
@@ -635,9 +691,82 @@ mod t {
         let mut g = rata();
         for i in 0..2 { g.pl[i].pos = di(-3.0, 8.0); }
         assert!(g.action(1, false, &json!({"a": "shot", "ang": 0.0, "pow": 0.4}), &mut vec![]));
-        assert!(g.pl[0].item.is_some() && g.taken[0] > 0.0);
+        assert!(g.pl[0].items.len() == 1 && g.taken[0] > 0.0);
         g.action(2, false, &json!({"a": "shot", "ang": 0.0, "pow": 0.4}), &mut vec![]);
-        assert!(g.pl[1].item.is_none());
+        assert!(g.pl[1].items.is_empty());
+    }
+
+    /// setiap pemain mendapat semua jenis item sebelum ada yang berulang
+    #[test]
+    fn item_beragam() {
+        let mut g = rata();
+        for _ in 0..3 {
+            let mut l: Vec<&str> = (0..ITEMS.len()).map(|_| { g.pl[0].items.clear(); g.pl[0].ambil().key() }).collect();
+            l.sort(); l.dedup();
+            assert_eq!(l.len(), ITEMS.len());
+        }
+        // yang pertama didapat juga acak antar permainan
+        let mut awal: Vec<&str> = (0..200).map(|_| rata().pl[0].ambil().key()).collect(); awal.sort(); awal.dedup();
+        assert!(awal.len() > 10, "{awal:?}");
+    }
+
+    #[test]
+    fn item_baru() {
+        let mut g = rata();
+        let mut e = vec![];
+        let mut pakai = |g: &mut Golf, i: usize, it: Item| { g.pl[i].items = vec![it]; g.action(i as u32 + 1, false, &json!({"a": "use", "slot": 0}), &mut e) };
+        // penghapus: hanya kalau sudah memukul
+        assert!(!pakai(&mut g, 0, Item::Hapus));
+        g.pl[0].strokes = 3;
+        assert!(pakai(&mut g, 0, Item::Hapus) && g.pl[0].strokes == 2);
+        // perisai menangkal satu kali
+        assert!(pakai(&mut g, 1, Item::Perisai) && pakai(&mut g, 0, Item::Balik));
+        assert!(!g.pl[1].efek.flip && !g.pl[1].perisai);
+        assert!(pakai(&mut g, 0, Item::Balik) && g.pl[1].efek.flip);
+        // tukar: hanya dengan yang lebih dekat ke lubang
+        (g.pl[0].pos, g.pl[1].pos, g.pl[0].tee, g.pl[1].tee) = (di(-9.0, 0.0), di(9.0, 0.0), false, false);
+        assert!(!pakai(&mut g, 1, Item::Tukar) && pakai(&mut g, 0, Item::Tukar));
+        assert_eq!((g.pl[0].pos, g.pl[1].pos), (di(9.0, 0.0), di(-9.0, 0.0)));
+        // bola pegas melompati pagar; jaring menghapus hukumannya, sekali saja
+        assert!(pakai(&mut g, 0, Item::Jaring) && pakai(&mut g, 0, Item::Lompat));
+        g.lv = Lap::new(&json!({"start": [0, 0, 0], "goal": [15, 0, 0], "rute": [], "isi": [{"k": "lantai", "a": [-3, -3], "b": [16, 3], "y": 0, "rel": "ns"}]})).unwrap();
+        for (n, tambah) in [(3, "jaring"), (5, "dihukum")] {
+            g.pl[0].pos = di(5.0, 1.0);
+            if tambah == "dihukum" { g.pl[0].efek.lompat = true; }
+            g.action(1, false, &json!({"a": "shot", "ang": PI / 2.0, "pow": 0.4}), &mut vec![]);
+            assert_eq!((g.pl[0].strokes, g.pl[0].pos), (n, di(5.0, 1.0)), "{tambah}");
+        }
+    }
+
+    /// medan, meriam, sapu, gerbang searah, dan gravitasi rendah
+    #[test]
+    fn rintangan_baru() {
+        let lap = |isi: Value, g: f32| Lap::new(&json!({"gravitasi": g, "start": [0, 0, 0], "goal": [18, 0, 18], "rute": [], "isi": [{"k": "lantai", "a": [-20, -20], "b": [20, 20], "y": 0, "rel": "nsew"}, isi]})).unwrap();
+        let pukul = |l: &Lap, v: V3, t: f32| { let mut r = l.sim(0, di(0.0, 0.0), v, t, Mods::default(), &[], true); r.remove(0) };
+        let polos = pukul(&lap(json!({"k": "panah"}), 1.0), v3(8.0, 0.0, 0.0), 0.0).end.p;
+        assert!(polos.z.abs() < 0.01 && polos.x > 4.0);
+        // lubang hitam menahan bola di dekat pusatnya, pusaran membelokkannya
+        let p = pukul(&lap(json!({"k": "medan", "p": [4, 0, 2], "r": 4, "tarik": 14}), 1.0), v3(8.0, 0.0, 0.0), 0.0).end.p;
+        assert!((p - v3(4.0, 0.3, 2.0)).len() < 1.6, "{p:?}");
+        let p = pukul(&lap(json!({"k": "medan", "p": [4, 0, 0], "r": 4, "putar": 14}), 1.0), v3(8.0, 0.0, 0.0), 0.0).end.p;
+        assert!(p.z.abs() > 0.8, "{p:?}");
+        // meriam menembak ke arah larasnya
+        let q = pukul(&lap(json!({"k": "meriam", "p": [3, 0, 0], "arah": 90, "laju": 12, "naik": 40}), 1.0), v3(9.0, 0.0, 0.0), 0.0);
+        assert!(q.kind == End::Stop && q.end.p.z > 6.0 && (q.end.p.x - 3.0).abs() < 0.5, "{:?}", q.end);
+        // gerbang searah: lewat dari belakang, tertahan dari depan
+        let g = lap(json!({"k": "tembok", "a": [2, -5], "b": [2.4, 5], "y": 0, "h": 1, "searah": [1, 0]}), 1.0);
+        assert!((pukul(&g, v3(8.0, 0.0, 0.0), 0.0).end.p - polos).len() < 0.1);
+        let balik = g.sim(0, di(6.0, 0.0), v3(-12.0, 0.0, 0.0), 0.0, Mods::default(), &[], false)[0].end.p;
+        assert!(balik.x > 2.5, "{balik:?}");
+        // sapu yang sedang mengayun mendorong bola yang lewat
+        let s = lap(json!({"k": "sapu", "p": [4, -3], "y": 0, "len": 3.4, "arah": 90, "amp": 50, "t": 1.6}), 1.0);
+        assert!((0..8).any(|k| (pukul(&s, v3(8.0, 0.0, 0.0), k as f32 * 0.2).end.p - polos).len() > 1.0));
+        // di bulan bola melambung lebih jauh
+        let jauh = |g: f32| pukul(&lap(json!({"k": "panah"}), g), v3(6.0, 8.0, 0.0), 0.0).end.p.x;
+        assert!(jauh(0.4) > jauh(1.0) + 3.0);
+        // bola oleng membelok
+        let o = lap(json!({"k": "panah"}), 1.0).sim(0, di(0.0, 0.0), v3(10.0, 0.0, 0.0), 0.0, Mods { belok: 5.0, ..Mods::default() }, &[], false)[0].end.p;
+        assert!(o.z.abs() > 1.0, "{o:?}");
     }
 
     #[test]
@@ -673,9 +802,9 @@ mod t {
         g.action(99, false, &json!({"a": "peta"}), &mut e);
         assert!(e.last().is_some_and(|x| x.to == Some(99) && x.msg["peta"]["isi"].is_array()));
         // item usil kena lawan, bukan pemakai
-        g.pl[0].item = Some(Item::Lem);
+        g.pl[0].items = vec![Item::Lem];
         assert!(g.action(1, false, &json!({"a": "use"}), &mut e));
-        assert!(g.pl[1].glue && !g.pl[0].glue && g.pl[0].item.is_none());
+        assert!(g.pl[1].efek.glue && !g.pl[0].efek.glue && g.pl[0].items.is_empty());
         // keluar lintasan: +1 dan kembali; terlempar karena gempa: tidak dihukum
         g.lv = Lap::new(&json!({"start": [0, 0, 0], "goal": [15, 0, 0], "rute": [], "isi": [{"k": "lantai", "a": [-1, -1], "b": [16, 1], "y": 0}]})).unwrap();
         (g.pl[0].pos, g.pl[0].strokes) = (g.lv.tee(), 1);
@@ -684,7 +813,7 @@ mod t {
         g.launch(0, arah(PI / 2.0, 12.0), 0.0, Mods::default(), true, &mut e);
         g.settle(true);
         assert_eq!((g.pl[0].strokes, g.pl[0].pos), (3, g.lv.tee()));
-        g.pl[0].item = Some(Item::Es);
+        g.pl[0].items = vec![Item::Es];
         g.fast = false;
         g.start = Instant::now() - Duration::from_secs(10);
         g.action(1, false, &json!({"a": "use"}), &mut e);

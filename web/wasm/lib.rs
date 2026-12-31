@@ -55,7 +55,7 @@ fn put(s: String) -> usize { unsafe { TXT = s; TXT.len() } }
 }
 #[no_mangle] pub extern "C" fn uji(p: *const u8, n: usize, players: usize) -> usize { put(fisika::uji(&text(p, n), players).to_string()) }
 
-// ---------- Golf Kacau ----------
+// ---------- Golf Bersama ----------
 fn lap() -> &'static Lap { unsafe { L.as_ref().unwrap() } }
 /// lubang golf; dunianya juga dipasang sebagai dunia utama supaya meta(), poses(), dan bawah() bisa dipakai
 #[no_mangle] pub extern "C" fn golf_mulai(p: *const u8, n: usize) -> usize {
@@ -63,13 +63,13 @@ fn lap() -> &'static Lap { unsafe { L.as_ref().unwrap() } }
 }
 /// letakkan benda bergerak menurut jam lubang (detik)
 #[no_mangle] pub extern "C" fn golf_jam(t: f32) { world().poses(t, false); }
-/// {id, p:[x,y,z], naik, v:[x,y,z], t, magnet, hantu, diam:[[id,x,y,z,naik]]} -> daftar lintasan
+/// {id, p:[x,y,z], naik, v:[x,y,z], t, magnet, hantu, licin, belok, diam:[[id,x,y,z,naik]]} -> daftar lintasan
 #[no_mangle] pub extern "C" fn golf_pukul(p: *const u8, n: usize) -> usize {
     let (o, l) = (text(p, n), lap());
     let v = |a: &Value| fisika::v3(fisika::f(&a[0], 0.0), fisika::f(&a[1], 0.0), fisika::f(&a[2], 0.0));
     let naik = |a: &Value| l.dari_bagian(a.as_u64().map(|x| x as usize));
     let diam: Vec<(usize, Letak)> = o["diam"].as_array().into_iter().flatten().map(|d| (d[0].as_u64().unwrap_or(0) as usize, Letak { p: fisika::v3(fisika::f(&d[1], 0.0), fisika::f(&d[2], 0.0), fisika::f(&d[3], 0.0)), naik: naik(&d[4]) })).collect();
-    let r = l.sim(o["id"].as_u64().unwrap_or(0) as usize, Letak { p: v(&o["p"]), naik: naik(&o["naik"]) }, v(&o["v"]), fisika::f(&o["t"], 0.0), Mods { magnet: o["magnet"] == true, hantu: o["hantu"] == true }, &diam, true);
+    let r = l.sim(o["id"].as_u64().unwrap_or(0) as usize, Letak { p: v(&o["p"]), naik: naik(&o["naik"]) }, v(&o["v"]), fisika::f(&o["t"], 0.0), Mods { magnet: o["magnet"] == true, hantu: o["hantu"] == true, licin: o["licin"] == true, belok: fisika::f(&o["belok"], 0.0) }, &diam, true);
     put(r.iter().map(|q| q.json(l)).collect::<Value>().to_string())
 }
 #[no_mangle] pub extern "C" fn golf_uji(p: *const u8, n: usize, rinci: usize) -> usize { put(golf_fisika::uji(&text(p, n), rinci > 0).to_string()) }

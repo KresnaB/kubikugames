@@ -1,5 +1,6 @@
 <script>
   import { onMount, onDestroy, untrack } from 'svelte'
+  import Lagi from '../lib/Lagi.svelte'
   import Rules from '../lib/Rules.svelte'
   import TeamTag, { teamName } from '../lib/TeamTag.svelte'
   import { net, act, onEv, nameOf, avatarOf } from '../lib/net.svelte.js'
@@ -16,8 +17,17 @@
     es: ['Bekukan', 'Semua lawan tidak bisa memukul selama 4 detik'],
     gempa: ['Gempa', 'Bola semua lawan yang sedang diam terlempar ke arah acak'],
     balik: ['Kebalik', 'Semua lawan: pukulan berikutnya terbalik arah'],
+    lompat: ['Bola Pegas', 'Pukulan berikutnya melompat melewati pagar dan rintangan'],
+    pandu: ['Teropong', 'Seluruh lintasan pukulan berikutnya terlihat saat membidik'],
+    hapus: ['Penghapus', 'Menghapus 1 pukulan yang sudah tercatat'],
+    jaring: ['Jaring Pengaman', 'Jatuh berikutnya tidak menambah pukulan'],
+    perisai: ['Perisai', 'Menangkis satu item usil dari lawan'],
+    licin: ['Minyak Licin', 'Semua lawan: bola berikutnya hampir tidak mau berhenti'],
+    belok: ['Bola Oleng', 'Semua lawan: bola berikutnya membelok sendiri'],
+    kabut: ['Kabut', 'Layar semua lawan tertutup kabut selama 8 detik'],
+    tukar: ['Tukar Tempat', 'Bertukar tempat dengan lawan yang paling dekat ke lubang'],
   }
-  const USIL = ['lem', 'es', 'gempa', 'balik']
+  const USIL = ['lem', 'es', 'gempa', 'balik', 'licin', 'belok', 'kabut']
 
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -29,7 +39,7 @@
 
   // ---------- pesan di dalam panggung (toast tidak terlihat saat layar penuh) ----------
   let banner = $state(null), bannerT
-  const say = (text, warna = 'bg-rose-500') => { banner = { text, warna }; clearTimeout(bannerT); bannerT = setTimeout(() => (banner = null), 2400) }
+  const say = (text, warna = 'bg-rose-500', lama = 2400) => { banner = { text, warna }; clearTimeout(bannerT); bannerT = setTimeout(() => (banner = null), lama) }
 
   // ---------- panggung 3D ----------
   let stageEl = $state(), canvasEl = $state(), engine = null
@@ -50,7 +60,9 @@
       if (aku && (e.kick || e.by !== me)) { gsfx('tabrak'); say(e.kick ? '💥 Gempa! Bolamu terlempar' : `💥 Bolamu disenggol ${nameOf(e.by)}!`) }
     } else if (e.k === 'item') {
       const [name] = ITEM[e.item] ?? ['Item']
-      if (e.prank && e.id !== me && meP && !meP.done && !(v.teams && P[e.id]?.team === meP.team)) { sfx('hit'); say(`😜 ${nameOf(e.id)} memakai ${name} ke kamu!`) }
+      if (e.item === 'tukar' && e.kena.length) engine?.kilat([e.id, ...e.kena])
+      if (e.tangkis.includes(me)) { sfx('coin'); say(`🛡️ Perisaimu menangkis ${name} dari ${nameOf(e.id)}`, 'bg-emerald-600') }
+      else if (e.kena.includes(me)) { sfx('hit'); say(e.item === 'tukar' ? `🔀 ${nameOf(e.id)} bertukar tempat denganmu!` : `😜 ${nameOf(e.id)} memakai ${name} ke kamu!`) }
       else if (e.id === me) { sfx('coin'); say(`${name} dipakai`, 'bg-violet-600') }
     }
   })
@@ -114,8 +126,16 @@
   let gawat = $derived(v.phase === 'play' && sisa <= 15)
 
   const togglePeta = () => { lihat = !lihat; if (engine) engine.peta3 = lihat }
-  const pakai = () => act({ a: 'use' })
-  const bolehPakai = $derived(!!meP?.item && v.phase === 'play' && (!meP.done || USIL.includes(meP.item)))
+  let tas = $derived(meP?.items ?? [])
+  const bolehPakai = (it) => !!it && v.phase === 'play' && (USIL.includes(it) || (!meP.done && (it !== 'hapus' || meP.strokes > 0) && (it !== 'tukar' || !meP.moving)))
+  const pakai = (i) => { if (bolehPakai(tas[i])) act({ a: 'use', slot: i }) }
+  // item baru diumumkan di panggung: apa namanya dan gunanya
+  let tasLalu = 0
+  $effect(() => {
+    const n = tas.length
+    if (n > tasLalu && v.phase === 'play') { const [nama, guna] = ITEM[tas[n - 1]]; sfx('coin'); say(`🎁 ${nama}: ${guna}`, 'bg-violet-600', 3600) }
+    tasLalu = n
+  })
   async function toggleFs() {
     if (full) {
       pseudoFs = false
@@ -141,7 +161,7 @@
     }
     if (!turun || e.repeat) return
     const k = e.key.toLowerCase()
-    if (k === 'f') { e.preventDefault(); toggleFs() } else if (k === 'm') togglePeta(); else if (k === 'c') engine.hadapLubang(); else if (k === 'e' && bolehPakai) pakai()
+    if (k === 'f') { e.preventDefault(); toggleFs() } else if (k === 'm') togglePeta(); else if (k === 'c') engine.hadapLubang(); else if (k === 'e') pakai(0); else if (k === 'r') pakai(1)
   }
 
   // ---------- teks & papan skor ----------
@@ -157,7 +177,7 @@
     if (bidik || meP.moving) return ''
     return petunjuk ? 'Tarik bolamu ke belakang lalu lepas. Seret tempat lain untuk memutar kamera.' : ''
   })
-  let effects = $derived(meP && v.phase === 'play' ? [meP.fx.super && '💥 Super', meP.fx.magnet && '🧲 Magnet', meP.fx.ghost && '👻 Hantu', meP.fx.glue && '🧴 Tenaga setengah', meP.fx.flip && '🔄 Arah terbalik'].filter(Boolean) : [])
+  let effects = $derived(meP && v.phase === 'play' ? [meP.fx.super && '💥 Super', meP.fx.magnet && '🧲 Magnet', meP.fx.ghost && '👻 Hantu', meP.fx.glue && '🧴 Tenaga setengah', meP.fx.flip && '🔄 Arah terbalik', meP.fx.lompat && '🐸 Melompat', meP.fx.pandu && '🔭 Teropong', meP.fx.licin && '🛢️ Licin', meP.fx.belok && '🌀 Oleng', meP.fx.kabut_ms && '🌫️ Kabut', meP.fx.jaring && '🥅 Jaring', meP.fx.perisai && '🛡️ Perisai'].filter(Boolean) : [])
   let board = $derived([...v.players].sort((a, b) => a.total - b.total || (b.sunk - a.sunk) || a.strokes - b.strokes))
   let holeRes = $derived([...v.players].sort((a, b) => (a.card.at(-1) ?? 99) - (b.card.at(-1) ?? 99)))
   // juara: total pukulan (tim: jumlah tim) paling sedikit
@@ -197,7 +217,7 @@
 
 <div class="flex flex-col gap-4">
   {#if galat}
-    <div class="card text-center"><p class="text-lg font-bold">Tampilan 3D tidak bisa dibuka di perangkat ini.</p><p class="mt-1 text-muted">Golf Kacau butuh WebGL. Coba nyalakan akselerasi grafis di browser, atau pakai browser lain.</p></div>
+    <div class="card text-center"><p class="text-lg font-bold">Tampilan 3D tidak bisa dibuka di perangkat ini.</p><p class="mt-1 text-muted">Golf Bersama butuh WebGL. Coba nyalakan akselerasi grafis di browser, atau pakai browser lain.</p></div>
   {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div bind:this={stageEl} data-theme="dark" tabindex="0" role="group" aria-label="Lapangan golf"
@@ -239,11 +259,13 @@
               <span class="tanda">{bidik.pow ? `Tenaga ${Math.round(bidik.pow * 100)}%` : 'Lepas untuk batal'}</span>
             {:else if status}<p class="max-w-md rounded-2xl bg-ink/80 px-3 py-1.5 text-center text-xs font-semibold sm:text-sm">{status}</p>{/if}
           </div>
-          <div class="pointer-events-auto flex w-14 shrink-0 justify-end">
-            {#if v.items && meP?.item}
-              <button type="button" class="pop item" disabled={!bolehPakai} onclick={pakai} title="{ITEM[meP.item][0]}: {ITEM[meP.item][1]} (E)" aria-label="Pakai {ITEM[meP.item][0]}">
-                {#if ART[meP.item]}<img src={ART[meP.item]} alt="" class="size-9" />{:else}🎁{/if}
-              </button>
+          <div class="pointer-events-auto flex w-16 shrink-0 flex-col items-end gap-1.5">
+            {#if v.items && meP}
+              {#each tas as it, i (it + i)}
+                <button type="button" class="pop item" disabled={!bolehPakai(it)} onclick={() => pakai(i)} title="{ITEM[it][0]}: {ITEM[it][1]} ({'ER'[i]})" aria-label="Pakai {ITEM[it][0]}">
+                  <img src={ART[it]} alt="" class="size-8" /><span>{ITEM[it][0]}</span>
+                </button>
+              {/each}
             {/if}
           </div>
         </div>
@@ -261,7 +283,8 @@
             {#each board as p, i (p.id)}
               <div class="flex items-center gap-2 py-0.5 text-sm"><span class="w-5 text-right text-muted">{i + 1}</span>{@render bola(p)}{#if v.teams}<TeamTag t={p.team} />{/if}<span class="flex-1 truncate">{avatarOf(p.id)} {p.name}</span><span class="text-xs text-muted">{beda(p)}</span><span class="w-8 text-right font-bold tabular-nums text-amber-300">{p.total}</span></div>
             {/each}
-            {#if full}<button type="button" class="btn-primary mx-auto mt-3 block" onclick={toggleFs}>Keluar layar penuh</button>{/if}
+            <Lagi />
+            {#if full}<button type="button" class="tool mx-auto mt-2 !flex" onclick={toggleFs}>Keluar layar penuh</button>{/if}
           {:else}
             <p class="mb-2 text-center text-lg font-black">{v.map.name} selesai · Par {par}</p>
             {#each holeRes as p (p.id)}
@@ -280,11 +303,11 @@
       <ul class="list-disc space-y-1 pl-4">
         <li>Semua memukul bersamaan, tidak bergiliran. {v.tabrak ? 'Bola lawan yang sedang diam bisa kamu senggol, bahkan sampai jatuh atau malah masuk lubang.' : 'Bola saling tembus.'}</li>
         <li>Tarik dari bolamu ke belakang lalu lepas: makin jauh tarikan, makin kencang. Seret di tempat lain untuk memutar kamera, cubit atau roda mouse untuk mendekat.</li>
-        <li>Papan ketik: panah memutar kamera, tahan <b>spasi</b> untuk mengisi tenaga searah pandangan, <b>M</b> peta, <b>C</b> hadap lubang, <b>E</b> pakai item.</li>
+        <li>Papan ketik: panah memutar kamera, tahan <b>spasi</b> untuk mengisi tenaga searah pandangan, <b>M</b> peta, <b>C</b> hadap lubang, <b>E</b> dan <b>R</b> pakai item.</li>
         <li>Masukkan bola dengan pukulan sesedikit mungkin. Terlalu kencang, bolanya melompati lubang.</li>
         <li>Jatuh, kecebur, atau kena benda tajam: +1 pukulan dan bola kembali ke tempat terakhir dipukul. Kalau karena disenggol lawan, tidak dihukum.</li>
         <li>Batas {v.max} pukulan per lubang. Kalau waktu habis atau batas tercapai, skor lubang itu minimal par + 3. Setelah setengah pemain selesai, sisa waktu dipendekkan.</li>
-        {#if v.items}<li>Lewati kotak <b>?</b> untuk dapat satu item acak. Kotaknya muncul lagi setelah 9 detik.</li>{/if}
+        {#if v.items}<li>Lewati kotak <b>?</b> untuk dapat item acak. Kamu bisa menyimpan 2 item, dan tidak ada yang berulang sebelum ke-16 jenisnya pernah kamu dapat. Kotaknya muncul lagi setelah 9 detik.</li>{/if}
         <li>Total pukulan paling sedikit setelah {v.holes} lubang menang.{v.teams ? ' Mode tim: total pukulan seluruh anggota tim dijumlahkan.' : ''}</li>
       </ul>
     </Rules>
@@ -306,6 +329,6 @@
   .tool:hover, .tool[aria-pressed='true'], .tool[aria-expanded='true'] { background: #4b2f8f; }
   .jam { font-size: 1rem; font-variant-numeric: tabular-nums; }
   .gawat { background: #e11d48; }
-  .item { display: grid; width: 3.4rem; height: 3.4rem; place-items: center; border-radius: 1rem; border: 2px solid #ffc928; background: rgb(27 20 48 / 0.88); font-size: 1.5rem; }
+  .item { display: flex; width: 4rem; min-height: 3.6rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; padding: 0.25rem 0.15rem; border-radius: 1rem; border: 2px solid #ffc928; background: rgb(27 20 48 / 0.88); font-size: 0.62rem; font-weight: 700; line-height: 1.05; text-align: center; }
   .item:disabled { opacity: 0.5; }
 </style>

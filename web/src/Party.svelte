@@ -42,6 +42,7 @@
   import ThemeToggle from './lib/ThemeToggle.svelte'
   import Icon from './lib/Icon.svelte'
   import { modal } from './lib/modal.js'
+  import { belumSiap } from './lib/Lagi.svelte'
 
   let { code, go, leave } = $props()
   const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong }
@@ -88,7 +89,7 @@
   onDestroy(() => setMusicTrack('lobby'))
   // main lagi setelah game selesai: semua pemain online selain host harus menekan Siap (sama seperti di lobby)
   let readySet = $derived(new Set(st?.ready ?? []))
-  let waiting = $derived(st ? st.players.filter((p) => (st.lineup?.play ?? []).includes(p.id) && p.id !== st.host && !readySet.has(p.id)) : [])
+  let waiting = $derived(belumSiap(st))
   // main / menonton: di lobi dari susunan server, saat game dari daftar pemain game yang sedang berjalan
   let picking = $derived(st && (!st.view || over))
   const seatOf = (p) => picking ? (st.lineup?.watch.includes(p.id) ? 'watch' : 'play') : (st.in_game?.includes(p.id) ? 'play' : 'watch')
@@ -161,6 +162,9 @@
   let meReady = $derived(readySet.has(st?.me))
   // tombol Siap anggota: di bawah daftar pemain (desktop) / menempel di bawah layar (HP)
   let showReady = $derived(st && st.me !== st.host && (!st.view || over))
+  // skor akhir: tombol main lagi / siap juga ada di dalam panggung game ini; game lain memakai kartu di samping (desktop) atau di bawah layar (HP)
+  const PANGGUNG = ['golf', 'kart', 'gundu', 'mahyong', 'bluff']
+  let showBar = $derived(over ? !PANGGUNG.includes(st.game) : showReady)
 
   const copy = async () => (await copyText(link)) && toast('Link undangan disalin!')
   // baru bikin party dan masih sendirian -> langsung tawarkan undangan
@@ -263,9 +267,14 @@
 {/snippet}
 
 {#snippet readyBar()}
+  {#if over && isHost}
+    <button class="btn-primary w-full text-lg" disabled={waiting.length > 0} onclick={() => send({ t: 'again' })}><Icon name="play" class="size-4" />Main lagi</button>
+    <p class="text-center text-xs text-muted">{waiting.length ? `Menunggu ${waiting.length} pemain menekan Siap` : 'Semua pemain siap.'}</p>
+  {:else}
   <button class="w-full text-lg {meReady ? 'btn bg-emerald-700 text-white' : 'btn-primary'}" aria-pressed={meReady} onclick={() => send({ t: 'ready', on: !meReady })}>
     {#if meReady}<Icon name="check" stroke={3} />Siap! (ketuk untuk batal){:else}{over ? 'Siap main lagi' : 'Saya siap'}{/if}</button>
   <p class="text-center text-xs text-muted">{meReady ? 'Menunggu host memulai game…' : over ? 'Tekan kalau kamu mau main lagi.' : 'Tekan kalau kamu sudah siap bermain.'}</p>
+  {/if}
 {/snippet}
 
 {#if stage === 'check'}
@@ -302,7 +311,7 @@
 {:else if !st}
   <p class="p-10 text-center text-muted">Menyambungkan…</p>
 {:else}
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-3 pb-4 pt-2 sm:gap-4 sm:px-4 sm:pt-3 {showReady ? 'max-lg:pb-32' : ''}">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-3 pb-4 pt-2 sm:gap-4 sm:px-4 sm:pt-3 {showBar ? 'max-lg:pb-32' : ''}">
     <header class="flex items-center gap-1.5 sm:gap-2">
       <button class="flex shrink-0 items-center gap-2 rounded-xl p-1 hover:bg-tint/10" onclick={leave} aria-label="Keluar ke beranda" title="Keluar ke beranda">
         <img src={logo} alt="" class="size-9" /><span class="hidden font-display text-lg font-bold md:inline">Kubiku Games</span>
@@ -385,14 +394,14 @@
           </summary>
           <div class="mt-2">{@render players()}</div>
         </details>
-        {#if showReady}<div class="card flex flex-col gap-1.5 !p-3">{@render readyBar()}</div>{/if}
+        {#if showBar || showReady}<div class="card flex flex-col gap-1.5 !p-3">{@render readyBar()}</div>{/if}
         <Chat />
       </aside>
       {/if}
     </div>
   </div>
 
-  {#if showReady && !wide}
+  {#if showBar && !wide}
     <div class="fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-30 flex flex-col gap-1.5 rounded-[1.25rem] border-[1.5px] border-line bg-surface p-3 shadow-[0_3px_0_var(--lip),0_12px_30px_rgb(0_0_0/.2)]">{@render readyBar()}</div>
   {/if}
 
