@@ -98,6 +98,7 @@ pub struct Golf {
     tabrak: bool,
     taken: Vec<f32>, // jam lubang saat kotak item ini muncul lagi (0 = ada)
     fast: bool,
+    detak: f32, // jam lubang saat on_tick terakhir
     bidik: Vec<Arc<Mutex<Bidik>>>, // hitungan pukulan tiap bot, di utas lain
     log: VecDeque<String>,
 }
@@ -126,7 +127,7 @@ impl Golf {
         let mut g = Golf {
             k: teams(s, n), pl: (0..n).map(|_| Pl::baru(lv.tee(), vec![], None)).collect(), ps, lv, holes, hi: 0, ph: Ph::Play,
             start: Instant::now(), limit: num(s, "time", 150, 60, 300), end_at: Instant::now(), short: false, until: None,
-            items: ya(&s["items"]), tabrak: ya(&s["tabrak"]), taken: vec![], fast: s["fast"].as_bool().unwrap_or(false), bidik: (0..n).map(|_| Arc::default()).collect(), log: VecDeque::new(),
+            items: ya(&s["items"]), tabrak: ya(&s["tabrak"]), taken: vec![], fast: s["fast"].as_bool().unwrap_or(false), detak: 0.0, bidik: (0..n).map(|_| Arc::default()).collect(), log: VecDeque::new(),
         };
         g.start_hole();
         g
@@ -144,6 +145,7 @@ impl Golf {
         let tee = self.lv.tee();
         for p in &mut self.pl { *p = Pl::baru(tee, std::mem::take(&mut p.card), p.item); }
         self.start = Instant::now();
+        self.detak = 0.0;
         self.end_at = self.start + Duration::from_secs(self.limit) + Duration::from_secs_f32(self.intro());
         self.short = false;
         self.ph = Ph::Play;
@@ -376,6 +378,10 @@ impl Game for Golf {
     fn tick(&mut self, _e: &mut Evs) { self.advance(); }
     fn on_tick(&mut self, _e: &mut Evs) -> bool {
         let sibuk = self.deadline_inti().is_some_and(|d| d <= Instant::now());
+        // pratinjau selesai, es mencair, atau kotak item muncul lagi: siarkan, sekaligus membangunkan bot
+        let now = self.clock();
+        let lalu = std::mem::replace(&mut self.detak, now);
+        let sibuk = sibuk || self.ph == Ph::Play && self.taken.iter().copied().chain(self.pl.iter().map(|p| p.frozen)).chain([self.intro()]).any(|t| t > lalu && t <= now);
         if sibuk { self.advance(); }
         // bidikan bot baru siap: siarkan supaya timer bot dipasang lagi; selama menunggu jangan menyiarkan keadaan yang sama
         let siap = self.bidik.iter().any(|b| b.lock().is_ok_and(|mut b| b.hasil.is_some() && !std::mem::replace(&mut b.kabar, true)));
@@ -587,10 +593,24 @@ mod t {
     }
 
     /// bidikan bot dihitung di utas lain: room dibangunkan sekali saat siap, lalu bot memukul
+    /// akhir pratinjau dan akhir efek beku membangunkan room, kalau tidak bot diam sampai ada manusia yang memukul
+    #[test]
+    fn room_bangun_setelah_pratinjau() {
+        let mut g = game(3, json!({"maps": ["taman-01"]}));
+        assert!(!g.on_tick(&mut vec![]));
+        g.start -= Duration::from_secs_f32(INTRO + 0.05);
+        assert!(g.on_tick(&mut vec![]) && !g.on_tick(&mut vec![]));
+        g.pl[1].frozen = g.clock() + 1.0;
+        assert!(!g.on_tick(&mut vec![]));
+        g.start -= Duration::from_secs(2);
+        assert!(g.on_tick(&mut vec![]) && !g.on_tick(&mut vec![]));
+    }
+
     #[test]
     fn bidikan_bot_di_utas_lain() {
         let mut g = game(2, json!({"holes": 3, "course": "taman"}));
         g.start = Instant::now() - Duration::from_secs(6);
+        g.on_tick(&mut vec![]); // akhir pratinjau
         assert!(g.bot(1, 2).is_none() && g.menunggu_bot());
         assert!(g.deadline().unwrap() <= Instant::now() + Duration::from_millis(200));
         let t = Instant::now();
