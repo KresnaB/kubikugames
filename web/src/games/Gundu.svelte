@@ -7,7 +7,7 @@
   import { gsfx, gulir, preloadGundu } from './gunduSound.js'
   import { TEMA } from './gunduTema.js'
 
-  const SKINS = ['Oren si kucing', 'Cila si kancil', 'Jing si bajing', 'Landi si landak', 'Tringgi si trenggiling', 'Kuya si kura-kura', 'Pung si kodok', 'Bebi si bebek', 'Komo si komodo', 'Tarsi si tarsius', 'Cici si kelinci', 'Musa si musang']
+  const SKINS = ['Hamu si hamster', 'Oren si kucing', 'Cila si kancil', 'Jing si bajing', 'Landi si landak', 'Tringgi si trenggiling', 'Kuya si kura-kura', 'Pung si kodok', 'Bebi si bebek', 'Komo si komodo', 'Tarsi si tarsius', 'Cici si kelinci', 'Musa si musang']
   const TIER = [null, 'Mudah', 'Sedang', 'Sulit']
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -121,7 +121,7 @@
         await engine.init()
         if (gone) return
         faces = m.potret()
-        if (import.meta.env.DEV) window.__eng = engine // untuk skrip uji
+        if (import.meta.env.DEV || navigator.webdriver) window.__eng = engine // untuk skrip uji
         engineReady = true
         ro = new ResizeObserver(() => engine?.resize())
         ro.observe(stageEl)
@@ -180,7 +180,7 @@
   })
 
   // ---------- persiapan ----------
-  const SKEY = 'kubiku:gundu'
+  const SKEY = 'kubiku:hamster'
   let didPick = false
   $effect(() => {
     if (v.phase !== 'pick' || !mine || didPick) return

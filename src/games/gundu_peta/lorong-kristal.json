@@ -1,5 +1,5 @@
 {
-  "id": "lorong-kristal", "name": "Lorong Kristal", "tier": 3, "no": 6, "theme": "gua", "par": 33,
+  "id": "lorong-kristal", "name": "Lorong Kristal", "tier": 3, "no": 6, "theme": "gua", "par": 31,
   "desc": "Kristalnya retak begitu diinjak. Terus bergerak dan pilih cabangmu!",
   "start": [0,30,0], "goal": [127.5,4.5,99], "dan": ["b"],
   "isi": [

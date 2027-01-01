@@ -1,10 +1,10 @@
-// Bola lari Gelinding Nekat: cangkang bening yang menggelinding, dengan hewan kecil buatan sendiri yang berlari tegak di dalamnya.
+// Bola lari Bola Hamster: cangkang bening yang menggelinding, dengan hewan kecil buatan sendiri yang berlari tegak di dalamnya.
 import * as THREE from 'three'
 import { bake, ball, cone, cyl, rbox, torus, toon } from './kartModels.js'
 
-export const SKINS = ['Oren si kucing', 'Cila si kancil', 'Jing si bajing', 'Landi si landak', 'Tringgi si trenggiling', 'Kuya si kura-kura', 'Pung si kodok', 'Bebi si bebek', 'Komo si komodo', 'Tarsi si tarsius', 'Cici si kelinci', 'Musa si musang']
+export const SKINS = ['Hamu si hamster', 'Oren si kucing', 'Cila si kancil', 'Jing si bajing', 'Landi si landak', 'Tringgi si trenggiling', 'Kuya si kura-kura', 'Pung si kodok', 'Bebi si bebek', 'Komo si komodo', 'Tarsi si tarsius', 'Cici si kelinci', 'Musa si musang']
 /** warna penanda pemain (cangkang, nama, cincin, panah) */
-export const TINT = ['#36a9ff', '#ff9a3c', '#ffd23d', '#38d46a', '#c98a5a', '#7be04f', '#ff5fb0', '#ff4d4d', '#b06bff', '#16c9c0', '#f4f1ff', '#ff6a3c']
+export const TINT = ['#36a9ff', '#4f5dff', '#ff9a3c', '#ffd23d', '#38d46a', '#c98a5a', '#7be04f', '#ff5fb0', '#ff4d4d', '#b06bff', '#16c9c0', '#f4f1ff', '#ff6a3c']
 
 const PI = Math.PI, INK = '#1b1430', WHITE = '#fffdf5'
 const titik = (n) => Array.from({ length: n }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r] })
@@ -23,6 +23,8 @@ const pipi = (c) => dua((s) => [[ball(0.06, 8, 6), c, [s * 0.26, 0.1, 0.52], [0,
 const ekor = (c, n, f, r0, r1) => Array.from({ length: n }, (_, i) => [ball(r0 + ((r1 - r0) * i) / (n - 1), 9, 7), typeof c === 'function' ? c(i) : c, f(i / (n - 1))])
 
 const HEWAN = [
+  // hamster: gembul, pipi penuh, kuping bundar, memeluk biji bunga matahari
+  { k: '#ffb9a8', g: () => [...badan('#eda84a', '#fff3df', '#eda84a', 0.37), ...dua((s) => [[ball(0.13, 12, 8), '#eda84a', [s * 0.27, 0.46, 0.18], [0, 0, -s * 0.4], [1, 1, 0.5]], [ball(0.085, 10, 8), '#ffb3a6', [s * 0.27, 0.46, 0.235], [0, 0, -s * 0.4], [1, 1, 0.45]], [ball(0.185, 12, 9), '#fff3df', [s * 0.19, 0.03, 0.47], [0, 0, 0], [1.05, 0.9, 0.9]], [ball(0.055, 8, 6), '#ffb9a8', [s * 0.1, -0.2, 0.47]]]), [ball(0.11, 10, 8), '#fff3df', [0, 0.08, 0.6], [0, 0, 0], [1, 0.75, 0.8]], [ball(0.045, 8, 6), '#ff6f91', [0, 0.14, 0.69]], ...[-1, 1].map((s) => [rbox(0.045, 0.075, 0.03, 0.01), WHITE, [s * 0.025, -0.02, 0.66]]), ...mata(0.18, 0.25, 0.56, 0.085), [rbox(0.16, 0.05, 0.3, 0.02), '#a8641f', [0, 0.49, 0.16], [0.35, 0, 0]], [ball(0.2, 12, 8), '#c67f2c', [0, 0.06, -0.3], [0.3, 0, 0], [0.7, 0.5, 1.3]], [ball(0.1, 9, 7), '#3b2f35', [0, -0.25, 0.53], [0.3, 0, 0], [0.75, 1.25, 0.5]], ...[-0.035, 0.035].map((x) => [rbox(0.016, 0.17, 0.02, 0.006), WHITE, [x, -0.25, 0.58], [0.3, 0, 0]]), [ball(0.07, 8, 6), '#fff3df', [0, -0.2, -0.64]]] },
   { k: '#fff1dc', g: () => [...badan('#ff9a3c', '#fff1dc'), ...kuping('#ff9a3c', '#ffc2b0', 0.21, 0.5, 0.14, 0.26), ...moncong('#fff1dc', '#ff6f91'), ...mata(), ...[-0.34, -0.14, 0.06].map((z) => [torus(0.38, 0.035, 5, 12, PI), '#d9651a', [0, -0.2, z - 0.12], [0, 0, 0], [0.94, 0.82, 1]]), ...ekor((i) => (i % 2 ? '#d9651a' : '#ff9a3c'), 7, (t) => [Math.sin(t * 3) * 0.1, -0.12 + t * 0.62, -0.6 - Math.sin(t * PI) * 0.12], 0.085, 0.06)] },
   { k: '#5b3216', g: () => [...badan('#b8743f', '#f3dcc0', '#b8743f', 0.31), ...dua((s) => [[ball(0.14, 10, 8), '#b8743f', [s * 0.32, 0.46, 0.18], [0, 0, -s * 0.6], [0.6, 1.5, 0.45]], [ball(0.09, 8, 6), '#ffd0b5', [s * 0.32, 0.46, 0.23], [0, 0, -s * 0.6], [0.6, 1.5, 0.4]], [cone(0.04, 0.16, 6), '#5b3216', [s * 0.1, 0.52, 0.24]]]), ...moncong('#f3dcc0'), ...mata(0.18, 0.24, 0.5), ...[[-0.2, 0.02, -0.3], [0.18, 0.04, -0.2], [0, 0.06, -0.42], [-0.26, -0.06, -0.05], [0.28, -0.08, -0.42]].map((p) => [ball(0.055, 8, 6), '#fff6e3', p]), [ball(0.1, 8, 6), '#fff6e3', [0, -0.12, -0.64]]] },
   { k: '#8a4a1e', g: () => [...badan('#c4682c', '#ffe6c4'), ...dua((s) => [[ball(0.1, 8, 6), '#c4682c', [s * 0.22, 0.46, 0.2]], [ball(0.055, 8, 6), '#ffc8a0', [s * 0.22, 0.46, 0.27]]]), ...moncong('#ffe6c4'), ...mata(), ...[-0.1, 0, 0.1].map((x) => [rbox(0.05, 0.05, 0.6, 0.02), x ? '#5c2c10' : '#ffe6c4', [x, 0.12, -0.26], [-0.12, 0, 0]]), ...ekor((i) => (i > 4 ? '#ffd9a0' : '#e08038'), 8, (t) => [0, -0.2 + Math.sin(t * 2.2) * 0.78, -0.52 - Math.sin(t * PI) * 0.16 + t * 0.12], 0.12, 0.17)] },

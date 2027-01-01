@@ -29,6 +29,8 @@ pub mod kart;
 pub mod gundu;
 pub mod gundu_fisika;
 pub mod mahyong;
+pub mod biliar;
+pub mod biliar_fisika;
 
 /// Event ke klien: `to` None = semua orang di room.
 pub struct Ev {
@@ -90,7 +92,7 @@ pub const CATALOG: &[(&str, usize, usize, bool)] = &[
     ("ular", 2, 10, true), ("golf", 2, 12, true),
     ("bohong", 3, 12, true), ("cangkul", 2, 7, true), ("poker", 2, 10, true), ("blackjack", 1, 12, true),
     ("sudoku", 1, 15, true), ("kart", 2, 8, true), ("gundu", 1, 8, false),
-    ("mahyong", 4, 4, true),
+    ("mahyong", 4, 4, true), ("biliar", 2, 8, true),
 ];
 
 /// game yang punya mode tim (pengaturan "teams")
@@ -166,6 +168,7 @@ pub fn create(id: &str, mut ps: Vec<P>, s: &Value, db: &Db) -> Result<Box<dyn Ga
         "kart" => Box::new(kart::Kart::new(ps, s)),
         "gundu" => Box::new(gundu::Gundu::new(ps, s)),
         "mahyong" => Box::new(mahyong::Mahyong::new(ps, s)),
+        "biliar" => Box::new(biliar::Biliar::new(ps, s)),
         _ => Box::new(tod::Tod::new(ps, s, db)?),
     })
 }

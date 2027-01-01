@@ -1,4 +1,4 @@
-//! Gelinding Nekat (id "gundu"): petualangan bola bergulir, sendiri atau kerja sama sampai 8 orang.
+//! Bola Hamster (id "gundu"): petualangan bola bergulir, sendiri atau kerja sama sampai 8 orang.
 //! Fisika di gundu_fisika.rs (60 Hz, dipakai bersama browser). Klien mengirim input bernomor urut; server memakainya satu per
 //! langkah dan menyebutkan nomor terakhir yang terpakai di snapshot, jadi klien bisa memutar ulang sisanya di atas snapshot.
 use super::gundu_fisika::{World, ABSEN, MAIN, SELESAI};
@@ -27,7 +27,7 @@ static PETA: LazyLock<Vec<Peta>> = LazyLock::new(|| {
 
 const TICK_MS: u64 = 50;
 const STEP_MS: f32 = 1000.0 / 60.0;
-const N_SKIN: u64 = 12;
+const N_SKIN: u64 = 13;
 const REST_MS: u64 = 12_000;
 const ANTRE: usize = 10; // input menunggu lebih dari ini = klien mendahului server, buang yang lama
 

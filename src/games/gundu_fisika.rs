@@ -1,4 +1,4 @@
-//! Fisika Gelinding Nekat: bola bergulir di atas balok, tanjakan, dan cakram, ditambah logika pelat/gerbang.
+//! Fisika Bola Hamster: bola bergulir di atas balok, tanjakan, dan cakram, ditambah logika pelat/gerbang.
 //! Satu sumber untuk dua tempat: server (penentu) dan browser (prediksi, lewat web/wasm -> gundu.wasm).
 //! Setelah mengubah berkas ini jalankan `node web/wasm/build.mjs`; test/audio.mjs menolak wasm yang usang.
 use serde_json::{json, Value};
@@ -11,7 +11,9 @@ const H: f32 = 1.0 / (HZ * SUB as f32);
 pub const R: f32 = 0.5; // jari-jari gundu pemain
 pub const G: f32 = 22.0;
 const ACC: f32 = 13.0;
-const DRAG: f32 = 1.15;
+const DRAG: f32 = 1.15; // batu dan durian: kalau ikut licin, batu lolos dari pelat
+// bola pemain licin: dari 8 m/dtk meluncur hampir 10 m sebelum berhenti (cengkeram, gesek, gesek tambahan dan rem saat dilepas)
+const LICIN: (f32, f32, f32, f32) = (0.92, 0.55, 0.15, 0.25);
 const PUSING: f32 = 10.5; // laju jatuh (tegak lurus lantai) yang membuat pusing, setara jatuh 2,5
 const PECAH: f32 = 15.5; // setara jatuh 5,5
 pub const PECAH_T: f32 = 1.5;
@@ -784,17 +786,18 @@ impl World {
         if m > 1.0 { dir = dir * (1.0 / m); }
         if b.pusing > 0.0 && b.kind == 0 { let a = (t * 7.0 + i as f32).sin() * 1.1; dir = mv(&rot(UP, a), dir) * 0.35; }
         let surf = if ground && b.on >= 0 { self.solids[b.on as usize].surf } else { Surf::Biasa };
-        let (grip, drag) = match surf { Surf::Lem => (0.75, 4.2), Surf::Es => (0.34, 0.12), _ => (1.0, DRAG) };
+        let (grip, drag) = match surf { Surf::Lem => (0.75, 4.2), Surf::Es => (0.34, 0.12), _ if b.kind == 0 => (LICIN.0, LICIN.1), _ => (1.0, DRAG) };
+        let (diam, rem) = if b.kind == 0 && surf != Surf::Lem { (LICIN.2, LICIN.3) } else { (0.6, 0.7) };
         if ground {
             let d = dir - b.n * dir.dot(b.n);
             let u = b.v - b.gv;
             // membalik arah lebih bertenaga supaya gundu terasa menurut
             let back = if u.len() > 0.5 && m > 0.05 { (-u.dot(d) / (u.len() * d.len().max(0.01))).max(0.0) } else { 0.0 };
             b.v = b.v + d * (ACC * grip * (1.0 + 0.7 * back) * H);
-            let dr = if m < 0.05 && surf != Surf::Es { drag + 0.6 } else { drag };
+            let dr = if m < 0.05 && surf != Surf::Es { drag + diam } else { drag };
             let u = b.v - b.gv;
             let l = u.len();
-            let k = ((l * (-dr * H).exp() - if m < 0.05 && surf != Surf::Es { 0.7 * H } else { 0.0 }).max(0.0)) / l.max(1e-4);
+            let k = ((l * (-dr * H).exp() - if m < 0.05 && surf != Surf::Es { rem * H } else { 0.0 }).max(0.0)) / l.max(1e-4);
             b.v = b.gv + u * k;
         } else { b.v = b.v + dir * (ACC * 0.3 * H); }
         b.v.y -= G * H;
@@ -953,6 +956,7 @@ impl World {
 
 /// Pilot otomatis: membuktikan papan bisa ditamatkan dengan fisika yang sebenarnya. Tiap keputusan mencoba banyak arah
 /// di salinan dunia lalu memilih yang paling maju di sepanjang rute tanpa pecah.
+/// "canggung": benih = meniru orang (bereaksi 0,2 detik terlambat, arah dan tekanannya meleset) untuk mengukur sulitnya papan.
 #[cfg(any(test, target_arch = "wasm32"))]
 pub fn uji(m: &Value, n: usize) -> Value {
     // {"ikut":"id"} = susuri jalur ber-"id" itu (tambah "balik":true untuk arah sebaliknya); "mitra" boleh berupa "nama" titik teman
@@ -980,16 +984,24 @@ pub fn uji(m: &Value, n: usize) -> Value {
     for r in &mut rute { r.push(Wp { p: w.goal, r: 0.5, on: None, diam: 0.0, mitra: None }); }
     let mut at = vec![0usize; n];
     let mut wait = vec![0.0f32; n];
+    let mut buntu = vec![(0usize, 0.0f32); n];
+    let mut jatuh = vec![0u32; n];
+    let canggung = m["canggung"].as_u64();
+    let mut acak = canggung.unwrap_or(0).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+    let mut acak = move || { acak ^= acak << 13; acak ^= acak >> 7; acak ^= acak << 17; (acak >> 40) as f32 / (1u64 << 23) as f32 - 1.0 };
+    let mut antre: Vec<std::collections::VecDeque<[f32; 2]>> = vec![Default::default(); n];
+    let (selang, telat) = if canggung.is_some() { (14, 12) } else { (8, 0) };
     let mut st = vec![];
     let mut log = vec![];
     let mut dead_at: Vec<Value> = vec![];
     let cands: Vec<[f32; 2]> = std::iter::once([0.0; 2]).chain((0..16).flat_map(|k| { let a = k as f32 / 16.0 * std::f32::consts::TAU; [1.0f32, 0.4].map(|m| [a.cos() * m, a.sin() * m]) })).collect();
     const LIMIT: u32 = 60 * 200;
     while w.tick < LIMIT && w.aktif() > 0 {
-        if w.tick % 8 == 0 {
+        if w.tick % selang == 0 {
             w.save(&mut st);
             for i in 0..n {
                 if w.balls[i].st != MAIN { continue; }
+                let kini = w.balls[i].inp;
                 let mut best = (f32::MIN, [0.0; 2]);
                 for c in &cands {
                     w.load(&st);
@@ -1016,11 +1028,20 @@ pub fn uji(m: &Value, n: usize) -> Value {
                     if s > best.0 { best = (s, *c); }
                 }
                 w.load(&st);
+                if telat > 0 {
+                    let (a, k) = ((acak() + acak()) * 0.22, 1.0 + acak() * 0.25);
+                    let [x, z] = best.1;
+                    best.1 = [(x * a.cos() - z * a.sin()) * k, (x * a.sin() + z * a.cos()) * k];
+                    antre[i].resize(telat, kini);
+                    antre[i].resize(telat + selang as usize, best.1);
+                    best.1 = kini;
+                }
                 w.balls[i].inp = best.1;
                 w.save(&mut st);
             }
             w.load(&st);
         }
+        for i in 0..n { if let Some(x) = antre[i].pop_front() { w.balls[i].inp = x; } }
         w.ev.clear();
         w.step();
         for &(e, i, _) in &w.ev { if matches!(e, Ej::Pecah | Ej::Jatuh) && i < n && dead_at.len() < 12 { let p = w.balls[i].p; dead_at.push(json!([i, at[i], (p.x * 10.0).round() / 10.0, (p.y * 10.0).round() / 10.0, (p.z * 10.0).round() / 10.0])); } }
@@ -1029,6 +1050,18 @@ pub fn uji(m: &Value, n: usize) -> Value {
             let wp = &rute[i][at[i]];
             if b.st == PIPA && at[i] + 1 < rute[i].len() && (w.pipa[b.idx].a - wp.p).len() < 1.5 { at[i] += 1; wait[i] = 0.0; }
             if b.st != MAIN { continue; }
+            if b.falls != jatuh[i] {
+                let p = w.spawn(i);
+                jatuh[i] = b.falls;
+                at[i] = (0..=at[i]).min_by(|&x, &y| (rute[i][x].p - p).len().total_cmp(&(rute[i][y].p - p).len())).unwrap();
+                buntu[i] = (at[i], 0.0);
+                antre[i].clear();
+                continue;
+            }
+            // terpental keluar rute dan 12 detik tidak maju: tekan R seperti pemain, lalu ulang dari bendera
+            if buntu[i].0 != at[i] || wait[i] > 0.0 { buntu[i] = (at[i], 0.0); }
+            buntu[i].1 += 1.0 / HZ;
+            if buntu[i].1 > 12.0 { w.ulang(i); continue; }
             if at[i] + 1 < rute[i].len() && (b.p - UP * R - wp.p).len() < wp.r + 0.1 {
                 wait[i] += 1.0 / HZ;
                 if wp.on.as_ref().is_none_or(|(c, x)| w.chan_on(c) == *x) && wait[i] >= wp.diam && wp.mitra.is_none_or(|k| at[(i + 1) % n] >= k || w.balls[(i + 1) % n].st == SELESAI) {

@@ -718,6 +718,40 @@ console.log('Bot (1 manusia + bot)')
   H.close()
 }
 
+// ---------- Biliar 3D ----------
+console.log('Biliar 3D')
+{
+  const { code: bc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(bc, 'Xena'), Y = client(bc, 'Yudi')
+  await X.connect(); await Y.connect()
+  await X.until((c) => c.st?.players.length === 2, '2 pemain biliar')
+  X.send({ t: 'pick', game: 'biliar' })
+  await start(X)
+  await X.until((c) => c.v()?.phase === 'aim', 'mulai membidik')
+  await Y.until((c) => c.v()?.phase === 'aim', 'mulai membidik')
+  const P = byId([X, Y], X.v().turn), L = P === X ? Y : X
+  assert.equal(P.v().bola.length, 16)
+  assert.equal(P.v().tangan, 'kepala')
+  L.act({ a: 'pukul', ang: 0, pow: 1, sx: 0, sy: 0, no: 0 }); await sleep(200)
+  assert.equal(P.v().phase, 'aim', 'bukan giliran: pukulan ditolak')
+  P.act({ a: 'bidik', ang: 0.1, pow: 0.5, sx: 0, sy: 0 })
+  await L.ev('bidik', (e) => e.ang === 0.1)
+  const awal = JSON.stringify(P.v().bola)
+  P.act({ a: 'pukul', ang: 0.004, pow: 0.9, sx: 0, sy: 0, no: P.v().no })
+  const [p1, p2] = await Promise.all([P.ev('pukul'), L.ev('pukul')])
+  assert.deepEqual(p1.l, p2.l, 'kedua pemain memutar lintasan yang sama')
+  await L.until((c) => c.v().phase === 'roll', 'bola bergulir')
+  assert.equal(JSON.stringify(L.v().bola), awal, 'letak akhir tidak dibuka sebelum bola berhenti')
+  // putus lalu tersambung lagi di tengah pukulan: lintasannya dikirim ulang beserta waktu yang sudah lewat
+  L.close(); await sleep(300)
+  const L2 = client(bc, L.name, L.token); await L2.connect()
+  const u = await L2.ev('pukul'); assert.ok(u.lewat > 0 && u.no === p1.no)
+  await P.until((c) => c.v().phase !== 'roll', 'bola berhenti', 30000)
+  assert.notEqual(JSON.stringify(P.v().bola), awal)
+  ok(`pecah ${p1.l.lama.toFixed(1)} dtk, sama di kedua layar, sambung ulang di tengah pukulan: "${P.v().pesan.teks}"`)
+  P.close(); L2.close()
+}
+
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
 // hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
 if (/127\.0\.0\.1|localhost/.test(BASE)) {

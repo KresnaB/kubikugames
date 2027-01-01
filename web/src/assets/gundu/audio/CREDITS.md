@@ -1,4 +1,4 @@
-# Sumber audio Gelinding Nekat
+# Sumber audio Bola Hamster
 
 Semua berkas berlisensi **CC0 1.0 (domain publik)**. Atribusi tidak wajib. Berkas sudah dipotong, disamakan kerasnya, dan nada tingginya diredam.
 Lagu dan beberapa efek (permata, hitung mundur, pusing, menang) dipinjam dari Kubiku Kart: lihat ../../kart/audio/CREDITS.md.

@@ -334,7 +334,7 @@ export class GolfEngine extends GunduEngine {
   }
 
   // ---------- kamera ----------
-  kamera() {} // milik Gelinding Nekat, tidak dipakai
+  kamera() {} // milik Bola Hamster, tidak dipakai
   kameraGolf(dt, G) {
     const cam = this.cam, intro = this.v.intro_ms > 0 ? jepit(1 - (this.jamIntro() / 4.2), 0, 1) : 1
     const main = (i) => this.v.players[i] && (!this.v.players[i].done || this.bola[i].anim)

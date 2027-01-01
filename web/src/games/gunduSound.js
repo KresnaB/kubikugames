@@ -1,4 +1,4 @@
-// Suara Gelinding Nekat: rekaman CC0 (sumber: ../assets/gundu/audio/CREDITS.md); sisanya dipinjam dari Kubiku Kart lewat ksfx.
+// Suara Bola Hamster: rekaman CC0 (sumber: ../assets/gundu/audio/CREDITS.md); sisanya dipinjam dari Kubiku Kart lewat ksfx.
 import { audioOut, loadAudio, playBuf, PAD } from '../lib/sound.svelte.js'
 import { ksfx, preloadKart } from './kartSound.js'
 

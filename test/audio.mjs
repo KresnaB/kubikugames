@@ -23,8 +23,8 @@ function check(js, folder, ids, calls, extra = []) {
 }
 const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
 const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
-assert.equal(games.length, 25)
-check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+assert.equal(games.length, 26)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
 // tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
 const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
 const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
@@ -34,7 +34,7 @@ assert.deepEqual(cat.sort(), specs.map((t) => t.id + t.name).sort())
 for (const id of rs) assert(new RegExp(`(^  |, )${id}(,|: \\{)`, 'm').test(read('games/kartThemes.js').split('THEMES = {')[1]), `tema ${id}`)
 const tracks = [...new Set(specs.map((t) => t.song))]
 check(read('games/kartSound.js'), 'assets/kart/audio/', tracks, pages.map((p) => [p, /ksfx\((.*?)\)/g]), [['e1', 4], ['e2', 4], ['e3', 4]])
-// Gelinding Nekat: lagu dipinjam dari Kubiku Kart; tiap papan punya tema dan nomor urut; wasm harus sebaru fisikanya
+// Bola Hamster: lagu dipinjam dari Kubiku Kart; tiap papan punya tema dan nomor urut; wasm harus sebaru fisikanya
 const { sidik, tersimpan } = await import('../web/wasm/build.mjs')
 assert.equal(sidik(), tersimpan(), 'gundu.wasm usang: jalankan node web/wasm/build.mjs')
 const pdir = new URL('../src/games/gundu_peta/', import.meta.url), papan = readdirSync(pdir).map((f) => [f, JSON.parse(readFileSync(new URL(f, pdir), 'utf8'))])
@@ -57,3 +57,5 @@ console.log('ok golf', lubang.length, 'lubang')
 // Mahyong: dua lagu meja bergantian; efek dipanggil dari mesin (sfx, bunyi, tiba) dan dari halamannya
 const mj = read('games/mahyongEngine.js')
 check(read('games/mahyongSound.js'), 'assets/mahyong/audio/', ['meja1', 'meja2'], [[read('games/Mahyong.svelte'), /msfx\((.*?)\)/g], [mj, /sfx\?\.\((.*?)\)/g], [mj.replace(/(?:bunyi|tiba): ('\w+')/g, 'EF($1)'), /EF\((.*?)\)/g]])
+// Biliar: dua lagu kedai bergantian tiap ronde
+check(read('games/biliarSound.js'), 'assets/biliar/audio/', ['kedai1', 'kedai2'], [[read('games/Biliar.svelte'), /bsfx\((.*?)\)/g], [read('games/biliarEngine.js'), /sfx\?\.\((.*?)\)/g]])

@@ -1,4 +1,4 @@
-// Tema papan Gelinding Nekat: latar meminjam hiasan Kubiku Kart, lantainya bermotif batik/anyaman sendiri.
+// Tema papan Bola Hamster: latar meminjam hiasan Kubiku Kart, lantainya bermotif batik/anyaman sendiri.
 // latar = id di kartThemes.js; lantai = [dasar, motif, garis tepi]; song = lagu di kartSound.js
 export const TEMA = {
   pekarangan: { latar: 'sirkuit', motif: 'ubin', lantai: ['#ffe3b0', '#f2b872', '#c9652f'], sisi: '#a8532a', rel: '#fff6e0', tembok: '#e8734a', song: 'sirkuit' },

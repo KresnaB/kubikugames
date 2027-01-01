@@ -1,5 +1,5 @@
 {
-  "id": "sawah-terasering", "name": "Sawah Terasering", "tier": 1, "no": 2, "theme": "sawah", "par": 21,
+  "id": "sawah-terasering", "name": "Sawah Terasering", "tier": 1, "no": 2, "theme": "sawah", "par": 20,
   "desc": "Turuni undakan sawah: lumpur itu lambat, pematang di tepinya jauh lebih cepat.",
   "start": [0, 20, 0], "goal": [63, 4.2, 77],
   "isi": [

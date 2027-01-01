@@ -1,4 +1,4 @@
-// Mesin Gelinding Nekat (id dalam: gundu): menggambar papan (three.js) dan menjalankan fisika yang sama dengan server (gunduSim.js).
+// Mesin Bola Hamster (id dalam: gundu): menggambar papan (three.js) dan menjalankan fisika yang sama dengan server (gunduSim.js).
 // Prediksi: tiap langkah 1/60 dtk input lokal langsung dipakai dan dikirim bernomor urut; saat snapshot datang,
 // dunia dimuat dari snapshot lalu input yang belum dipakai server diputar ulang. Selisihnya diluruhkan pelan.
 import * as THREE from 'three'

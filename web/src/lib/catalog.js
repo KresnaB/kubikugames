@@ -22,6 +22,7 @@ const pokerIcon = Object.values(import.meta.glob('../assets/games/poker.svg', { 
 const blackjackIcon = Object.values(import.meta.glob('../assets/games/blackjack.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const sudokuIcon = Object.values(import.meta.glob('../assets/games/sudoku.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const kartIcon = Object.values(import.meta.glob('../assets/games/kart.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -343,11 +344,11 @@ export const GAMES = {
     ],
   },
   gundu: {
-    name: 'Gelinding Nekat', icon: gunduIcon, min: 1, max: 8, color: 'from-teal-400 via-cyan-400 to-amber-300', bots: false,
-    cat: 'papan', tag: 'Hewan kecil dalam bola bening menuruni menara dan perosotan, sendiri atau bareng.',
-    desc: 'Petualangan bola 3D untuk 1 sampai 8 pemain. Pilih hewanmu, masuk ke bola bening, lalu jaga momentum menuruni balok dan menara tanpa pagar: tanjakan, bukit bergelombang, perosotan melingkar, pipa kaca, ubin runtuh, palu ayun, gergaji, dan durian galak. Main bareng berarti kerja sama: tahan pelat, buka gerbang, dan dorong batu supaya semua sampai ke lubang finis.',
+    name: 'Bola Hamster', icon: gunduIcon, min: 1, max: 8, color: 'from-teal-400 via-cyan-400 to-amber-300', bots: false,
+    cat: 'papan', tag: 'Hamster dalam bola bening meluncur menuruni menara dan perosotan, sendiri atau bareng.',
+    desc: 'Petualangan bola 3D untuk 1 sampai 8 pemain. Pilih hamster atau kawannya, masuk ke bola bening, lalu jaga momentum menuruni balok dan menara tanpa pagar: tanjakan, bukit bergelombang, perosotan melingkar, pipa kaca, ubin runtuh, palu ayun, gergaji, dan durian galak. Main bareng berarti kerja sama: tahan pelat, buka gerbang, dan dorong batu supaya semua sampai ke lubang finis.',
     how: [
-      'Gelindingkan bolamu dari awal papan sampai masuk lubang finis bercincin emas. Tidak ada tombol lompat: semuanya soal momentum, tanjakan, dan pantulan.',
+      'Gelindingkan bolamu dari awal papan sampai masuk lubang finis bercincin emas. Tidak ada tombol lompat: semuanya soal momentum, tanjakan, dan pantulan. Bolanya licin dan meluncur jauh, jadi mengeremlah lebih awal dengan menekan arah sebaliknya.',
       'Kendali: WASD atau panah (Shift untuk pelan), mouse (klik papan, lalu geser seperti memutar trackball), gamepad, atau sentuh dan geser di HP. Papan dilihat dari sudut, jadi untuk lurus di lintasan tekan dua tombol sekaligus (misalnya S dan D), atau putar kamera sekali dengan Q atau E.',
       'Jatuh pendek membuat hewanmu pusing dan bola sulit dikendalikan sebentar. Jatuh tinggi, keluar lintasan, atau kena benda tajam membuat bola pecah, lalu muncul lagi di titik simpan (bendera) terakhir. Tertinggal sendirian? Tekan R: setelah tiga kali kembali di tempat yang sama, kamu menyusul ke bendera teman terdepan.',
       'Mode waktu: tiap papan menambah jatah waktu, dan sisa waktu dibawa ke papan berikutnya. Kalau habis, papan terakhir bisa diulang tapi skor kembali ke nol. Mode santai: tanpa batas waktu dan papan boleh dilewati.',
@@ -360,6 +361,26 @@ export const GAMES = {
       { k: 'tingkat', label: 'Tingkat', def: 'mudah', options: [['mudah', 'Mudah'], ['sedang', 'Sedang'], ['sulit', 'Sulit']] },
       { k: 'waktu', label: 'Mode', def: 'waktu', options: [['waktu', 'Pakai waktu'], ['santai', 'Santai, tanpa waktu']] },
       { k: 'main', label: 'Papan', def: 'tur', options: [['tur', 'Lanjut sampai papan terakhir'], ['satu', 'Satu papan saja']] },
+    ],
+  },
+  biliar: {
+    name: 'Biliar 3D', icon: biliarIcon, min: 2, max: 8, color: 'from-emerald-600 via-green-500 to-amber-300', bots: true,
+    cat: 'papan', tag: 'Meja biliar sungguhan: Bola 8, Bola 9, atau Bola 15.',
+    desc: 'Biliar 3D untuk 2 sampai 8 pemain, sendiri-sendiri atau beregu. Bidik dari belakang stik, atur tenaga dan efek bola putih, lalu lihat bolanya memantul dan jatuh ke lubang. Kurang orang? Isi dengan bot.',
+    how: [
+      'Saat giliranmu, geser meja untuk membidik. Lingkaran putih menunjukkan di mana bola putih akan berhenti menyentuh, garis kuning arah bola sasaran. Tombol panah menggeser halus. Tombol "Dari atas" mengganti kamera.',
+      'Tarik tuas tenaga ke bawah lalu lepas untuk memukul (keyboard: tahan Spasi, lepas). Lingkaran "Efek" mengatur titik pukul: bawah = mundur setelah kena, atas = terus maju, kiri dan kanan = mengubah pantulan di karet.',
+      'Memasukkan bola yang sah berarti memukul lagi. Kalau tidak, giliran pindah.',
+      'Bola 8: dua pihak. Lebih dari 2 pemain otomatis jadi dua regu yang memukul bergantian. Bola sah pertama setelah pecah menentukan kelompokmu: polos (1-7) atau belang (9-15). Habiskan kelompokmu, lalu masukkan bola 8. Bola 8 masuk terlalu cepat, atau bersama pelanggaran, berarti kalah.',
+      'Bola 9: sendiri-sendiri. Bola bernomor terendah harus disentuh lebih dulu, tapi bola mana pun yang masuk tetap sah. Siapa pun yang memasukkan bola 9 dengan sah langsung menang.',
+      'Bola 15: sentuh bola terendah lebih dulu; tiap bola bernilai sebesar angkanya. Ronde selesai saat poin teratas tidak bisa dikejar lagi.',
+      'Pelanggaran: bola putih masuk, tidak menyentuh bola, menyentuh bola yang salah lebih dulu, tidak ada bola yang mengenai karet setelah sentuhan, atau waktu habis. Pemain berikutnya mendapat bola di tangan: seret bola putih ke tempat yang diinginkan.',
+    ],
+    settings: [
+      { k: 'mode', label: 'Permainan', def: '8', options: [['8', 'Bola 8 (dua pihak)'], ['9', 'Bola 9 (sendiri-sendiri)'], ['15', 'Bola 15 (poin)']] },
+      { k: 'menang', label: 'Menang ronde', def: '1', options: [['1', '1 ronde'], ['2', '2 ronde'], ['3', '3 ronde'], ['5', '5 ronde']] },
+      { k: 'bantuan', label: 'Garis bantu', def: 'penuh', options: [['penuh', 'Panjang'], ['pendek', 'Pendek'], ['mati', 'Mati']] },
+      { k: 'waktu', label: 'Waktu per pukulan', def: 45, min: 15, max: 120, unit: 'dtk' },
     ],
   },
   mahyong: {
