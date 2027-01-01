@@ -878,6 +878,7 @@ if (/127\.0\.0\.1|localhost/.test(BASE)) {
 }
 
 // ---------- kick ----------
+await D.until((c) => c.st, 'D menerima status')
 A.send({ t: 'kick', id: D.st.me })
 await D.until((c) => c.kicked, 'D dikeluarkan')
 const D2 = client(code, 'Dodi', D.token)

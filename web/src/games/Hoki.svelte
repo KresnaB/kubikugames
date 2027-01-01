@@ -31,7 +31,7 @@
       try {
         const m = await import('./hokiEngine.js')
         if (gone) return
-        engine = new m.HokiEngine(canvasEl, { sfx: hsfx, avatar: avatarOf, kirim: (n, p) => act({ a: 'g', n, p }) })
+        engine = new m.HokiEngine(canvasEl, { sfx: hsfx, avatar: avatarOf, kirim: (n, p, k) => act(k ? { a: 'g', n, p, k } : { a: 'g', n, p }), getar: (ms) => navigator.userActivation?.hasBeenActive && navigator.vibrate?.(ms) })
         await engine.init()
         if (gone) return engine?.dispose()
         if (import.meta.env.DEV || navigator.webdriver) window.__hoki = engine // untuk skrip uji
@@ -52,10 +52,10 @@
   const umumkan = (teks, warna) => (kabar = { teks, warna, n: ++nk })
   onDestroy(onEv((e) => {
     if (e.k === 'h') { if ((e.l ?? 0) !== tahan) tahan = e.l ?? 0; if (siap3d) engine?.snap(e) }
-    else if (e.k === 'gol') { tahan = 0; engine?.gol(e); hsfx(e.sisi === sisiku ? 'gol' : 'bobol') }
+    else if (e.k === 'gol') { tahan = 0; const bunyi = () => hsfx(e.sisi === sisiku ? 'gol' : 'bobol'); if (siap3d) engine?.gol(e, bunyi); else bunyi() }
     else if (e.k === 'ambil') { engine?.ambil(e); hsfx('ambil'); umumkan(`${avatarOf(e.oleh)} ${BENDA[e.jenis]}`, WARNA[e.sisi]) }
     else if (e.k === 'tameng') { engine?.tameng(e); hsfx('tameng'); umumkan('Ditahan tameng!', WARNA[e.sisi]) }
-    else if (e.k === 'lama') { tahan = 0; engine?.pindah(); hsfx('bobol'); umumkan('Terlalu lama, keping pindah', WARNA[1 - e.sisi]) }
+    else if (e.k === 'lama') { tahan = 0; hsfx('lama'); umumkan('Terlalu lama, keping ditiup ke seberang', WARNA[1 - e.sisi]) }
     else if (e.k === 'emas') { hsfx('emas'); umumkan('Waktu habis, skor seri: gol berikutnya menang!', '#ffd23d') }
   }))
   $effect(() => { if (tahan && turun) untrack(() => hsfx('lama')) })
@@ -73,13 +73,18 @@
   $effect(() => { const h = hitung, f = v.phase; untrack(() => { if (h && h !== dulu) hsfx('hitung'); else if (dulu && f === 'main') hsfx('mulai'); dulu = h }) })
 
   // ---------- masukan ----------
-  function gerak(e) {
-    if (e.pointerType === 'mouse' || e.buttons || e.type === 'pointerdown') engine?.tunjuk(e.clientX, e.clientY, e.pointerType === 'touch')
-  }
+  // tetikus dibaca di seluruh jendela browser: pemukul tetap mengikuti walau kursor keluar dari meja
   let jari = null
-  function tekan(e) { if (e.pointerType !== 'mouse') { if (jari !== null) return; jari = e.pointerId } canvasEl.setPointerCapture?.(e.pointerId); gerak(e) }
+  function tekan(e) {
+    if (e.pointerType === 'mouse') return engine?.tunjuk(e.clientX, e.clientY)
+    if (jari !== null) return
+    jari = e.pointerId; canvasEl.setPointerCapture?.(e.pointerId); engine?.sentuh(e.clientX, e.clientY, true)
+  }
   const lepas = (e) => { if (e.pointerId === jari) jari = null }
-  const geser = (e) => { if (e.pointerType === 'mouse' || e.pointerId === jari) gerak(e) }
+  function geser(e) {
+    if (e.pointerType === 'mouse') { if (turun && !document.querySelector('[role="dialog"],dialog[open]')) engine?.tunjuk(e.clientX, e.clientY) }
+    else if (e.pointerId === jari) engine?.sentuh(e.clientX, e.clientY)
+  }
   const tombol = new Set(), ARAH = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0], arrowup: [0, -1], arrowleft: [-1, 0], arrowdown: [0, 1], arrowright: [1, 0] }
   function aturKunci(pelan) { if (!engine) return; let x = 0, z = 0; for (const k of tombol) { x += ARAH[k][0]; z += ARAH[k][1] } engine.kunci = { x: Math.sign(x), z: Math.sign(z), pelan } }
   function onKey(e) {
@@ -100,7 +105,7 @@
   let hasil = $derived(v.phase === 'over' ? [v.juara, 1 - v.juara].map((s) => ({ s, ps: v.players.filter((p) => p.sisi === s).sort((a, b) => b.gol - a.gol || b.jaga - a.jaga) })) : [])
 </script>
 
-<svelte:window onkeydown={onKey} onkeyup={onKeyUp} onblur={lupakan} />
+<svelte:window onpointermove={geser} onkeydown={onKey} onkeyup={onKeyUp} onblur={lupakan} />
 
 {#snippet pihak(s, kanan, fx)}
   <div class="pihak" class:kanan style="--w:{WARNA[s]}">
@@ -114,7 +119,7 @@
 
 <div class="flex flex-col gap-3">
   <div bind:this={stageEl} data-theme="dark" class="stage jendela text-white select-none {full ? 'penuh' : ''}">
-    <canvas bind:this={canvasEl} class="block size-full" class:bidik={turun && v.phase !== 'over'} onpointerdown={tekan} onpointermove={geser} onpointerup={lepas} onpointercancel={lepas}
+    <canvas bind:this={canvasEl} class="block size-full" class:bidik={turun && v.phase !== 'over'} onpointerdown={tekan} onpointerup={lepas} onpointercancel={lepas}
       aria-label="Meja air hockey. Gerakkan tetikus atau jari untuk menggerakkan pemukul, atau pakai tombol W A S D dan panah."></canvas>
 
     {#if !siap3d}
@@ -171,7 +176,7 @@
   </div>
 
   <p class="px-1 text-xs text-muted">
-    <span class="hidden pointer-coarse:inline">Geser jari di meja: pemukulmu mengikuti sedikit di depan jari.</span>
+    <span class="hidden pointer-coarse:inline">Sentuh di mana saja lalu geser: pemukulmu ikut bergerak, sedikit di depan jari.</span>
     <span class="pointer-coarse:hidden"><b>Gerakkan tetikus</b> untuk memukul, atau <b>W A S D</b> / panah (<b>Shift</b> pelan) · <b>F</b> layar penuh</span>
   </p>
   <Rules><ul class="flex list-disc flex-col gap-1.5 pl-5">{#each GAMES.hoki.how as h (h)}<li>{h}</li>{/each}</ul></Rules>
@@ -186,7 +191,7 @@
   .efek { border-radius: 0.5rem; background: #1f6b46; padding: 0 0.4rem; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
   .efek.buruk { background: #a3321f; }
   .skor { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; border-radius: 1rem; background: rgb(14 14 34 / 0.88); padding: 0.35rem 0.9rem 0.3rem; }
-  @container (max-height: 480px) and (orientation: landscape) { .skor { position: absolute; top: 3.4rem; left: 0.75rem; } } /* HP mendatar: jangan menutupi gawang lawan */
+  @container (orientation: landscape) { .skor { position: absolute; top: 3.6rem; left: 0.75rem; } } /* jendela lebar: di samping, supaya mejanya bisa lebih besar */
   .angka { min-width: 1.1ch; text-align: center; animation: angka 0.5s cubic-bezier(0.2, 1.6, 0.5, 1); }
   .chip { display: inline-flex; max-width: 100%; align-items: center; gap: 0.4rem; border-radius: 0.8rem; border: 2px solid transparent; background: rgb(14 14 34 / 0.86); padding: 0.28rem 0.75rem; font-size: 0.82rem; font-weight: 700; }
   .chip.awas { background: #b3261e; font-size: 1rem; }

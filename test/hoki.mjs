@@ -7,7 +7,7 @@ let n = 0, maks = 0
 baku.forEach((titik, b) => {
   const ks = [{ x: sin(b * 1.7) * 3, z: cos(b * 2.3) * 2, vx: cos(b * 0.9) * 18, vz: sin(b * 1.3) * 22 }]
   if (b % 4 === 3) ks.push({ x: 0.5, z: -1, vx: 5, vz: -9 })
-  const ps = [pemukul(0, 6, RM, 0), pemukul(0, -6, 1.2, 1)], g = { lebar: [GAWANG, b % 2 ? GAWANG_LEBAR : GAWANG], tameng: [b % 3 === 0, false] }
+  const ps = [pemukul(0, 6, RM, 0), pemukul(0, -6, 1.2, 1)], g = { lebar: [GAWANG, b % 2 ? GAWANG_LEBAR : GAWANG], tameng: [b % 3 === 0, false], tiup: b === 5 ? 0 : null }
   for (let t = 0; t < 40; t++) {
     tuju(ps[0], sin(t * 0.13 + b) * 3.5, 4.5 + cos(t * 0.17 + b) * 4)
     tuju(ps[1], sin(t * 0.11 - b) * 3.5, -4.5 + cos(t * 0.19 + b) * 4)

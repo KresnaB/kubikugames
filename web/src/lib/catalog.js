@@ -372,7 +372,7 @@ export const GAMES = {
       'Gerakkan tetikus atau geser jari di meja: pemukulmu mengikutinya. Bisa juga dengan W A S D atau tombol panah. Gawangmu selalu di sisi bawah, dan pemukul tidak bisa melewati garis tengah.',
       'Makin cepat pemukulmu bergerak saat menyentuh keping, makin keras pukulannya. Keping memantul di dinding, jadi tembakan miring sering lebih sulit ditahan.',
       'Pemain dibagi dua tim: Merah dan Biru. Yang pertama mencapai jumlah gol target menang. Kalau waktunya habis, skor tertinggi menang. Kalau seri, gol berikutnya yang menentukan.',
-      'Keping hanya boleh berada di satu sisi selama 7 detik. Lewat dari itu, keping diberikan ke lawan.',
+      'Keping hanya boleh berada di satu sisi selama 7 detik. Lewat dari itu, angin meja meniupnya ke seberang.',
       'Kejutan: arahkan keping ke lingkaran berlambang untuk mengambilnya. Dua keping sekaligus, pemukul besar, gawang lawan melebar, atau tameng yang menahan satu gol.',
       'Lebih dari 2 pemain: semua turun bersamaan, atau pilih bergiliran 1 lawan 1 atau 2 lawan 2 tiap reli. Kalau jumlah tim tidak sama, tim yang lebih sedikit mendapat pemukul lebih besar.',
     ],

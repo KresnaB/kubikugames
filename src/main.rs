@@ -63,7 +63,9 @@ async fn main() {
         .route("/ws/{code}", get(ws))
         .fallback(assets)
         .with_state(app);
-    let l = tokio::net::TcpListener::bind(&addr).await.expect("port sudah dipakai?");
+    // nodelay: tanpa ini pesan kecil yang rapat (letak keping, bola, kart) ditahan TCP lalu datang bergerombol
+    use axum::serve::ListenerExt;
+    let l = tokio::net::TcpListener::bind(&addr).await.expect("port sudah dipakai?").tap_io(|s| { let _ = s.set_nodelay(true); });
     println!("Kubiku Games jalan di http://{addr}");
     axum::serve(l, r).with_graceful_shutdown(async { tokio::signal::ctrl_c().await.ok(); }).await.unwrap();
 }
@@ -194,15 +196,15 @@ async fn conn(sock: WebSocket, a: Arc<App>, code: String, token: String, name: S
         }
         let _ = sink.close().await;
     });
-    // token bucket: 40 pesan/dtk, burst 80 (coretan kanvas cukup rapat)
-    let (mut tokens, mut last) = (80.0f64, Instant::now());
+    // token bucket: 75 pesan/dtk, burst 150 (Air Hockey mengirim gerak 60 kali per detik)
+    let (mut tokens, mut last) = (150.0f64, Instant::now());
     // tidak ada pesan apa pun (termasuk pong & ping klien tiap 15 dtk) selama 60 dtk = koneksi mati diam-diam (HP tidur,
     // ganti jaringan): tutup supaya pemain tidak tampil online terus dan kursinya mulai dihitung mundur
     while let Ok(Some(Ok(m))) = tokio::time::timeout(Duration::from_secs(60), stream.next()).await {
         if writer.is_finished() { break; }
         let Message::Text(t) = m else { if matches!(m, Message::Close(_)) { break } else { continue } };
         let now = Instant::now();
-        tokens = (tokens + now.duration_since(last).as_secs_f64() * 40.0).min(80.0);
+        tokens = (tokens + now.duration_since(last).as_secs_f64() * 75.0).min(150.0);
         last = now;
         if tokens < 1.0 { continue; }
         tokens -= 1.0;

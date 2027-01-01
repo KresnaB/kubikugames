@@ -23,7 +23,7 @@ struct Benda { id: u32, jenis: usize, x: f32, z: f32, umur: f32 }
 struct Pem {
     id: u32, nama: String, sisi: usize, bot: bool, on: bool,
     m: Pemukul,
-    antre: VecDeque<(u64, f32, f32)>, ack: u64,
+    antre: VecDeque<(u64, f32, f32)>, ack: u64, klaim: u64, aku: VecDeque<Vec<f64>>, sela: usize, lihat: u32, // antrean terpendek belakangan ini, dan lamanya diamati
     gol: u32, jaga: u32,
     // pikiran bot
     salah: (f32, f32), sasar: f32, pikir: f32,
@@ -41,8 +41,8 @@ pub struct Hoki {
     skor: [u32; 2], target: u32,
     jam: f32, berjam: bool, emas: bool,
     efek: [Efek; 2], kejutan: bool, benda: Option<Benda>, muncul: f32, ent: u32,
-    lama: f32, level: u8,
-    no: u32, n: u64, pesan: Value,
+    lama: f32, tiup: Option<usize>, level: u8,
+    no: u32, n: u64, seg: u32, pesan: Value,
     kena: Vec<Value>,
     berikut: Option<Instant>,
 }
@@ -55,13 +55,13 @@ impl Hoki {
         let mut h = Hoki {
             ps: ps.iter().enumerate().map(|(i, p)| Pem {
                 id: p.id, nama: p.name.clone(), sisi: i % 2, bot: bots.contains(&(p.id as u64)), on: true, m: Pemukul::baru(0.0, arah(i % 2) * (L - 2.5), RM, i % 2),
-                antre: VecDeque::new(), ack: 0, gol: 0, jaga: 0, salah: (0.0, 0.0), sasar: 0.0, pikir: 0.0,
+                antre: VecDeque::new(), ack: 0, klaim: 0, aku: VecDeque::new(), sela: usize::MAX, lihat: 0, gol: 0, jaga: 0, salah: (0.0, 0.0), sasar: 0.0, pikir: 0.0,
             }).collect(),
             aktif: vec![], giliran: [0; 2],
             serentak: match pilih("serentak").as_str() { "1" => 1, "2" => 2, _ => 4 },
             ks: vec![], akhir: vec![], ph: Ph::Hitung, sisa: HITUNG, skor: [0; 2], target: num(s, "target", 7, 1, 15) as u32,
             jam: menit as f32 * 60.0, berjam: menit > 0, emas: false,
-            efek: Default::default(), kejutan: pilih("kejutan") != "0", benda: None, muncul: 8.0, ent: 1, lama: 0.0,
+            efek: Default::default(), kejutan: pilih("kejutan") != "0", benda: None, muncul: 8.0, ent: 1, lama: 0.0, tiup: None, seg: 0,
             level: s["bot_level"].as_u64().unwrap_or(2).clamp(1, 3) as u8,
             no: 1, n: 0, pesan: Value::Null, kena: vec![], berikut: Some(Instant::now() + Duration::from_micros(TICK_US)),
         };
@@ -97,16 +97,18 @@ impl Hoki {
     }
     fn ukur(&mut self) {
         let r = [self.radius(0), self.radius(1)];
-        for p in &mut self.ps { p.m.r = r[p.sisi]; }
+        for p in &mut self.ps { p.m.rt = r[p.sisi]; } // ukurannya berubah perlahan di `fisika::tick`
     }
     fn gawang(&self) -> Gawang {
-        Gawang { lebar: [0, 1].map(|s| if self.efek[s].lebar > 0.0 { f::GAWANG_LEBAR } else { f::GAWANG }), tameng: [0, 1].map(|s| self.efek[s].tameng > 0.0) }
+        Gawang { lebar: [0, 1].map(|s| if self.efek[s].lebar > 0.0 { f::GAWANG_LEBAR } else { f::GAWANG }), tameng: [0, 1].map(|s| self.efek[s].tameng > 0.0), tiup: self.tiup }
     }
     /// keping diletakkan diam di sisi `s`
     fn beri(&mut self, s: usize) {
         self.ks = vec![Keping { x: 0.0, z: arah(s) * MULAI, ..Default::default() }];
         self.akhir = vec![None];
         self.lama = 0.0;
+        self.tiup = None;
+        self.seg += 1; // keping baru: klien tidak menyambungnya dengan letak yang lama
     }
 
     fn gol(&mut self, kebobolan: usize, k: usize, e: &mut Evs) {
@@ -151,8 +153,13 @@ impl Hoki {
         for &i in &self.aktif.clone() {
             if self.ps[i].bot || !self.ps[i].on { self.pikir(i, dt); continue; }
             let p = &mut self.ps[i];
-            // kiriman menumpuk karena jaringan tersendat: dikejar, paling lambat 5 sampel di belakang
-            while p.antre.len() > 5 { p.ack = p.antre.pop_front().unwrap().0; }
+            // antrean kecil meredam kiriman yang datang tidak teratur. Kalau selama 2,5 detik selalu bersisa, satu sampel dilewati supaya tidak makin tertinggal;
+            // menumpuk banyak (jaringan baru saja macet): dikejar dua sampel per tick, bukan dibuang sekaligus
+            p.sela = p.sela.min(p.antre.len()); p.lihat += 1;
+            let mut lompat = p.antre.len() > 10;
+            if p.lihat >= 150 { lompat |= p.sela >= 3; p.sela = usize::MAX; p.lihat = 0; }
+            while p.antre.len() > 24 { p.antre.pop_front(); }
+            if lompat { p.antre.pop_front(); }
             match p.antre.pop_front() { Some((n, x, z)) => { p.ack = n; p.m.tuju(x, z); } None => f::diam(&mut p.m) }
         }
         let mut ms: Vec<Pemukul> = self.aktif.iter().map(|&i| self.ps[i].m).collect();
@@ -163,6 +170,7 @@ impl Hoki {
         f::tick(if self.ph == Ph::Main { &mut self.ks } else { &mut kosong }, &mut ms, &g, &mut kena);
         for (k, &i) in self.aktif.iter().enumerate() { self.ps[i].m = ms[k]; }
         if self.ph != Ph::Main {
+            for p in &mut self.ps { if let Some(k) = p.aku.drain(..).last() { p.klaim = p.klaim.max(k[7] as u64); } }
             self.sisa -= dt;
             if self.sisa > 0.0 { return false; }
             if self.ph == Ph::Gol { self.turunkan(); self.no += 1; }
@@ -183,6 +191,9 @@ impl Hoki {
                 Kena::Gol(s) => { self.gol(s, k, e); return true; }
                 Kena::Dinding(_) => {}
             }
+        }
+        for i in 0..self.ps.len() {
+            while self.ps[i].aku.front().is_some_and(|k| k[1] as i64 <= self.n as i64) { let k = self.ps[i].aku.pop_front().unwrap(); self.klaim(i, &k); }
         }
         // benda kejutan
         if let Some(b) = &mut self.benda {
@@ -205,11 +216,15 @@ impl Hoki {
             for w in [&mut x.lebar, &mut x.besar, &mut x.tameng] { if *w > 0.0 { *w -= dt; if *w <= 0.0 { *w = 0.0; ubah = true; } } }
         }
         if ubah { self.ukur(); }
-        // keping tidak boleh ditahan: setelah 7 detik di satu sisi, diberikan ke pihak lain
+        // keping tidak boleh ditahan: setelah 7 detik di satu sisi, angin meja meniupnya ke pihak lain
+        if let Some(s) = self.tiup {
+            if self.ks.len() != 1 { self.tiup = None; }
+            else if self.ks[0].z * arah(s) < -1.6 { self.tiup = None; self.lama = 0.0; self.ks[0].vx *= 0.5; self.ks[0].vz *= 0.45; self.akhir[0] = None; }
+        } else
         if self.ks.len() == 1 {
             let (a, b) = (sebelum[0].z, self.ks[0].z);
             self.lama = if a * b <= 0.0 { 0.0 } else { self.lama + dt };
-            if self.lama > LAMA { let s = if b > 0.0 { 1 } else { 0 }; self.beri(s); bc(e, "lama", json!({"sisi": 1 - s})); ubah = true; }
+            if self.lama > LAMA { let s = if b > 0.0 { 0 } else { 1 }; self.tiup = Some(s); self.lama = 0.0; bc(e, "lama", json!({"sisi": s})); }
         } else { self.lama = 0.0; }
         if self.berjam && !self.emas {
             self.jam -= dt;
@@ -270,10 +285,32 @@ impl Hoki {
         p.m.tuju((x + dx * u) * a, (z + dz * u) * a);
     }
 
+    /// Pukulan yang terjadi di layar pemain diakui persis seperti yang ia lihat, tepat pada tick-nya. Kalau kabarnya terlambat (jaringan macet) sehingga
+    /// di server keping sudah lewat, keping dihitung ulang dari saat dipukul.
+    /// k = [nomor keping, tick, seg, x, z, vx, vz, nomor klaim]; keadaan keping sesaat setelah dipukul. Yang tidak masuk akal diabaikan.
+    fn klaim(&mut self, i: usize, k: &[f64]) {
+        let &[ke, tick, seg, x, z, vx, vz, no] = k else { return };
+        self.ps[i].klaim = self.ps[i].klaim.max(no as u64);
+        let (ke, telat, s) = (ke as usize, self.n as i64 - tick as i64, self.ps[i].sisi);
+        let b = Keping { x: x as f32, z: z as f32, vx: vx as f32, vz: vz as f32 };
+        if self.ph != Ph::Main || seg as u32 != self.seg || ke >= self.ks.len() || !(0..=30).contains(&telat) { return; }
+        let wajar = b.x.abs() <= W - R + 0.05 && (-0.6..=L - R + 0.05).contains(&(b.z * arah(s))) && b.vx.hypot(b.vz) <= f::MAKS + 0.1;
+        let jarak = (b.x - self.ks[ke].x).hypot(b.z - self.ks[ke].z);
+        if !wajar || jarak > 1.5 + telat as f32 * f::TICK * f::MAKS * 2.0 { return; }
+        let (g, mut ks) = (self.gawang(), [b]);
+        for _ in 0..telat { f::tick(&mut ks, &mut [], &g, &mut vec![]); }
+        self.ks[ke] = ks[0];
+        self.ps[i].m.lewat = 10; // gerakannya yang menyusul tidak memukul dua kali; pukulan berikutnya datang sebagai klaim baru
+        if self.akhir[ke] != Some(i) { self.kena.push(json!([self.ps[i].id, r3(b.x), r3(b.z), b.vx.hypot(b.vz).round()])); }
+        self.akhir[ke] = Some(i);
+        if b.z * arah(s) * (ks[0].z * arah(s)) <= 0.0 { self.lama = 0.0; }
+    }
+
     fn jepret(&mut self, e: &mut Evs) {
-        let m: Vec<Value> = self.aktif.iter().map(|&i| { let p = &self.ps[i]; json!([p.id, r3(p.m.x), r3(p.m.z), p.ack]) }).collect();
-        let mut v = json!({"n": self.n, "p": self.ks.iter().map(|k| json!([r3(k.x), r3(k.z), r3(k.vx), r3(k.vz)])).collect::<Vec<_>>(), "m": m});
+        let m: Vec<Value> = self.aktif.iter().map(|&i| { let p = &self.ps[i]; json!([p.id, r3(p.m.x), r3(p.m.z), p.ack, r3(p.m.vx), r3(p.m.vz), p.klaim]) }).collect();
+        let mut v = json!({"n": self.n, "s": self.seg, "f": (self.ph == Ph::Main) as u8, "p": self.ks.iter().map(|k| json!([r3(k.x), r3(k.z), r3(k.vx), r3(k.vz)])).collect::<Vec<_>>(), "m": m});
         if !self.kena.is_empty() { v["h"] = json!(std::mem::take(&mut self.kena)); }
+        if let Some(s) = self.tiup { v["b"] = json!(s); }
         if self.lama > 3.5 { v["l"] = json!((LAMA - self.lama).ceil()); }
         bc(e, "h", v);
     }
@@ -289,6 +326,7 @@ impl Game for Hoki {
         let n = a["n"].as_u64().unwrap_or(0);
         let v: Vec<f32> = a["p"].as_array().into_iter().flatten().take(16).filter_map(|x| x.as_f64().map(|x| x.clamp(-20.0, 20.0) as f32)).collect();
         for (k, c) in v.chunks_exact(2).enumerate() { self.ps[i].antre.push_back((n.saturating_add(k as u64), c[0], c[1])); }
+        if let Some(k) = a["k"].as_array() { let k: Vec<f64> = k.iter().take(8).filter_map(Value::as_f64).collect(); if k.len() == 8 && self.ps[i].aku.len() < 40 { self.ps[i].aku.push_back(k); } }
         false
     }
     fn tick(&mut self, e: &mut Evs) { self.on_tick(e); }
@@ -302,7 +340,7 @@ impl Game for Hoki {
             ubah |= self.satu(e);
             jadwal += Duration::from_micros(TICK_US);
             if self.ph == Ph::Usai { self.berikut = None; return true; }
-            if self.n % 2 == 0 { self.jepret(e); }
+            self.jepret(e);
             if jadwal > kini { break; }
         }
         if jadwal < kini { jadwal = kini + Duration::from_micros(TICK_US); }
@@ -410,9 +448,23 @@ mod t {
         assert!((h.ps[0].m.z - h.ps[0].m.r).abs() < 0.01);
         h.action(id, true, &json!({"a": "g", "n": 99, "p": ["x", null, 3]}), &mut vec![]);
         h.action(99, false, &json!({"a": "g", "n": 1, "p": [0, 0]}), &mut vec![]);
-        // kiriman menumpuk tidak membuat pemukul tertinggal
+        // kiriman menumpuk dikejar, tidak membuat pemukul tertinggal
         for k in 0..20 { h.action(id, true, &json!({"a": "g", "n": 200 + 2 * k, "p": [0.0, 5.0, 0.0, 5.0]}), &mut vec![]); }
-        h.satu(&mut vec![]); assert!(h.ps[0].antre.len() <= 5);
+        for _ in 0..30 { h.satu(&mut vec![]); } assert!(h.ps[0].antre.len() <= 2, "{}", h.ps[0].antre.len());
+    }
+    /// pukulan yang terlambat sampai diakui; yang mengada-ada tidak
+    #[test]
+    fn klaim_pukulan() {
+        let siap = || { let mut h = buat(2, json!({"kejutan": "0"})); h.ph = Ph::Main; h.ks = vec![Keping { x: 3.0, z: 6.0, vx: 0.0, vz: 2.0 }]; h.n = 1000; h };
+        let kirim = |h: &mut Hoki, k: Value| { let id = h.ps[0].id; h.action(id, true, &json!({"a": "g", "n": 1, "p": [], "k": k}), &mut vec![]); h.satu(&mut vec![]); };
+        let mut h = siap(); let s = h.seg;
+        kirim(&mut h, json!([0, 990, s, 0.5, 4.0, 2.0, -18.0, 7]));
+        assert!(h.ks[0].vz < -15.0 && (h.ks[0].z - 0.7).abs() < 0.3 && h.akhir[0] == Some(0) && h.ps[0].klaim == 7, "{:?}", h.ks[0]);
+        // terlalu lama, belum terjadi, keping lama, di sisi lawan, terlalu cepat, terlalu jauh, bukan angka
+        for k in [json!([0, 900, s, 0.5, 4.0, 2.0, -18.0, 8]), json!([0, 1009, s, 0.5, 4.0, 2.0, -18.0, 8]), json!([0, 990, s + 1, 0.5, 4.0, 2.0, -18.0, 8]), json!([0, 990, s, 0.5, -4.0, 2.0, -18.0, 8]),
+            json!([0, 990, s, 0.5, 4.0, 2.0, -80.0, 8]), json!([0, 1001, s, 0.0, 1.0, 2.0, -18.0, 8]), json!([3, 990, s, 0.5, 4.0, 2.0, -18.0, 8]), json!(["x", null]), json!([-1, -1, -1, 0, 0, 0, 0, -1])] {
+            let mut h = siap(); kirim(&mut h, k.clone()); assert!(h.ks[0].vz > 1.5 && h.ks[0].z > 6.0, "{k}");
+        }
     }
     #[test]
     fn waktu_habis_dan_gol_emas() {
@@ -429,14 +481,14 @@ mod t {
     fn kejutan_bekerja() {
         for j in 0..4 {
             let mut h = buat(2, json!({}));
-            h.ph = Ph::Main; h.akhir = vec![Some(0)];
+            h.ph = Ph::Main; h.akhir = vec![Some(0)]; h.muncul = 99.0; // tanpa kejutan acak yang ikut terambil
             let mut e = vec![];
             h.ambil(Benda { id: 1, jenis: j, x: 0.0, z: 0.0, umur: 1.0 }, 0, &mut e);
             assert_eq!(e[0].msg["k"], "ambil");
             match JENIS[j].0 {
                 Jenis::Ganda => assert_eq!(h.ks.len(), 2),
                 Jenis::Lebar => assert!(h.gawang().lebar[1] > 2.0 && h.gawang().lebar[0] < 2.0),
-                Jenis::Besar => assert!(h.ps[0].m.r > 1.2 && h.ps[1].m.r < 1.0),
+                Jenis::Besar => assert!(h.ps[0].m.rt > 1.2 && h.ps[1].m.r < 1.0),
                 Jenis::Tameng => assert!(h.gawang().tameng[0]),
             }
             main(&mut h, 13.0);
@@ -447,7 +499,10 @@ mod t {
     fn keping_tidak_boleh_ditahan() {
         let mut h = buat(2, json!({"kejutan": "0"}));
         h.ph = Ph::Main; h.beri(0);
-        assert!(main(&mut h, 7.2).contains(&"lama".to_string()));
-        assert!(h.ks[0].z < 0.0);
+        // ditiup ke seberang melewati pemukul yang menghalangi, tanpa meloncat
+        h.ps[0].m = Pemukul::baru(0.0, 1.2, RM, 0);
+        let (mut e, mut z) = (vec![], h.ks[0].z);
+        for _ in 0..(10 * 60) { h.satu(&mut e); assert!((h.ks[0].z - z).abs() < 0.3, "{z} -> {}", h.ks[0].z); z = h.ks[0].z; }
+        assert!(e.iter().any(|x| x.msg["k"] == "lama") && h.ks[0].z < -1.5 && h.ks[0].vz.abs() < 5.0 && h.tiup.is_none(), "{:?}", h.ks[0]);
     }
 }

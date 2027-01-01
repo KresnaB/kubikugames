@@ -10,21 +10,24 @@ pub const SUDUT: f32 = 1.4;
 pub const GAWANG: f32 = 1.9; // setengah lebar
 pub const GAWANG_LEBAR: f32 = 2.9;
 pub const TICK: f32 = 1.0 / 60.0; // satu sampel pemukul
-pub const SUB: usize = 2;
-pub const MAKS: f32 = 32.0;
+pub const SUB: usize = 4;
+pub const MAKS: f32 = 25.0;
 pub const MAKS_PEMUKUL: f32 = 55.0;
-const LICIN: f32 = 0.2; // laju yang hilang per detik
+const LICIN: f32 = 0.22; // laju yang hilang per detik
 const PANTUL: f32 = 0.92;
-const PANTUL_PEMUKUL: f32 = 0.85;
+const PANTUL_PEMUKUL: f32 = 0.72;
+const LUNAK: f32 = 13.0; // di atas laju ini pukulan makin keras hanya menambah sedikit: tetap bisa diikuti mata
+const ANGIN: f32 = 9.0; // laju keping yang ditiup ke seberang
+const TUMBUH: f32 = 0.03; // pemukul membesar / mengecil per tick
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Keping { pub x: f32, pub z: f32, pub vx: f32, pub vz: f32 }
 
 #[derive(Clone, Copy, Debug)]
-pub struct Pemukul { pub x: f32, pub z: f32, pub vx: f32, pub vz: f32, pub r: f32, pub sisi: usize, dx: f32, dz: f32 }
+pub struct Pemukul { pub x: f32, pub z: f32, pub vx: f32, pub vz: f32, pub r: f32, pub rt: f32, pub sisi: usize, pub lewat: u8, dx: f32, dz: f32 } // lewat: sekian tick lagi tidak menyentuh keping
 
 #[derive(Clone, Copy, Debug)]
-pub struct Gawang { pub lebar: [f32; 2], pub tameng: [bool; 2] }
+pub struct Gawang { pub lebar: [f32; 2], pub tameng: [bool; 2], pub tiup: Option<usize> }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Kena { Pemukul(usize, f32), Dinding(f32), Tameng(usize), Gol(usize) }
@@ -32,7 +35,7 @@ pub enum Kena { Pemukul(usize, f32), Dinding(f32), Tameng(usize), Gol(usize) }
 pub fn arah(sisi: usize) -> f32 { if sisi == 0 { 1.0 } else { -1.0 } }
 
 impl Pemukul {
-    pub fn baru(x: f32, z: f32, r: f32, sisi: usize) -> Self { Pemukul { x, z, vx: 0.0, vz: 0.0, r, sisi, dx: 0.0, dz: 0.0 } }
+    pub fn baru(x: f32, z: f32, r: f32, sisi: usize) -> Self { Pemukul { x, z, vx: 0.0, vz: 0.0, r, rt: r, sisi, lewat: 0, dx: 0.0, dz: 0.0 } }
     /// batas gerak: setengah meja sendiri
     pub fn batasi(x: f32, z: f32, r: f32, sisi: usize) -> (f32, f32) {
         let s = arah(sisi);
@@ -59,12 +62,13 @@ fn pantul(k: &mut Keping, nx: f32, nz: f32, e: f32) -> f32 {
 
 fn batas(k: &mut Keping) { let v = k.vx.hypot(k.vz); if v > MAKS { k.vx *= MAKS / v; k.vz *= MAKS / v; } }
 
-fn langkah(k: &mut Keping, ps: &[Pemukul], g: &Gawang, e: &mut Vec<Kena>) {
+fn langkah(k: &mut Keping, ps: &mut [Pemukul], g: &Gawang, e: &mut Vec<Kena>) {
     let dt = TICK / SUB as f32;
     let f = 1.0 - LICIN * dt;
     k.vx *= f; k.vz *= f;
     k.x += k.vx * dt; k.z += k.vz * dt;
     for (i, p) in ps.iter().enumerate() {
+        if g.tiup == Some(p.sisi) || p.lewat > 0 { continue; }
         let (dx, dz) = (k.x - p.x, k.z - p.z);
         let (d, rr) = (dx.hypot(dz), R + p.r);
         if d >= rr { continue; }
@@ -73,17 +77,19 @@ fn langkah(k: &mut Keping, ps: &[Pemukul], g: &Gawang, e: &mut Vec<Kena>) {
         k.vx -= p.vx; k.vz -= p.vz;
         let kuat = pantul(k, nx, nz, PANTUL_PEMUKUL);
         k.vx += p.vx; k.vz += p.vz;
+        let v = k.vx.hypot(k.vz);
+        if kuat > 0.0 && v > LUNAK { let f = (LUNAK + (v - LUNAK) * 0.4) / v; k.vx *= f; k.vz *= f; }
         if kuat > 0.3 { e.push(Kena::Pemukul(i, kuat)); }
     }
     dinding(k, g, e);
-    // terjepit di antara pemukul dan dinding: meleset ke samping
-    for p in ps {
+    // terjepit di antara pemukul dan dinding: pemukulnya yang tertahan, kepingnya diperas perlahan ke samping (tidak meloncat)
+    for p in ps.iter_mut() {
+        if g.tiup == Some(p.sisi) || p.lewat > 0 { continue; }
         let (dx, dz) = (k.x - p.x, k.z - p.z);
-        let lebih = R + p.r - dx.hypot(dz);
-        if lebih <= 0.02 { continue; }
-        if k.x.abs() > W - R - 0.05 { let s = if dz >= 0.0 { 1.0 } else { -1.0 }; k.z += s * lebih; k.vz += s * 1.5; }
-        else { let s = if dx >= 0.0 { 1.0 } else { -1.0 }; k.x += s * lebih; k.vx += s * 1.5; }
-        dinding(k, g, e);
+        let (d, rr) = (dx.hypot(dz), R + p.r);
+        if d >= rr - 0.001 || d < 1e-4 { continue; }
+        (p.x, p.z) = Pemukul::batasi(k.x - dx / d * rr, k.z - dz / d * rr, p.r, p.sisi);
+        if k.x.abs() > W - R - 0.05 { k.vz += if dz >= 0.0 { 0.7 } else { -0.7 }; } else { k.vx += if dx >= 0.0 { 0.7 } else { -0.7 }; }
     }
     batas(k);
 }
@@ -119,9 +125,14 @@ fn dinding(k: &mut Keping, g: &Gawang, e: &mut Vec<Kena>) {
     if kuat > 0.8 { e.push(Kena::Dinding(kuat)); }
 }
 
+/// angin meja mendorong keping yang terlalu lama di sisi `s` ke seberang, melewati pemukul di sisi itu
+fn angin(k: &mut Keping, s: usize) { k.vx *= 0.94; k.vz += (-arah(s) * ANGIN - k.vz) * 0.12; }
+
 /// satu tick (1/60 detik): pemukul bergerak ke sampelnya sambil keping meluncur
 pub fn tick(ks: &mut [Keping], ps: &mut [Pemukul], g: &Gawang, e: &mut Vec<(usize, Kena)>) {
     let mut kena = vec![];
+    for p in ps.iter_mut() { p.r += (p.rt - p.r).clamp(-TUMBUH, TUMBUH); }
+    if let Some(s) = g.tiup { for k in ks.iter_mut() { angin(k, s); } }
     for _ in 0..SUB {
         for p in ps.iter_mut() { p.x += p.dx / SUB as f32; p.z += p.dz / SUB as f32; }
         for (i, k) in ks.iter_mut().enumerate() {
@@ -139,7 +150,7 @@ pub fn tick(ks: &mut [Keping], ps: &mut [Pemukul], g: &Gawang, e: &mut Vec<(usiz
             }
         }
     }
-    for p in ps.iter_mut() { (p.dx, p.dz) = (0.0, 0.0); }
+    for p in ps.iter_mut() { (p.dx, p.dz) = (0.0, 0.0); p.lewat = p.lewat.saturating_sub(1); }
 }
 /// pemukul yang tidak mendapat sampel baru: berhenti di tempat
 pub fn diam(p: &mut Pemukul) { p.vx *= 0.35; p.vz *= 0.35; }
@@ -147,7 +158,7 @@ pub fn diam(p: &mut Pemukul) { p.vx *= 0.35; p.vz *= 0.35; }
 #[cfg(test)]
 mod t {
     use super::*;
-    const G: Gawang = Gawang { lebar: [GAWANG; 2], tameng: [false; 2] };
+    const G: Gawang = Gawang { lebar: [GAWANG; 2], tameng: [false; 2], tiup: None };
     fn main(k: Keping, n: usize, g: &Gawang) -> (Keping, Vec<Kena>) {
         let (mut ks, mut e) = ([k], vec![]);
         for _ in 0..n { tick(&mut ks, &mut [], g, &mut e); if e.iter().any(|x| matches!(x.1, Kena::Gol(_))) { break; } }
@@ -172,7 +183,7 @@ mod t {
             let mut a = fastrand::Rng::with_seed(benih);
             let mut ks = [Keping { x: a.f32() * 6.0 - 3.0, z: a.f32() * 10.0 - 5.0, vx: a.f32() * 40.0 - 20.0, vz: a.f32() * 40.0 - 20.0 }, Keping { x: 1.0, z: 0.0, vx: 3.0, vz: 9.0 }];
             let mut ps = [Pemukul::baru(0.0, 6.0, RM, 0), Pemukul::baru(0.0, -6.0, 1.25, 1)];
-            let g = Gawang { lebar: [GAWANG; 2], tameng: [true; 2] };
+            let g = Gawang { lebar: [GAWANG; 2], tameng: [true; 2], tiup: None };
             for _ in 0..1800 {
                 for (i, p) in ps.iter_mut().enumerate() { let k = ks[i]; p.tuju(k.x + a.f32() * 3.0 - 1.5, k.z + a.f32() * 3.0 - 1.5); }
                 tick(&mut ks, &mut ps, &g, &mut vec![]);
@@ -188,7 +199,7 @@ mod t {
     fn pukulan() {
         let (mut ks, mut ps, mut e) = ([Keping { x: 0.0, z: 3.0, ..Default::default() }], [Pemukul::baru(0.0, 6.0, RM, 0)], vec![]);
         for i in 0..30 { ps[0].tuju(0.0, 6.0 - i as f32 * 0.25); tick(&mut ks, &mut ps, &G, &mut e); }
-        assert!(e.iter().any(|x| matches!(x.1, Kena::Pemukul(0, _))) && ks[0].vz < -14.0, "{:?}", ks[0]);
+        assert!(e.iter().any(|x| matches!(x.1, Kena::Pemukul(0, _))) && ks[0].vz < -12.0, "{:?}", ks[0]);
     }
     /// lintasan baku untuk `test/hoki.mjs` (kesamaan dengan hokiFisika.js). Setelah mengubah fisika: `HOKI_TULIS=1 cargo test lintasan_baku`
     #[test]
@@ -199,7 +210,7 @@ mod t {
             let mut ks = vec![Keping { x: (c * 1.7).sin() * 3.0, z: (c * 2.3).cos() * 2.0, vx: (c * 0.9).cos() * 18.0, vz: (c * 1.3).sin() * 22.0 }];
             if b % 4 == 3 { ks.push(Keping { x: 0.5, z: -1.0, vx: 5.0, vz: -9.0 }); }
             let mut ps = [Pemukul::baru(0.0, 6.0, RM, 0), Pemukul::baru(0.0, -6.0, 1.2, 1)];
-            let g = Gawang { lebar: [GAWANG, if b % 2 == 0 { GAWANG } else { GAWANG_LEBAR }], tameng: [b % 3 == 0, false] };
+            let g = Gawang { lebar: [GAWANG, if b % 2 == 0 { GAWANG } else { GAWANG_LEBAR }], tameng: [b % 3 == 0, false], tiup: (b == 5).then_some(0) };
             let mut titik = vec![];
             for i in 0..40 {
                 let t = i as f32;

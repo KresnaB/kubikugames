@@ -1,11 +1,11 @@
 // Cermin `src/games/hoki_fisika.rs` (ubah keduanya bersamaan): klien menjalankannya untuk menebak keping sampai kabar server berikutnya tiba,
 // supaya pukulan terasa langsung. Server tetap yang menentukan. Kesamaannya diperiksa `test/hoki.mjs`.
-export const W = 5, L = 9, R = 0.5, RM = 0.85, SUDUT = 1.4, GAWANG = 1.9, GAWANG_LEBAR = 2.9, TICK = 1 / 60, MAKS = 32, MAKS_PEMUKUL = 55
-const SUB = 2, LICIN = 0.2, PANTUL = 0.92, PANTUL_PEMUKUL = 0.85
+export const W = 5, L = 9, R = 0.5, RM = 0.85, SUDUT = 1.4, GAWANG = 1.9, GAWANG_LEBAR = 2.9, TICK = 1 / 60, MAKS = 25, MAKS_PEMUKUL = 55
+const SUB = 4, LICIN = 0.22, PANTUL = 0.92, PANTUL_PEMUKUL = 0.72, LUNAK = 13, ANGIN = 9, TUMBUH = 0.03
 export const arah = (sisi) => (sisi === 0 ? 1 : -1)
 const jepit = (v, a, b) => Math.min(b, Math.max(a, v))
 
-export const pemukul = (x, z, r, sisi) => ({ x, z, vx: 0, vz: 0, r, sisi, dx: 0, dz: 0 })
+export const pemukul = (x, z, r, sisi) => ({ x, z, vx: 0, vz: 0, r, rt: r, sisi, dx: 0, dz: 0 })
 export function batasi(x, z, r, sisi) { const s = arah(sisi); return [jepit(x, -W + r, W - r), jepit(z * s, r, L - r) * s] }
 export function tuju(p, tx, tz) {
   const [x, z] = batasi(tx, tz, p.r, p.sisi)
@@ -28,23 +28,26 @@ function langkah(k, ps, g, kena) {
   const dt = TICK / SUB, f = 1 - LICIN * dt
   k.vx *= f; k.vz *= f; k.x += k.vx * dt; k.z += k.vz * dt
   for (let i = 0; i < ps.length; i++) {
-    const p = ps[i], dx = k.x - p.x, dz = k.z - p.z, d = Math.hypot(dx, dz), rr = R + p.r
+    const p = ps[i]; if (g.tiup === p.sisi) continue
+    const dx = k.x - p.x, dz = k.z - p.z, d = Math.hypot(dx, dz), rr = R + p.r
     if (d >= rr) continue
     const nx = d > 1e-4 ? dx / d : 0, nz = d > 1e-4 ? dz / d : -arah(p.sisi)
     k.x = p.x + nx * rr; k.z = p.z + nz * rr
     k.vx -= p.vx; k.vz -= p.vz
     const kuat = pantul(k, nx, nz, PANTUL_PEMUKUL)
     k.vx += p.vx; k.vz += p.vz
+    const v = Math.hypot(k.vx, k.vz)
+    if (kuat > 0 && v > LUNAK) { const f = (LUNAK + (v - LUNAK) * 0.4) / v; k.vx *= f; k.vz *= f }
     if (kuat > 0.3) kena?.('pemukul', i, kuat, k)
   }
   dinding(k, g, kena)
-  // terjepit di antara pemukul dan dinding: meleset ke samping
+  // terjepit di antara pemukul dan dinding: pemukulnya yang tertahan, kepingnya diperas perlahan ke samping (tidak meloncat)
   for (const p of ps) {
-    const dx = k.x - p.x, dz = k.z - p.z, lebih = R + p.r - Math.hypot(dx, dz)
-    if (lebih <= 0.02) continue
-    if (Math.abs(k.x) > W - R - 0.05) { const s = dz >= 0 ? 1 : -1; k.z += s * lebih; k.vz += s * 1.5 }
-    else { const s = dx >= 0 ? 1 : -1; k.x += s * lebih; k.vx += s * 1.5 }
-    dinding(k, g, kena)
+    if (g.tiup === p.sisi) continue
+    const dx = k.x - p.x, dz = k.z - p.z, d = Math.hypot(dx, dz), rr = R + p.r
+    if (d >= rr - 0.001 || d < 1e-4) continue
+    ;[p.x, p.z] = batasi(k.x - (dx / d) * rr, k.z - (dz / d) * rr, p.r, p.sisi)
+    if (Math.abs(k.x) > W - R - 0.05) k.vz += dz >= 0 ? 0.7 : -0.7; else k.vx += dx >= 0 ? 0.7 : -0.7
   }
   batas(k)
 }
@@ -77,6 +80,8 @@ function dinding(k, g, kena) {
 
 /** satu tick (1/60 detik); kena(jenis, nomor, kuat, keping) dipanggil untuk tiap benturan */
 export function tick(ks, ps, g, kena) {
+  for (const p of ps) p.r += jepit(p.rt - p.r, -TUMBUH, TUMBUH)
+  if (g.tiup != null) for (const k of ks) { k.vx *= 0.94; k.vz += (-arah(g.tiup) * ANGIN - k.vz) * 0.12 }
   for (let s = 0; s < SUB; s++) {
     for (const p of ps) { p.x += p.dx / SUB; p.z += p.dz / SUB }
     for (const k of ks) langkah(k, ps, g, kena)
