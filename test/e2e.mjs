@@ -154,7 +154,7 @@ await drawer.ev('guess', (e) => e.text === 'zzzzzz')
 // typo 1 huruf: hanya dapat petunjuk "hampir", tidak dihitung benar (toleransi typo khusus Dor)
 const typoGuess = word.slice(0, -1) + (word.endsWith('x') ? 'y' : 'x')
 guesser.act({ a: 'guess', text: typoGuess })
-await guesser.ev('close', (e) => e.text === typoGuess)
+await guesser.ev(word.length >= 4 ? 'close' : 'guess', (e) => e.text === typoGuess) // kata 3 huruf tidak diberi petunjuk "hampir"
 await sleep(150)
 assert.ok(!guesser.v().guessed.includes(guesser.st.me), 'typo tidak boleh dianggap benar')
 ok(`tebakan typo "${typoGuess}" ditolak (cuma petunjuk "hampir")`)
@@ -750,6 +750,47 @@ console.log('Biliar 3D')
   assert.notEqual(JSON.stringify(P.v().bola), awal)
   ok(`pecah ${p1.l.lama.toFixed(1)} dtk, sama di kedua layar, sambung ulang di tengah pukulan: "${P.v().pesan.teks}"`)
   P.close(); L2.close()
+}
+
+// ---------- Bowling 3D ----------
+console.log('Bowling 3D')
+{
+  const { jalur, PIN1 } = await import('../web/src/games/bowlingFisika.js')
+  const { code: bc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(bc, 'Xena'), Y = client(bc, 'Yudi')
+  await X.connect(); await Y.connect()
+  await X.until((c) => c.st?.players.length === 2, '2 pemain bowling')
+  X.send({ t: 'pick', game: 'bowling' })
+  X.send({ t: 'settings', s: { babak: '3' } })
+  await start(X)
+  const org = (c, d) => c.v()?.players.find((p) => p.id === d.st.me)
+  await Promise.all([X, Y].map((c) => c.until((c) => org(c, X)?.status === 'bidik' && org(c, Y)?.status === 'bidik', 'semua membidik')))
+  X.act({ a: 'bola', desain: 'lava', berat: 2 })
+  await Y.until((c) => org(c, X).desain === 'lava' && org(c, X).berat === 2, 'bola pilihan terlihat lawan')
+  // dua pemain melempar bersamaan, satu di antaranya melengkung
+  X.act({ a: 'lempar', x: 0.05, ang: -0.004, pow: 0.7, spin: 0, no: 0 }); Y.act({ a: 'lempar', x: -0.2, ang: 0.02, pow: 0.6, spin: 0.8, no: 0 })
+  const dari = (d) => (e) => e.id === d.st.me && e.no === 0
+  const [a1, a2, b1, b2] = await Promise.all([X.ev('lempar', dari(X)), Y.ev('lempar', dari(X)), X.ev('lempar', dari(Y)), Y.ev('lempar', dari(Y))])
+  assert.deepEqual(a1.rekam, a2.rekam, 'rekaman sama di kedua layar'); assert.deepEqual(b1.rekam, b2.rekam)
+  await Y.until((c) => org(c, X).status === 'gulir', 'bola bergulir')
+  assert.equal(org(Y, X).pin.length, 10, 'hasil tidak dibuka sebelum pin berhenti'); assert.deepEqual(org(Y, X).frames.flat(), [])
+  X.act({ a: 'lempar', x: 0, ang: 0, pow: 0.7, spin: 0, no: 1 }); await sleep(150)
+  assert.equal(X.evs.filter((e) => e.k === 'lempar' && e.id === X.st.me).length, 1, 'bola masih bergulir: lemparan ditolak')
+  // garis bantu di browser harus jatuh di jalur bola yang sebenarnya
+  let beda = 0
+  for (const e of [a1, b1]) {
+    const buf = Buffer.from(e.rekam.find((r) => r[0] === 10)[2], 'base64'), d = new Int16Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length)), t = jalur(e, PIN1 + 0.4, 0.1)
+    for (let i = 6; i < d.length; i += 6) { const z = d[i + 2] / 1000, k = t.findIndex((p) => p[1] <= z); if (z < PIN1 + 0.5) break; if (k < 1) continue; const [p, q] = [t[k - 1], t[k]]; beda = Math.max(beda, Math.abs(p[0] + ((q[0] - p[0]) * (z - p[1])) / (q[1] - p[1]) - d[i] / 1000)) }
+  }
+  assert.ok(beda > 0 && beda < 0.01, `garis bantu meleset ${beda} m`)
+  // putus lalu tersambung lagi di tengah lemparan: rekamannya dikirim ulang beserta waktu yang sudah lewat
+  Y.close(); await sleep(200)
+  const Y2 = client(bc, Y.name, Y.token); await Y2.connect()
+  const u = await Y2.ev('lempar'); assert.ok(u.lewat > 0)
+  await X.until((c) => org(c, X).frames.flat().length === 1, 'pin berhenti', 20000)
+  const p = org(X, X); assert.equal(p.akhir.n, p.frames[0][0])
+  ok(`dua lemparan bersamaan (${p.akhir.n} pin), garis bantu meleset ${(beda * 1000).toFixed(1)} mm, sambung ulang di tengah lemparan`)
+  X.close(); Y2.close()
 }
 
 // ---------- Air Hockey 3D ----------

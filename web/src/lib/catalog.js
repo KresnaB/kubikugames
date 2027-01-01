@@ -24,6 +24,7 @@ const sudokuIcon = Object.values(import.meta.glob('../assets/games/sudoku.svg', 
 const kartIcon = Object.values(import.meta.glob('../assets/games/kart.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const hokiIcon = Object.values(import.meta.glob('../assets/games/hoki.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const bowlingIcon = Object.values(import.meta.glob('../assets/games/bowling.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -381,6 +382,29 @@ export const GAMES = {
       { k: 'menit', label: 'Waktu (0 = tanpa batas)', def: 5, min: 0, max: 15, unit: 'menit' },
       { k: 'serentak', label: 'Yang turun bersamaan', def: 'semua', options: [['semua', 'Semua pemain'], ['1', 'Bergiliran 1 lawan 1'], ['2', 'Bergiliran 2 lawan 2']] },
       { k: 'kejutan', label: 'Kejutan', def: '1', options: [['1', 'Ada'], ['0', 'Tanpa kejutan']] },
+    ],
+  },
+  bowling: {
+    name: 'Bowling 3D', icon: bowlingIcon, min: 1, max: 8, color: 'from-orange-500 via-rose-500 to-violet-600', bots: true,
+    cat: 'papan', tag: 'Gelindingkan bola, jatuhkan sepuluh pin. Strike!',
+    desc: 'Bowling 3D untuk 1 sampai 8 pemain, semua melempar bersamaan di jalurnya sendiri. Pinnya benar-benar jatuh dan saling menabrak. Pilih dari 25 desain bola dan 12 arena, dari dermaga senja sampai kawah lahar. Kurang orang? Isi dengan bot.',
+    how: [
+      'Geser bola ke kiri atau kanan untuk mengatur letaknya, lalu geser papan untuk mengatur arahnya. Garis di papan menunjukkan jalur bolanya, dan jendela kecil di kanan memperlihatkan pin dari dekat.',
+      'Lempar dengan menahan tombol merah lalu melepasnya: di bagian hijau bola lurus persis bidikanmu, di luar itu bolanya melenceng. Bisa juga menggesek bola ke depan. Keyboard: tahan Spasi, lepas.',
+      '"Lengkung" memutar bola ke samping. Papan bagian depan berminyak jadi bolanya lurus dulu, lalu berbelok di dekat pin. Strike paling mudah didapat lewat celah di samping pin depan, bukan tepat di tengahnya.',
+      'Tiap babak ada dua lemparan. Semua pin jatuh di lemparan pertama = strike (X): 10 ditambah dua lemparan berikutnya. Habis di lemparan kedua = spare (/): 10 ditambah satu lemparan berikutnya. Di babak terakhir, strike atau spare memberi lemparan tambahan.',
+      'Skor tertinggi 30 dikali jumlah babak: 300 untuk permainan penuh 10 babak.',
+      'Tantangan Spare: tiap soal menyisakan beberapa pin, makin lama makin sulit, dan hanya ada satu lemparan. Tiap pin bernilai 1, ditambah bonus kalau semuanya jatuh.',
+      'Tombol Bola mengganti desain dan beratnya: ringan lebih kencang, berat lebih kuat mendorong pin. Tombol Arena mengganti pemandangan di layarmu saja, jadi tiap pemain boleh berbeda.',
+    ],
+    settings: [
+      { k: 'jenis', label: 'Permainan', def: 'klasik', options: [['klasik', 'Bowling 10 pin'], ['spare', 'Tantangan Spare']] },
+      { k: 'babak', label: 'Jumlah babak', def: '5', options: [['3', '3 babak, cepat'], ['5', '5 babak'], ['10', '10 babak, resmi']] },
+      { k: 'serentak', label: 'Cara main', def: '1', options: [['1', 'Semua melempar bersamaan'], ['0', 'Bergiliran']] },
+      { k: 'arena', label: 'Arena', def: 'acak', options: [['acak', 'Acak'], ['klasik', 'Retro 70-an'], ['neon', 'Neon Malam'], ['pantai', 'Dermaga Senja'], ['angkasa', 'Stasiun Orbit'], ['candi', 'Pelataran Candi'], ['laut', 'Terowongan Laut'], ['salju', 'Gua Aurora'], ['permen', 'Negeri Permen'], ['lahar', 'Kawah Lahar'], ['sakura', 'Taman Sakura'], ['kota', 'Atap Kota'], ['gurun', 'Oase Gurun']] },
+      { k: 'bantuan', label: 'Garis bantu', def: 'sedang', options: [['penuh', 'Sampai pin'], ['sedang', 'Setengah jalan'], ['mati', 'Mati']] },
+      { k: 'pagar', label: 'Pagar selokan', def: '0', options: [['0', 'Tanpa pagar'], ['1', 'Ada, untuk pemula']] },
+      { k: 'waktu', label: 'Waktu per lemparan', def: 30, min: 10, max: 90, unit: 'dtk' },
     ],
   },
   biliar: {

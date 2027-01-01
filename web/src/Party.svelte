@@ -32,6 +32,7 @@
   import Mahyong from './games/Mahyong.svelte'
   import Biliar from './games/Biliar.svelte'
   import Hoki from './games/Hoki.svelte'
+  import Bowling from './games/Bowling.svelte'
   import { GAMES } from './lib/catalog.js'
   import { net, me, connect, disconnect, send, toast, copyText, pinOf, savePin } from './lib/net.svelte.js'
   import PartySetup from './lib/PartySetup.svelte'
@@ -42,6 +43,7 @@
   import { mahyongMusic } from './games/mahyongSound.js'
   import { hokiMusic } from './games/hokiSound.js'
   import { biliarMusic } from './games/biliarSound.js'
+  import { bowlingMusic } from './games/bowlingSound.js'
   import SoundToggles from './lib/SoundToggles.svelte'
   import ThemeToggle from './lib/ThemeToggle.svelte'
   import Icon from './lib/Icon.svelte'
@@ -51,7 +53,7 @@
   import { layar } from './lib/layar.svelte.js'
 
   let { code, go, leave } = $props()
-  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar, hoki: Hoki }
+  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar, hoki: Hoki, bowling: Bowling }
 
   let stage = $state('check') // check | missing | name | pin | live
   let locked = false
@@ -91,7 +93,7 @@
   let View = $derived(st?.view ? VIEWS[st.game] : null)
   let over = $derived(st?.view?.phase === 'over')
   // musik khas game selama game berjalan, kembali ke musik lobby saat memilih game / selesai / keluar party
-  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : on && st.game === 'hoki' ? hokiMusic() : null) })
+  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : on && st.game === 'hoki' ? hokiMusic() : on && st.game === 'bowling' ? bowlingMusic(st.view.babak) : null) })
   onDestroy(() => setMusicTrack('lobby'))
   // main lagi setelah game selesai: semua pemain online selain host harus menekan Siap (sama seperti di lobby)
   let readySet = $derived(new Set(st?.ready ?? []))
@@ -176,7 +178,7 @@
   // tombol Siap anggota: di bawah daftar pemain (desktop) / menempel di bawah layar (HP)
   let showReady = $derived(st && st.me !== st.host && (!st.view || over))
   // game 3D punya jendela sendiri; game lain dibungkus Panggung. Skor akhir: tombol main lagi / siap ada di dalam jendelanya
-  const SENDIRI = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff', 'hoki']
+  const SENDIRI = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff', 'hoki', 'bowling']
   let showBar = $derived(!over && showReady)
 
   const copy = async () => (await copyText(link)) && toast('Link undangan disalin!')

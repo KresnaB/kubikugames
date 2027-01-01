@@ -23,8 +23,8 @@ function check(js, folder, ids, calls, extra = []) {
 }
 const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
 const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
-assert.equal(games.length, 27)
-check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+assert.equal(games.length, 28)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
 // tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
 const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
 const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
@@ -59,6 +59,13 @@ const mj = read('games/mahyongEngine.js')
 check(read('games/mahyongSound.js'), 'assets/mahyong/audio/', ['meja1', 'meja2'], [[read('games/Mahyong.svelte'), /msfx\((.*?)\)/g], [mj, /sfx\?\.\((.*?)\)/g], [mj.replace(/(?:bunyi|tiba): ('\w+')/g, 'EF($1)'), /EF\((.*?)\)/g]])
 // Biliar: dua lagu kedai bergantian tiap ronde
 check(read('games/biliarSound.js'), 'assets/biliar/audio/', ['kedai1', 'kedai2'], [[read('games/Biliar.svelte'), /bsfx\((.*?)\)/g], [read('games/biliarEngine.js'), /sfx\?\.\((.*?)\)/g]])
+// Bowling: dua lagu bergantian; daftar arena di lobi dan jumlah yang disebut di teksnya harus sama dengan isinya
+check(read('games/bowlingSound.js'), 'assets/bowling/audio/', ['strike1', 'strike2'], [[read('games/Bowling.svelte'), /wsfx\((.*?)\)/g], [read('games/bowlingEngine.js'), /sfx\?\.\((.*?)\)/g]], [['deru', 0.95]])
+const bk = read('lib/catalog.js').split('\n  bowling: {')[1].split('\n  },')[0], bola = [...read('games/bowlingBola.js').split('BOLA = {')[1].split('\n}')[0].matchAll(/^  (\w+): \[/gm)].length
+const arena = [...read('games/bowlingArena.js').split('ARENA = {')[1].split('\n}')[0].matchAll(/^  (\w+): \{\s+nama: '([^']+)'/gm)].map((m) => m[1] + m[2])
+assert.deepEqual([...bk.split("{ k: 'arena'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(1).map((m) => m[1] + m[2]), arena)
+assert(bk.includes(`${bola} desain bola dan ${arena.length} arena`), `teks bowling: ${bola} bola, ${arena.length} arena`)
+console.log('ok bowling', bola, 'bola', arena.length, 'arena')
 // Air Hockey: semua suara dipinjam dari game lain
 const hs = read('games/hokiSound.js'), hfx = hs.split('const SFX = {')[1].split('\n}')[0], hnama = [...hfx.matchAll(/(\w+): \[/g)].map((m) => m[1])
 for (const [, d, f] of hfx.matchAll(/'(\w+)\/(\w+)'/g)) assert(existsSync(new URL(`assets/${d}/audio/${f}.mp3`, web)), `hoki ${d}/${f}`)
