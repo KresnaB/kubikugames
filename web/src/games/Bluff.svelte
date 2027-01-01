@@ -6,6 +6,8 @@
   import { art } from '../lib/party.js'
   import { sfx } from '../lib/sound.svelte.js'
   import { net, act, onEv, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
 
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -54,7 +56,7 @@
   // ---------- panggung 3D ----------
   let stageEl = $state(), canvasEl = $state(), engine = null
   let siap3d = $state(false), galat = $state(false)
-  let isFs = $state(false), pseudoFs = $state(false), full = $derived(isFs || pseudoFs), rincian = $state(false)
+  let full = $derived(layar.penuh), rincian = $state(false)
   let kepala = $state(0) // tinggi papan pertanyaan; papan jawaban digantung di bawahnya
   let papan = $state.raw([]), orang = $state.raw({}), rapat = $state(false)
   onMount(() => {
@@ -78,7 +80,7 @@
     })()
     return () => { gone = true; ro?.disconnect(); engine?.dispose(); engine = null }
   })
-  onDestroy(() => { off(); clearInterval(timer); if (stageEl && document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {}) })
+  onDestroy(() => { off(); clearInterval(timer); if (layar.penuh) layarPenuh(false) })
   $effect(() => {
     if (!siap3d || !kepala) return
     const x = v, k = { buka: opened, me, atas: kepala, info: (id) => ({ name: nameOf(id), avatar: avatarOf(id) }) }
@@ -86,20 +88,7 @@
   })
   $effect(() => { v.round; v.phase; rincian = tolak = false })
   const sorot = (i) => { if (engine) engine.sorot = i }
-  async function toggleFs() {
-    if (full) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() { isFs = !!stageEl && (document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl); if (!isFs) pseudoFs = false }
+  const toggleFs = () => layarPenuh()
   function onKey(e) {
     if (e.key.toLowerCase() !== 'f' || galat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName) || document.querySelector('[role="dialog"]')) return
     e.preventDefault(); toggleFs()
@@ -107,7 +96,6 @@
 </script>
 
 <svelte:window onkeydown={onKey} />
-<svelte:document onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} />
 
 {#snippet soal()}
   {parts[0]}<span class="mx-1 inline-block min-w-16 rounded-lg px-2 {answer ? 'pop bg-emerald-400 text-ink' : 'bg-white/20 text-transparent'}">{answer ?? '____'}</span>{parts[1] ?? ''}
@@ -147,7 +135,7 @@
       {@const open = isOpen(i)}
       <div class="relative">
         <button type="button" disabled={!bolehPilih || o.mine} onclick={() => pilih(i)}
-          class="flex h-full w-full flex-col gap-1 rounded-2xl border-[3px] p-3.5 text-left short:py-2 transition enabled:cursor-pointer enabled:hover:-translate-y-0.5 enabled:hover:border-pink-400
+          class="flex h-full w-full flex-col gap-1 rounded-2xl border-[3px] p-3.5 text-left pendek:py-2 transition enabled:cursor-pointer enabled:hover:-translate-y-0.5 enabled:hover:border-pink-400
           {open && o.real ? 'border-emerald-500 bg-emerald-400/25' : open ? 'border-amber-400/70 bg-amber-300/15' : v.my_pick === i ? 'border-pink-500 bg-pink-500/15' : 'border-line bg-surface'}
           {v.phase === 'reveal' && !open ? 'opacity-60' : ''} {o.mine && v.phase === 'vote' ? 'opacity-50' : ''}">
           <span class="flex min-w-0 items-center gap-2 pr-10 text-lg font-bold sm:text-xl"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-violet-500 font-display text-base text-white">{String.fromCharCode(65 + i)}</span><span class="min-w-0 break-words">{o.text}</span></span>
@@ -181,7 +169,7 @@
     {#if v.phase !== 'over'}<p class="flex flex-wrap justify-center gap-1.5">{#each v.players as p (p.id)}<span class="chip">{v.done.includes(p.id) ? '✅' : avatarOf(p.id)} {p.name} <b class="text-amber-300">{v.phase === 'reveal' && !all ? p.score - p.gained : p.score}</b></span>{/each}</p>{/if}
   {:else}
     <div bind:this={stageEl} data-theme="dark"
-      class="stage overflow-hidden text-white {full ? 'fixed inset-0 z-50 h-dvh w-screen' : 'relative aspect-[9/15.5] max-h-[calc(100dvh-1rem)] w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10]'}">
+      class="stage jendela text-white {full ? 'penuh' : ''}">
       <canvas bind:this={canvasEl} class="block size-full" aria-hidden="true"></canvas>
       {#if !siap3d}
         <div class="absolute inset-0 grid place-items-center bg-[#1c1140] p-6 text-center"><p class="text-lg font-bold">Membuka tirai…</p></div>
@@ -196,7 +184,7 @@
             <p class="soal hidden sm:block">{#if v.phase === 'over'}🏆 Raja Bual: {juara.map((p) => p.name).join(' & ')}{:else}{@render soal()}{/if}</p>
             <div class="pointer-events-auto flex flex-1 justify-end gap-1.5">
               <button type="button" class="tool {all || v.phase === 'over' ? '' : 'invisible'}" aria-expanded={rincian} onclick={() => (rincian = !rincian)}>Siapa pilih apa</button>
-              <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)">{full ? 'Keluar' : 'Penuh'}</button>
+              <TombolLayar />
             </div>
           </div>
           <p class="soal sm:hidden">{#if v.phase === 'over'}🏆 Raja Bual: {juara.map((p) => p.name).join(' & ')}{:else}{@render soal()}{/if}</p>

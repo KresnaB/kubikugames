@@ -5,6 +5,7 @@
   import Rank from '../lib/Rank.svelte'
   import { sfx } from '../lib/sound.svelte.js'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
 
   let v = $derived(net.st.view)
   let isHost = $derived(net.st.me === net.st.host)
@@ -41,7 +42,7 @@
 
 {#if ['write', 'draw', 'guess', 'start', 'continue'].includes(v.phase)}
   <div class="flex flex-col gap-3">
-    <div class="flex items-center gap-3">
+    <div use:pindah={'kepala'} class="flex items-center gap-3">
       <span class="chip">Ronde {v.round}/{v.rounds}</span>
       <div class="flex-1"><Timer left={v.left_ms} total={v.total_ms} onend={timeout} /></div>
     </div>
@@ -60,7 +61,7 @@
         <h2 class="text-lg font-bold">{LABEL[v.phase]}</h2>
         {#if v.phase === 'draw'}
           <p class="rounded-2xl bg-amber-300/15 p-3 text-center text-2xl font-bold text-amber-200">“{v.prompt?.data}”</p>
-          <Canvas bind:this={cv} drawing fill class="lg:mx-auto lg:max-w-[max(24rem,calc((100dvh-28rem)*4/3))]" />
+          <Canvas bind:this={cv} drawing fill class="luas:mx-auto luas:max-w-[calc((var(--isi)-15rem)*4/3)]" />
           <button class="btn-primary text-lg" onclick={submit}>Kirim gambar</button>
         {:else}
           {#if v.genre}

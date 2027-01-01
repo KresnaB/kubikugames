@@ -5,6 +5,7 @@
   import { art } from '../lib/party.js'
   import { sfx } from '../lib/sound.svelte.js'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
 
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -67,16 +68,16 @@
   }
 </script>
 
-<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start">
-  <div class="flex flex-col gap-4">
-    <div class="flex items-center gap-3">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_240px] luas:items-center">
+  <div class="flex flex-col gap-4 luas:grid luas:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] luas:items-center">
+    <div use:pindah={'kepala'} class="flex items-center gap-3">
       <span class="chip">Giliran {v.turn}/{v.turns}</span>
       {#if v.mult > 1 && v.phase !== 'over'}<span class="chip bg-amber-400/30 font-bold"><img src={art('tw-double')} alt="" class="size-5" /> Poin ×2</span>{/if}
       {#if v.phase !== 'over'}<div class="flex-1"><Timer left={v.left_ms} total={v.total_ms} /></div>{/if}
     </div>
 
     <!-- lingkaran pemain + botol -->
-    <div class="relative mx-auto aspect-square w-full rounded-full border-4 border-tint/10 [container-type:inline-size] transition-[max-width] duration-500 {group ? 'ring-gold' : 'ring-pink'}" style="max-width:min({big ? 380 : 230}px, {big ? 'max(17rem, calc(100dvh - 24rem))' : '100%'})">
+    <div class="relative mx-auto aspect-square w-full rounded-full border-4 border-tint/10 [container-type:inline-size] transition-[max-width] duration-500 {group ? 'ring-gold' : 'ring-pink'}" style="max-width:{big ? 'min(430px, var(--isi))' : 'min(100%, max(230px, var(--isi) * .5))'}">
       <div class="absolute inset-[22%] rounded-full border-2 border-dashed border-tint/10"></div>
       <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-full"><div class="absolute inset-0" style="transform:rotate({rot}deg);transition:transform {dur}ms cubic-bezier(.15,.85,.25,1)">
         {#if group}{:else if bottle}<img src={bottle} alt="Botol" class="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_18px_rgba(34,211,238,.45)]" />
@@ -101,6 +102,7 @@
       {/each}
     </div>
 
+    <div class="flex min-w-0 flex-col gap-4">
     {#if v.phase === 'spin'}
       <p class="text-center text-xl font-bold">🍾 Botol berputar… siapa yang kena?</p>
     {/if}
@@ -198,6 +200,7 @@
     {:else if v.phase === 'over'}
       <div class="card"><h2 class="mb-3 text-center text-2xl font-bold">🏆 Paling berani</h2><Rank players={v.players} /></div>
     {/if}
+    </div>
   </div>
 
   <div class="card !p-4">

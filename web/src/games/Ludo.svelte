@@ -3,6 +3,7 @@
   import { onDestroy, untrack } from 'svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { rolling } from '../lib/rolling.svelte.js'
   import { sfx } from '../lib/sound.svelte.js'
   import TeamTag, { teamWin, teamMembers } from '../lib/TeamTag.svelte'
@@ -152,11 +153,11 @@
   </span>
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class={v.phase === 'over' ? 'invisible' : ''}><Timer left={v.left_ms} total={v.total_ms} /></div>
+    <div use:pindah={'kepala'} class={v.phase === 'over' ? 'invisible' : ''}><Timer left={v.left_ms} total={v.total_ms} /></div>
     <div class="relative mx-auto aspect-square w-full select-none overflow-hidden border-4 border-ink bg-slate-200 shadow-2xl shadow-violet-900/40
-      {B.sq ? 'rounded-3xl' : 'rounded-full'}" style="max-width:min({B.sq ? 620 : 760}px, calc(100dvh - 11rem))">
+      {B.sq ? 'rounded-3xl' : 'rounded-full'}" style="max-width:min({B.sq ? 620 : 760}px, var(--isi))">
       <!-- kandang -->
       {#each B.base as b, i}
         {#if B.sq}
@@ -216,7 +217,7 @@
     </div>
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <!-- tinggi tetap supaya kartu di bawahnya tidak bergeser -->
     <div class="card relative flex min-h-[15.5rem] flex-col items-center gap-3 !p-4 text-center {myTurn ? 'my-turn' : ''}">
       {#if v.phase === 'over'}
@@ -265,7 +266,7 @@
       {/each}
     </div>
 
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

@@ -5,6 +5,7 @@
   import HabisCard from '../lib/HabisCard.svelte'
   import HIcon from '../lib/HIcon.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
   import TeamTag, { teamWin } from '../lib/TeamTag.svelte'
 
@@ -128,9 +129,9 @@
   <span class="inline-block shrink-0 rounded-full border-2 border-white ring-1 ring-ink {cls}" style="background:{HEX[i]}"></span>
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       {#if v.mode === 'nm'}<span class="chip gap-1 bg-red-600/40"><HIcon name="flame" class="size-4 text-orange-300" />Tanpa Ampun</span>
       {:else if v.stacking}<span class="chip">Tumpuk kartu tambah</span>{/if}
       {#if v.multi}<span class="chip">Buang angka kembar</span>{/if}
@@ -286,7 +287,7 @@
     {/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Skor</h3>
       {#each [...v.players].sort((a, b) => b.score - a.score) as p (p.id)}
@@ -296,7 +297,7 @@
         </div>
       {/each}
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

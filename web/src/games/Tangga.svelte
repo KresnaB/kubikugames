@@ -4,6 +4,7 @@
   import Timer from '../lib/Timer.svelte'
   import TCard from '../lib/TCard.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   const RAW = import.meta.glob('../assets/tangga/{step,ok}.svg', { eager: true, query: '?raw', import: 'default' })
@@ -92,9 +93,9 @@
     title="Sedang mengerjakan tahap {p.tahap}"><span class="size-3.5 [&>svg]:size-full">{@html icon('step')}</span>{p.tahap > v.goal ? 'Selesai' : `Tahap ${p.tahap}`}</span>
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       <span class="chip font-bold">Ronde {v.round}</span>
       <span class="chip">Menang di tahap {v.goal}</span>
       <div class="min-w-32 flex-1 {live ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
@@ -230,7 +231,7 @@
 
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Klasemen</h3>
       {#each ranking as p (p.id)}
@@ -241,7 +242,7 @@
       {/each}
       <p class="mt-1 text-[11px] text-faint">Angka kanan = poin penalti (makin kecil makin baik).</p>
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

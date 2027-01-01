@@ -4,6 +4,8 @@
   import Rules from '../lib/Rules.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, onEv, nameOf } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
   import { gsfx, gulir, preloadGundu } from './gunduSound.js'
   import { TEMA } from './gunduTema.js'
 
@@ -19,8 +21,8 @@
   let engine = null
   let engineReady = $state(false), engineErr = $state(''), faces = $state.raw([])
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
-  let touchUi = $state(coarse), isFs = $state(false), pseudoFs = $state(false), dekat = $state(false), terkunci = $state(false), menu = $state(false)
-  let full = $derived(isFs || pseudoFs)
+  let touchUi = $state(coarse), dekat = $state(false), terkunci = $state(false), menu = $state(false)
+  let full = $derived(layar.penuh)
   let hud = $state({ c: 0, e: 0, gems: 0, st: 0, pusing: false, tonton: null })
   const set = (k, x) => { if (hud[k] !== x) hud[k] = x }
   let banner = $state(null), bannerT
@@ -142,7 +144,7 @@
     clearTimeout(bannerT)
     gulir(null)
     if (document.pointerLockElement) document.exitPointerLock?.()
-    if (document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {})
+    if (layar.penuh) layarPenuh(false)
     try { screen.orientation?.unlock?.() } catch {}
   })
   $effect(() => {
@@ -193,20 +195,7 @@
   let papan = $derived((v.maps ?? []).map((m, i) => ({ ...m, i })).filter((m) => m.tier === v.tier))
   let belum = $derived(v.players.filter((p) => !p.ok && p.id !== net.st.host).length)
 
-  async function toggleFs() {
-    if (full) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() { isFs = document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl; if (!isFs) pseudoFs = false }
+  const toggleFs = () => layarPenuh()
   const jam = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`
   let lebar = $derived(stageW > stageH * 1.15)
   let safe = $derived(full ? 'padding: max(.7rem, env(safe-area-inset-top)) max(.7rem, env(safe-area-inset-right)) max(.7rem, env(safe-area-inset-bottom)) max(.7rem, env(safe-area-inset-left))' : '')
@@ -215,7 +204,7 @@
 </script>
 
 <svelte:window onkeydown={(e) => onKey(e, true)} onkeyup={(e) => onKey(e, false)} onblur={lepas} />
-<svelte:document onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} onpointerlockchange={() => (terkunci = document.pointerLockElement === canvasEl)} onmousemove={(e) => terkunci && move(e)} />
+<svelte:document onpointerlockchange={() => (terkunci = document.pointerLockElement === canvasEl)} onmousemove={(e) => terkunci && move(e)} />
 
 {#snippet muka(i, cls)}{#if faces[i]}<img src={faces[i]} alt={SKINS[i]} class={cls} draggable="false" />{:else}<span class="{cls} rounded-full bg-white/20"></span>{/if}{/snippet}
 {#snippet hasil()}
@@ -236,7 +225,7 @@
 <div class="flex flex-col gap-3">
   <div
     bind:this={stageEl} bind:clientWidth={stageW} bind:clientHeight={stageH} data-theme="dark" use:noGesture
-    class="stage overflow-hidden text-white select-none {full ? 'fixed inset-0 z-50 h-dvh w-screen' : `relative w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10] ${v.phase === 'pick' ? 'aspect-[5/9]' : 'aspect-[4/5]'}`}"
+    class="stage jendela text-white select-none {full ? 'penuh' : ''}"
   >
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <canvas bind:this={canvasEl} class="block size-full" onpointerdown={down} onpointermove={(e) => !terkunci && move(e)} onpointerup={up} onpointercancel={up}></canvas>
@@ -259,7 +248,7 @@
           <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5">
             <button type="button" class="tool" onclick={() => putar(1)} title="Putar kamera (Q / E)">Putar</button>
             <button type="button" class="tool" class:on={dekat} onclick={zoom} title="Jarak kamera (C)">{dekat ? 'Dekat' : 'Jauh'}</button>
-            <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)">{full ? 'Keluar' : 'Penuh'}</button>
+            <TombolLayar />
             {#if mine}<button type="button" class="tool" class:on={menu} onclick={() => (menu = !menu)} aria-expanded={menu}>Menu</button>{/if}
             {#if menu}
               <div class="flex w-48 flex-col gap-1.5 rounded-2xl bg-[#1b1430]/90 p-2 text-left">
@@ -298,6 +287,7 @@
       {#if banner}{#key banner.n}<div class="pointer-events-none absolute inset-x-0 top-[24%] text-center"><b class="ink pop inline-block font-display text-3xl sm:text-4xl {{ warn: 'text-[#ff8a6a]', go: 'text-[#7dffa8]' }[banner.tone] ?? ''}" role="status">{banner.text}</b></div>{/key}{/if}
     {/if}
 
+    {#if engineReady && v.phase !== 'main' && v.phase !== 'count'}<div class="absolute top-2.5 z-10 flex gap-1.5 {lebar && v.phase === 'pick' ? 'left-2.5' : 'right-2.5'}" style={safe}><TombolLayar /></div>{/if}
     {#if v.phase === 'pick' && engineReady}
       <div class="absolute flex flex-col gap-2 bg-[#1b1430]/85 p-3 {lebar ? 'inset-y-0 right-0 w-[46%] max-w-md' : 'inset-x-0 bottom-0 max-h-[70%] rounded-t-3xl'}">
         <div class="flex gap-1.5" role="tablist" aria-label="Tingkat">

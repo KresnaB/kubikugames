@@ -3,6 +3,7 @@
   import { untrack } from 'svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, send, avatarOf } from '../lib/net.svelte.js'
+  import { kotak, pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   // sprite dari Neon, disisipkan inline supaya bagian currentColor ikut warna pemain
@@ -43,7 +44,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
   function center(el) {
-    const a = arena.getBoundingClientRect(), r = el.getBoundingClientRect()
+    const a = kotak(arena), r = kotak(el)
     return { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2, w: r.width, h: r.height }
   }
   function sprite(name, at, w, cls = '') {
@@ -75,7 +76,7 @@
     const el = chars[id]
     if (!el || !toEl) return
     sfx('move')
-    const a = el.getBoundingClientRect(), b = toEl.getBoundingClientRect()
+    const a = kotak(el), b = kotak(toEl)
     const dx = b.left + b.width / 2 - (a.left + a.width / 2) + off, dy = b.top + b.height * 0.35 - (a.top + a.height / 2)
     pose[id] = 'jump'
     el.style.zIndex = 30
@@ -283,8 +284,8 @@
   </button>
 {/snippet}
 
-<div class="flex flex-col gap-3">
-  <div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-col gap-3 luas:grid luas:grid-cols-[minmax(0,1fr)_250px] luas:items-center">
+  <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
     <span class="chip font-bold">Ronde {v.round}/{v.rounds}{v.round === v.rounds ? ' · terakhir' : ''}</span>
     <span class="flex gap-1" aria-hidden="true">
       {#each Array(v.rounds) as _, i}<span class="size-2 rounded-full {i < v.round ? 'bg-amber-300' : 'bg-tint/15'}"></span>{/each}
@@ -302,6 +303,7 @@
     </Rules>
   </div>
 
+  <div class="flex min-w-0 flex-col gap-3">
   <!-- tinggi tetap 2 baris di HP supaya peta tidak naik-turun saat teks berganti -->
   <p class="flex min-h-[3.5rem] items-center justify-center text-center text-lg font-bold leading-snug sm:min-h-0">
     {#if v.phase === 'intro'}Harta baru muncul di pulau!
@@ -354,7 +356,10 @@
     {/if}
   </div>
 
-  <!-- quick chat selalu tepat di bawah peta -->
+  </div>
+
+  <!-- di bawah peta (jendela mendatar: di sampingnya) -->
+  <aside class="sisi flex flex-col gap-3">
   <div class="flex flex-wrap justify-center gap-2">
     {#each TAUNTS as t}<button class="chip hover:bg-tint/20" onclick={() => send({ t: 'chat', text: t })}>{t}</button>{/each}
   </div>
@@ -374,12 +379,12 @@
 
   <!-- riwayat ronde lalu di bawah quick chat -->
   {#if v.log.length}
-    <div class="card !p-3 text-sm">
+    <div class="card riwayat !p-3 text-sm">
       <p class="mb-1 font-bold">Ronde lalu</p>
       <ul class="list-disc space-y-0.5 pl-4 text-fg-2">{#each v.log as l}<li>{l}</li>{/each}</ul>
     </div>
   {/if}
-
+  </aside>
 </div>
 
 <style>

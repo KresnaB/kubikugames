@@ -4,6 +4,7 @@
   import Timer from '../lib/Timer.svelte'
   import PlayCard, { SUIT_CH, SUIT_NAME, cardLabel } from '../lib/PlayCard.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   // ikon cangkul satu warna (currentColor) dari Neon; belum ada -> ⛏️
@@ -95,9 +96,9 @@
   <span class="inline-flex items-center gap-1 {cls}"><span class="{red(s) ? 'text-rose-400' : 'text-fg'}">{SUIT_CH[s]}</span>{SUIT_NAME[s]}</span>
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       <span class="chip">{v.goal === 'winner' ? 'Cari pemenang' : 'Cari yang kalah'}</span>
       <div class="min-w-32 flex-1 {live ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
     </div>
@@ -244,7 +245,7 @@
     {/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Pemain</h3>
       {#each v.players as p (p.id)}
@@ -255,7 +256,7 @@
         </div>
       {/each}
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

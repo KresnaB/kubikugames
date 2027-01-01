@@ -69,9 +69,9 @@
   }
 </script>
 
-<div class="flex flex-col gap-4">
+<div class="dor flex flex-col gap-4">
   <!-- topik -->
-  <div class="card flex flex-wrap items-center gap-3 !py-4">
+  <div class="topik card flex flex-wrap items-center gap-3 !py-4">
     <span class="grid size-11 place-items-center rounded-2xl bg-amber-400/20 text-2xl" title={cat(v.cat)[1]}>{cat(v.cat)[0]}</span>
     <h2 class="min-w-[55%] flex-1 text-xl font-bold sm:text-2xl"><span class="block font-sans text-xs font-semibold text-muted">Topik #{v.topic_no} · {cat(v.cat)[1]}</span>{v.topic}</h2>
     {#if tw}<span class="chip bg-violet-500/20 font-bold" title={tw[2]}><img src={art(tw[0])} alt="" class="size-6" /> {tw[1]}</span>{/if}
@@ -80,9 +80,9 @@
     {#if v.teams}<span class="chip" title="Satu anggota kena tembak, nyawa seluruh tim berkurang">👥 Nyawa tim dipakai bersama</span>{/if}
   </div>
 
-  <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_260px] md:items-start">
+  <div class="grid gap-4 luas:contents">
     <!-- arena -->
-    <div class="relative mx-auto aspect-square w-full max-w-[min(560px,max(17rem,calc(100dvh-25rem)))] short:max-w-[max(15rem,calc(100dvh-27rem))] rounded-full border-4 border-tint/10 [container-type:inline-size] {v.twist === 'fast' || v.twist === 'double' ? 'arena-hot' : 'arena'}">
+    <div class="roda relative mx-auto aspect-square w-full max-w-[min(100%,calc(var(--isi)-16rem))] luas:max-w-[min(100%,var(--isi))] rounded-full border-4 border-tint/10 [container-type:inline-size] {v.twist === 'fast' || v.twist === 'double' ? 'arena-hot' : 'arena'}">
       <div class="absolute inset-[18%] rounded-full border-2 border-dashed border-tint/10"></div>
 
       <!-- dibungkus: sudut kotak yang berputar tidak boleh melebarkan halaman HP -->
@@ -127,7 +127,7 @@
     </div>
 
     <!-- jawaban yang sudah disebut -->
-    <div class="card !p-4">
+    <div class="disebut card !p-4">
       <h3 class="mb-2 font-bold">Sudah disebut</h3>
       <div class="flex flex-wrap gap-1.5">
         {#each v.said as s}<span class="chip rise bg-emerald-400/15 text-emerald-200" title="oleh {nameOf(s.by)}">{s.text}</span>{/each}
@@ -138,7 +138,7 @@
 
   {#if v.phase === 'turn'}
     <!-- sticky: di HP input tetap terlihat tanpa scroll -->
-    <div class="card sticky bottom-2 z-20 flex flex-col gap-3">
+    <div class="jawab card sticky bottom-2 z-20 flex flex-col gap-3">
       <Timer left={v.left_ms} total={v.total_ms} />
       {#if myTurn}
         <form class="flex gap-2 {shake ? 'shake' : ''}" onsubmit={submit}>
@@ -146,7 +146,7 @@
             autocapitalize="off" spellcheck="false" bind:value={answer} oninput={onInput} aria-label="Jawaban" />
           <button class="btn-primary">Jawab</button>
         </form>
-        <p class="text-center text-sm text-muted short:hidden">Salah ketik sedikit tidak apa-apa, asal jawabannya benar. Jawaban salah boleh dicoba lagi selama waktu masih ada.</p>
+        <p class="text-center text-sm text-muted max-sm:hidden short:hidden">Salah ketik sedikit tidak apa-apa, asal jawabannya benar. Jawaban salah boleh dicoba lagi selama waktu masih ada.</p>
       {:else}
         <p class="text-center text-lg">Giliran <b class="text-amber-300">{nameOf(v.cur)}</b>…</p>
       {/if}
@@ -155,7 +155,7 @@
       {/if}
     </div>
   {:else if fb}
-    <p class="pop text-center text-lg font-semibold {fb.kind === 'ok' ? 'text-emerald-300' : fb.kind === 'bad' ? 'text-rose-300' : 'text-amber-300'}">{fb.text}</p>
+    <p class="jawab pop text-center text-lg font-semibold {fb.kind === 'ok' ? 'text-emerald-300' : fb.kind === 'bad' ? 'text-rose-300' : 'text-amber-300'}">{fb.text}</p>
   {/if}
 
 
@@ -197,7 +197,7 @@
 
   {#if v.phase === 'over'}
     <!-- order-first: hasil di atas roda, langsung terlihat -->
-    <div class="card order-first flex flex-col items-center gap-4 text-center">
+    <div class="jawab card order-first flex flex-col items-center gap-4 text-center">
       <span class="text-7xl">{v.winner ? avatarOf(v.winner) : '🤝'}</span>
       {#if v.teams && v.winner}
         <h2 class="text-3xl font-bold">{teamWin(v.players, v.winner)}</h2>
@@ -215,6 +215,12 @@
 </div>
 
 <style>
+  /* jendela mendatar: roda di kiri, topik + jawaban di kanan */
+  :global([data-luas]) .dor { display: grid; grid-template: 'roda topik' auto 'roda jawab' auto 'roda disebut' minmax(0, 1fr) / minmax(0, 1fr) 25rem; min-height: var(--isi); }
+  :global([data-luas]) .topik { grid-area: topik; }
+  :global([data-luas]) .roda { grid-area: roda; align-self: center; }
+  :global([data-luas]) .disebut { grid-area: disebut; max-height: 100%; overflow-y: auto; }
+  :global([data-luas]) .jawab { grid-area: jawab; position: relative; bottom: auto; }
   .arena { background: radial-gradient(circle, rgb(139 92 246 / .3), transparent 62%), repeating-conic-gradient(rgb(139 92 246 / .13) 0 15deg, transparent 0 30deg); }
   .arena-hot { background: radial-gradient(circle, rgb(244 63 94 / .35), transparent 62%), repeating-conic-gradient(rgb(251 146 60 / .2) 0 15deg, transparent 0 30deg); }
   .bullet { animation: fly 0.25s ease-in forwards; }

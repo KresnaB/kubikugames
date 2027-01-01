@@ -3,6 +3,7 @@
   import { art } from '../lib/party.js'
   import { sfx } from '../lib/sound.svelte.js'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
 
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -66,10 +67,10 @@
     <p class="text-center text-sm text-rose-300">Kamu sudah tereliminasi: tidak boleh memberi petunjuk, ikut diskusi, voting, atau membocorkan katamu.</p>
   {/if}
 
-  {#if v.phase !== 'over'}<Timer left={v.left_ms} total={v.total_ms} />{/if}
+  {#if v.phase !== 'over'}<div use:pindah={'kepala'}><Timer left={v.left_ms} total={v.total_ms} /></div>{/if}
 
   <!-- meja: petunjuk tiap pemain langsung di kartunya -->
-  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 luas:grid-cols-4">
     {#each v.players as p (p.id)}
       {@const can = v.phase === 'vote' && mine?.alive && !voted && v.cands.includes(p.id) && p.id !== me}
       {@const turn = p.id === v.cur && v.phase === 'clue'}

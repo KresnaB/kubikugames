@@ -2,6 +2,7 @@
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { rolling } from '../lib/rolling.svelte.js'
   import { ask } from '../lib/dialog.svelte.js'
   import { sfx } from '../lib/sound.svelte.js'
@@ -107,15 +108,15 @@
 </script>
 
 <!-- papan selalu muat setinggi layar (tanpa scroll); panel di samping (desktop) atau di bawah papan (HP), ukurannya tetap supaya papan tidak bergeser -->
-<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_260px] luas:items-start">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class={v.phase === 'over' ? 'invisible' : ''}><Timer left={v.left_ms} total={v.total_ms} /></div>
+    <div use:pindah={'kepala'} class={v.phase === 'over' ? 'invisible' : ''}><Timer left={v.left_ms} total={v.total_ms} /></div>
 
     <!-- papan -->
     <!-- papan besar di HP bisa digeser horizontal (petak minimal 26px supaya tetap bisa diketuk) -->
     <div class="-mx-1 overflow-x-auto px-1 pb-1">
     <div class="relative mx-auto aspect-square w-full select-none overflow-hidden rounded-3xl border-4 border-ink shadow-2xl shadow-violet-900/40"
-      style="max-width:min({N * 44}px, calc(100dvh - 11rem));min-width:{N * 22}px">
+      style="max-width:min({N * 44}px, var(--isi));min-width:{N * 22}px">
       <div class="absolute inset-0 grid" style="grid-template-columns:repeat({N},1fr);grid-template-rows:repeat({N},1fr)">
         {#each { length: N * N } as _, k}
           {@const r = Math.floor(k / N)}
@@ -189,9 +190,9 @@
     </div>
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <!-- kartu aksi: tinggi tetap, isi berganti tanpa menggeser yang lain -->
-    <div class="card relative flex min-h-[11.5rem] lg:min-h-[17rem] flex-col gap-2.5 !p-3.5 {myTurn ? 'my-turn' : ''}">
+    <div class="card relative flex min-h-[11.5rem] luas:min-h-[17rem] flex-col gap-2.5 !p-3.5 {myTurn ? 'my-turn' : ''}">
       {#if v.phase === 'over'}
         <p class="text-center text-5xl">{v.winner ? avatarOf(v.winner) : '🤝'}</p>
         <p class="text-center text-xl font-bold">{v.winner ? `${nameOf(v.winner)} bertahan sampai akhir!` : 'Tidak ada yang selamat'}</p>
@@ -259,7 +260,7 @@
       {/each}
     </div>
 
-    <div class="card !p-3.5">
+    <div class="card riwayat !p-3.5">
       <h3 class="mb-1.5 font-bold">Kabar pasar</h3>
       <ul class="flex h-32 flex-col gap-1.5 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : 'text-fg'}">{l}</li>{/each}

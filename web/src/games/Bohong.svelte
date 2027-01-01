@@ -11,6 +11,7 @@
   import HIcon from '../lib/HIcon.svelte'
   import PlayCard, { rankStr, cardLabel } from '../lib/PlayCard.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   let v = $derived(net.st.view)
@@ -100,9 +101,9 @@
 <!-- templat punggung kartu untuk animasi terbang -->
 <span class="pointer-events-none fixed -left-[999px] top-0 w-16" aria-hidden="true" bind:this={backEl}><PlayCard class="w-16" /></span>
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       <span class="chip">{v.decks} dek</span>
       <div class="min-w-32 flex-1 {live ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
     </div>
@@ -242,7 +243,7 @@
     {/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Pemain</h3>
       {#each v.players as p (p.id)}
@@ -252,7 +253,7 @@
         </div>
       {/each}
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

@@ -69,8 +69,27 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.005em; }
 ::selection { background: color-mix(in oklab, var(--brand) 30%, transparent); }
 
 /* permukaan "kardus": garis tegas + bibir bawah, tanpa blur dan tanpa glow */
-/* laptop pendek: panggung game kartu dipadatkan supaya kartu di tangan tidak jatuh ke bawah layar */
-@custom-variant short (@media (min-width: 64rem) and (max-height: 880px));
+@custom-variant pendek (@media (min-width: 64rem) and (max-height: 880px)); /* laptop pendek */
+/* isi jendela game 2D (Panggung.svelte). luas = jendelanya mendatar: dua kolom; short = tingginya terbatas: dipadatkan supaya muat tanpa digulir */
+@custom-variant luas (&:where([data-luas] *));
+@custom-variant short (&:where([data-luas] *));
+/* jendela semua game, 2D dan 3D: satu ukuran untuk semuanya */
+.jendela {
+  position: relative; overflow: hidden; width: 100%; aspect-ratio: 9 / 15.5; max-height: calc(100dvh - 1rem);
+  border-radius: 1.25rem; border: 1.5px solid var(--line);
+  @media (min-width: 40rem) { aspect-ratio: 16 / 10; }
+  &.penuh { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100dvh; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; }
+}
+/* kolom samping di jendela mendatar: setinggi jendela, kartu riwayat mengisi sisanya dan digulir sendiri */
+[data-luas] .sisi { min-height: 0; overflow-y: auto; scrollbar-width: none; padding: .7rem .2rem .25rem; margin: -.7rem -.2rem 0; box-sizing: content-box; height: calc(var(--isi) - .25rem); }
+[data-luas] .sisi > * { flex: none; }
+[data-luas] .sisi > .riwayat { display: flex; flex: 1 1 0; min-height: 6.5rem; flex-direction: column; }
+[data-luas] .sisi > .riwayat > :last-child { height: auto; max-height: none; flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.tombol-jendela {
+  display: inline-flex; min-height: 2.1rem; min-width: 2.1rem; align-items: center; justify-content: center; gap: .35rem; white-space: nowrap; pointer-events: auto;
+  border-radius: .75rem; background: rgb(20 17 36 / .82); padding: .25rem .6rem; font-size: .75rem; font-weight: 700; color: #fff;
+  &:hover { background: #3a2f78; }
+}
 @utility card { border-radius: 1.25rem; border: 1.5px solid var(--line); background-color: var(--surface); padding: 1.25rem; box-shadow: 0 3px 0 var(--lip); }
 @utility btn {
   @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display font-semibold select-none disabled:pointer-events-none disabled:opacity-45;

@@ -7,6 +7,7 @@
   import { sfx } from '../lib/sound.svelte.js'
   import TeamTag, { teamName } from '../lib/TeamTag.svelte'
   import { net, act, onEv, nameOf, avatarOf, toast } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
 
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
@@ -43,7 +44,7 @@
   }
 </script>
 
-<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_260px]">
   <div class="flex flex-col gap-3">
     <div class="card flex flex-wrap items-center gap-3 !py-3">
       <span class="chip">Giliran {v.turn}/{v.turns}</span>
@@ -59,9 +60,9 @@
         </div>
       {/if}
     </div>
-    {#if v.phase === 'draw'}<Timer left={v.left_ms} total={v.total_ms} />{/if}
+    {#if v.phase === 'draw'}<div use:pindah={'kepala'}><Timer left={v.left_ms} total={v.total_ms} /></div>{/if}
 
-    <div class="relative short:mx-auto short:w-full short:max-w-[max(24rem,calc((100dvh-26rem)*4/3))]">
+    <div class="relative short:mx-auto short:w-full short:max-w-[calc((var(--isi)-9.5rem)*4/3)]">
       <Canvas bind:this={cv} drawing={drawer && v.phase === 'draw'} live limit={v.twist === 'ink' ? v.ink : 0} oneColor={v.twist === 'color'}
         onstroke={(s) => act({ a: 'stroke', s })} onundo={() => act({ a: 'undo' })} onclear={() => act({ a: 'clear' })} />
 
@@ -131,7 +132,7 @@
     {/if}
   </div>
 
-  <div class="flex flex-col gap-3">
+  <div class="sisi flex flex-col gap-3">
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Skor</h3>
       {#if v.teams}
@@ -147,7 +148,7 @@
         </div>
       {/each}
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Tebakan</h3>
       <div bind:this={box} class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each feed as f}

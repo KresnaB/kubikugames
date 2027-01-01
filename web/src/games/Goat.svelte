@@ -2,6 +2,7 @@
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { kotak, pindah } from '../lib/slot.js'
   import { untrack } from 'svelte'
   import { sfx } from '../lib/sound.svelte.js'
 
@@ -76,7 +77,7 @@
   let shakerEl = $state()
   // dadu terbang dari mulut bumbung ke tempatnya di baris dadu, berputar sambil melengkung
   function flyFrom(node) {
-    const f = shakerEl?.getBoundingClientRect(), t = node.getBoundingClientRect()
+    const f = (shakerEl && kotak(shakerEl)), t = kotak(node)
     if (!f || calm) return
     const dx = f.left + f.width * 0.7 - (t.left + t.width / 2), dy = f.top + f.height * 0.2 - (t.top + t.height / 2)
     node.animate([
@@ -181,16 +182,16 @@
     style="background:{G[c].hex}">{val}</span>
 {/snippet}
 
-<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px] luas:items-start">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex items-center gap-2">
+    <div use:pindah={'kepala'} class="flex items-center gap-2">
       <span class="chip shrink-0">Etape {v.leg}</span>
       <div class="min-w-24 flex-1 {v.phase === 'turn' ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
     </div>
 
     <!-- papan: lintasan 16 petak mengelilingi lapangan tengah -->
     <div class="relative mx-auto aspect-square w-full select-none rounded-3xl border-4 border-ink shadow-2xl shadow-emerald-900/40"
-      style="max-width:min(680px, calc(100dvh - 11rem));background:{ART.board ? `url(${ART.board}) center/100% 100%` : 'radial-gradient(circle at 50% 45%,#65a30d,#3f6212 75%)'}">
+      style="max-width:min(680px, var(--isi));background:{ART.board ? `url(${ART.board}) center/100% 100%` : 'radial-gradient(circle at 50% 45%,#65a30d,#3f6212 75%)'}">
       {#each { length: 16 } as _, k}
         {@const s = k + 1}
         {@const [r, c] = cellOf(s)}
@@ -260,9 +261,9 @@
     </div>
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
     <!-- kartu aksi: tinggi minimum tetap supaya panel di bawahnya tidak bergeser -->
-    <div class="card relative h-[16rem] !p-3.5 {myTurn ? 'my-turn' : ''}"><div class="flex h-full flex-col gap-2.5 overflow-y-auto">
+    <div class="card relative h-[16rem] luas:h-[14rem] !p-3.5 {myTurn ? 'my-turn' : ''}"><div class="flex h-full flex-col gap-2.5 overflow-y-auto">
       {#if v.phase === 'over'}
         <p class="text-center text-xl font-bold">🏆 {ranking.filter((p) => p.money === ranking[0].money).map((p) => `${avatarOf(p.id)} ${p.name}`).join(' & ')} menang!</p>
         {#if finRes}
@@ -363,7 +364,7 @@
       {/each}
     </div>
 
-    <div class="card !p-3.5">
+    <div class="card riwayat !p-3.5">
       <h3 class="mb-1.5 font-bold">Riwayat</h3>
       <ul class="flex h-36 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.log.length - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

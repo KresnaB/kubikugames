@@ -13,12 +13,14 @@
 </script>
 
 <script>
-  import { untrack } from 'svelte'
+  import { getContext, untrack } from 'svelte'
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, onEv, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
+  const jendela = getContext('panggung')
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
   let race = $derived(v.mode === 'race')
@@ -128,9 +130,27 @@
   </span>
 {/snippet}
 
-<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+{#snippet tuts()}
+      <div class="flex w-full max-w-[30rem] flex-col gap-2">
+        <div class="grid grid-cols-2 gap-2 max-sm:order-last max-sm:grid-cols-1">
+          <button class="btn-ghost !py-2 {noteMode ? '!bg-amber-400 !text-ink' : ''}" onclick={() => (noteMode = !noteMode)} aria-pressed={noteMode}>✏️ Catatan {noteMode ? 'ON' : 'OFF'}</button>
+          <button class="btn-ghost !py-2 max-sm:hidden" onclick={erase}>⌫ Hapus</button>
+        </div>
+        <!-- HP: 5 kolom x 2 baris supaya tiap tombol cukup besar untuk jari; layar lebar: satu baris -->
+        <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-9 sm:gap-1 luas:grid-cols-3 luas:gap-1.5">
+          {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as n (n)}
+            <button class="relative min-h-12 rounded-xl bg-tint/10 py-2.5 text-2xl font-bold transition hover:bg-tint/20 active:scale-95 {counts[n] >= 9 ? 'opacity-30' : ''} {noteMode ? 'text-amber-200' : ''}"
+              onclick={() => press(n)}>{n}<span class="absolute right-1.5 top-0.5 text-[10px] font-normal text-muted">{Math.max(0, 9 - counts[n]) || ''}</span></button>
+          {/each}
+          <button class="rounded-xl bg-tint/10 py-2.5 text-xl font-bold transition hover:bg-tint/20 active:scale-95 sm:hidden" onclick={erase} aria-label="Hapus">⌫</button>
+        </div>
+        <p class="hidden text-center text-xs text-faint sm:block">Keyboard: angka 1-9, panah untuk pindah, Backspace hapus, N catatan.</p>
+      </div>
+{/snippet}
+
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_300px]">
   <div class="flex min-w-0 flex-col items-center gap-3">
-    <div class="flex w-full flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex w-full flex-wrap items-center gap-2">
       <span class="chip font-bold">{race ? '⚡ Balap' : '🔥 Hardcore'}</span>
       <span class="chip">{DIFF[v.diff]}</span>
       {#if race && meP}<span class="chip font-bold tabular-nums" style="color:color-mix(in srgb,{color[me]} 55%,var(--fg))">{meP.score} poin</span>{/if}
@@ -160,7 +180,7 @@
     {/if}
 
     <!-- papan -->
-    <div class="grid aspect-square w-full max-w-[min(100%,30rem)] short:max-w-[calc(100dvh-25rem)] grid-cols-9 overflow-hidden rounded-xl border-[3px] border-slate-700 bg-white shadow-lg select-none dark:border-slate-950 dark:bg-slate-800" role="grid" aria-label="Papan sudoku">
+    <div class="grid aspect-square w-full max-w-[min(100%,30rem)] short:max-w-[calc(var(--isi)-4.5rem)] grid-cols-9 overflow-hidden rounded-xl border-[3px] border-slate-700 bg-white shadow-lg select-none dark:border-slate-950 dark:bg-slate-800" role="grid" aria-label="Papan sudoku">
       {#each mine as d, i (i)}
         {@const given = !!v.given[i]}
         {@const lockd = locked.has(i)}
@@ -183,26 +203,11 @@
       {/each}
     </div>
 
-    {#if v.mine && !over}
-      <div class="flex w-full max-w-[30rem] flex-col gap-2">
-        <div class="grid grid-cols-2 gap-2 max-sm:order-last max-sm:grid-cols-1">
-          <button class="btn-ghost !py-2 {noteMode ? '!bg-amber-400 !text-ink' : ''}" onclick={() => (noteMode = !noteMode)} aria-pressed={noteMode}>✏️ Catatan {noteMode ? 'ON' : 'OFF'}</button>
-          <button class="btn-ghost !py-2 max-sm:hidden" onclick={erase}>⌫ Hapus</button>
-        </div>
-        <!-- HP: 5 kolom x 2 baris supaya tiap tombol cukup besar untuk jari; layar lebar: satu baris -->
-        <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-9 sm:gap-1">
-          {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as n (n)}
-            <button class="relative min-h-12 rounded-xl bg-tint/10 py-2.5 text-2xl font-bold transition hover:bg-tint/20 active:scale-95 {counts[n] >= 9 ? 'opacity-30' : ''} {noteMode ? 'text-amber-200' : ''}"
-              onclick={() => press(n)}>{n}<span class="absolute right-1.5 top-0.5 text-[10px] font-normal text-muted">{Math.max(0, 9 - counts[n]) || ''}</span></button>
-          {/each}
-          <button class="rounded-xl bg-tint/10 py-2.5 text-xl font-bold transition hover:bg-tint/20 active:scale-95 sm:hidden" onclick={erase} aria-label="Hapus">⌫</button>
-        </div>
-        <p class="hidden text-center text-xs text-faint sm:block">Keyboard: angka 1-9, panah untuk pindah, Backspace hapus, N catatan.</p>
-      </div>
-    {/if}
+    {#if v.mine && !over && !jendela.luas}{@render tuts()}{/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
+    {#if v.mine && !over && jendela.luas}{@render tuts()}{/if}
     <div class="card !p-4">
       <h3 class="mb-2 flex items-baseline font-bold">Klasemen<span class="ml-auto text-xs font-normal text-muted">{race ? 'menurut poin' : 'menurut progres'}</span></h3>
       <div class="flex flex-col gap-1.5">
@@ -223,7 +228,7 @@
         {/each}
       </div>
     </div>
-    <div class="card !p-4">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex max-h-32 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

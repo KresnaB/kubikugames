@@ -752,6 +752,46 @@ console.log('Biliar 3D')
   P.close(); L2.close()
 }
 
+// ---------- Air Hockey 3D ----------
+console.log('Air Hockey 3D')
+{
+  const { code: hc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(hc, 'Xena'), Y = client(hc, 'Yudi')
+  await X.connect(); await Y.connect()
+  await X.until((c) => c.st?.players.length === 2, '2 pemain hoki')
+  X.send({ t: 'pick', game: 'hoki' })
+  X.send({ t: 'settings', s: { target: 1, menit: 0, kejutan: '0' } })
+  await start(X)
+  await Promise.all([X, Y].map((c) => c.until((c) => c.v()?.phase === 'main', 'reli mulai', 8000)))
+  assert.deepEqual([X.v().skor, X.v().jam_ms, X.v().aktif.length], [[0, 0], null, 2])
+  const letak = (c) => c.evs.findLast((e) => e.k === 'h')
+  const P = byId([X, Y], X.v().players.find((p) => p.sisi === (X.v().keping[0][1] > 0 ? 0 : 1)).id) // pemilik keping pertama
+  const L = P === X ? Y : X, s = P.v().players.find((p) => p.id === P.st.me).sisi ? -1 : 1, aku = (e, c) => e.m.find((m) => m[0] === c.st.me)
+  // pemukul lawan dibawa ke garis tengah: tidak boleh menyeberang, dan letaknya dijepit di dalam meja
+  for (let n = 1; n < 24; n += 4) { L.act({ a: 'g', n, p: Array(4).fill([99, s * 9]).flat() }); await sleep(70) }
+  await sleep(150)
+  const l = aku(letak(P), L); assert.ok(l[2] * s < 0 && l[2] * s > -1 && l[1] > 4 && l[1] <= 5 && l[3] === 24, `pemukul lawan ${l}`)
+  // P mendekati kepingnya dari belakang lalu memukul lurus ke gawang yang kosong
+  let n = 0, z = 6.5
+  const dorong = setInterval(() => { const p = []; for (let i = 0; i < 2; i++) { z = Math.max(1, z - 0.3); p.push(0, s * z) } P.act({ a: 'g', n: n + 1, p }); n += 2 }, 33)
+  const [g1, g2] = await Promise.all([P.ev('gol'), L.ev('gol')]); clearInterval(dorong)
+  assert.deepEqual([g1.oleh, g1.sisi, g2.oleh], [P.st.me, s > 0 ? 0 : 1, P.st.me])
+  assert.ok(aku(letak(L), P)[3] > 10, 'nomor sampel yang sudah dipakai dikirim balik')
+  await X.until((c) => c.v().phase === 'over', 'tamat di gol pertama'); await Y.until((c) => c.v().phase === 'over', 'tamat')
+  assert.deepEqual(Y.v().winners, [P.st.me]); assert.equal(Y.v().players.find((p) => p.id === P.st.me).gol, 1)
+  ok('pukulan ke gawang kosong jadi gol, sama di kedua layar, tamat di target')
+  // bergiliran 1 lawan 1 dengan bot; yang putus digantikan dan bisa kembali
+  X.send({ t: 'lobby' }); await X.until((c) => c.st.view === null, 'lobi')
+  X.send({ t: 'bots', on: true, total: 4, level: 2 }); X.send({ t: 'settings', s: { target: 15, serentak: '1' } })
+  await start(X)
+  await X.until((c) => c.v()?.phase === 'main', 'main lagi', 8000)
+  assert.ok(X.v().bergilir && X.v().aktif.length === 2 && X.v().players.length === 4)
+  Y.close(); await X.until((c) => c.v().players.find((p) => p.id === Y.st.me).on === false, 'terputus')
+  const Y2 = client(hc, 'Yudi', Y.token); await Y2.connect(); await Y2.ev('h')
+  assert.ok(Y2.v().players.find((p) => p.id === Y2.st.me).on); ok('bergiliran dengan bot, sambung ulang di tengah reli')
+  X.close(); Y2.close()
+}
+
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
 // hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
 if (/127\.0\.0\.1|localhost/.test(BASE)) {

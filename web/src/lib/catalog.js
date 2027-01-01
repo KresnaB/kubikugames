@@ -22,6 +22,7 @@ const pokerIcon = Object.values(import.meta.glob('../assets/games/poker.svg', { 
 const blackjackIcon = Object.values(import.meta.glob('../assets/games/blackjack.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const sudokuIcon = Object.values(import.meta.glob('../assets/games/sudoku.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const kartIcon = Object.values(import.meta.glob('../assets/games/kart.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const hokiIcon = Object.values(import.meta.glob('../assets/games/hoki.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -361,6 +362,25 @@ export const GAMES = {
       { k: 'tingkat', label: 'Tingkat', def: 'mudah', options: [['mudah', 'Mudah'], ['sedang', 'Sedang'], ['sulit', 'Sulit']] },
       { k: 'waktu', label: 'Mode', def: 'waktu', options: [['waktu', 'Pakai waktu'], ['santai', 'Santai, tanpa waktu']] },
       { k: 'main', label: 'Papan', def: 'tur', options: [['tur', 'Lanjut sampai papan terakhir'], ['satu', 'Satu papan saja']] },
+    ],
+  },
+  hoki: {
+    name: 'Air Hockey 3D', icon: hokiIcon, min: 2, max: 8, color: 'from-rose-500 via-fuchsia-600 to-sky-400', bots: true,
+    cat: 'papan', tag: 'Meja angin neon: pukul kepingnya, jaga gawangmu!',
+    desc: 'Air hockey 3D yang cepat untuk 2 sampai 8 pemain. Gerakkan pemukulmu, pantulkan keping lewat dinding, dan bobol gawang lawan. Main satu lawan satu atau beregu, bisa juga lawan bot.',
+    how: [
+      'Gerakkan tetikus atau geser jari di meja: pemukulmu mengikutinya. Bisa juga dengan W A S D atau tombol panah. Gawangmu selalu di sisi bawah, dan pemukul tidak bisa melewati garis tengah.',
+      'Makin cepat pemukulmu bergerak saat menyentuh keping, makin keras pukulannya. Keping memantul di dinding, jadi tembakan miring sering lebih sulit ditahan.',
+      'Pemain dibagi dua tim: Merah dan Biru. Yang pertama mencapai jumlah gol target menang. Kalau waktunya habis, skor tertinggi menang. Kalau seri, gol berikutnya yang menentukan.',
+      'Keping hanya boleh berada di satu sisi selama 7 detik. Lewat dari itu, keping diberikan ke lawan.',
+      'Kejutan: arahkan keping ke lingkaran berlambang untuk mengambilnya. Dua keping sekaligus, pemukul besar, gawang lawan melebar, atau tameng yang menahan satu gol.',
+      'Lebih dari 2 pemain: semua turun bersamaan, atau pilih bergiliran 1 lawan 1 atau 2 lawan 2 tiap reli. Kalau jumlah tim tidak sama, tim yang lebih sedikit mendapat pemukul lebih besar.',
+    ],
+    settings: [
+      { k: 'target', label: 'Gol untuk menang', def: 7, min: 1, max: 15 },
+      { k: 'menit', label: 'Waktu (0 = tanpa batas)', def: 5, min: 0, max: 15, unit: 'menit' },
+      { k: 'serentak', label: 'Yang turun bersamaan', def: 'semua', options: [['semua', 'Semua pemain'], ['1', 'Bergiliran 1 lawan 1'], ['2', 'Bergiliran 2 lawan 2']] },
+      { k: 'kejutan', label: 'Kejutan', def: '1', options: [['1', 'Ada'], ['0', 'Tanpa kejutan']] },
     ],
   },
   biliar: {

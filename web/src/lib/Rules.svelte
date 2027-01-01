@@ -1,12 +1,18 @@
 <script>
   // tombol "Aturan" yang membuka pop-up (dialog bawaan browser: Esc & klik di luar menutup)
+  // di dalam jendela game 2D (Panggung) tombolnya pindah ke baris atas jendela
   // compact = tombol kecil (mis. di baris atas game), selain itu kartu selebar kolom
+  import { getContext } from 'svelte'
   import Icon from './Icon.svelte'
+  import { pindah } from './slot.js'
   let { title = 'Aturan', compact = false, children } = $props()
   let dlg = $state()
+  const jendela = getContext('panggung')
 </script>
 
-{#if compact}
+{#if jendela}
+  <button type="button" use:pindah={'alat'} class="tombol-jendela" onclick={() => dlg.showModal()} aria-label={title} title={title}><Icon name="book" class="size-4" /><span class="max-sm:hidden">Aturan</span></button>
+{:else if compact}
   <button class="btn-ghost shrink-0 !px-3 !py-1.5 text-sm" onclick={() => dlg.showModal()}><Icon name="book" class="size-4" />{title}</button>
 {:else}
   <button class="card flex w-full items-center gap-2 !p-3.5 text-left text-sm font-bold transition hover:bg-tint/10" onclick={() => dlg.showModal()}>

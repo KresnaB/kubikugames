@@ -4,6 +4,8 @@
   import Rules from '../lib/Rules.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, avatarOf, onEv } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
   import { bsfx, preloadBiliar } from './biliarSound.js'
 
   let v = $derived(net.st.view)
@@ -16,7 +18,7 @@
 
   let stageEl = $state(), canvasEl = $state(), engine = null, mod = $state.raw(null)
   let siap3d = $state(false), galat = $state('')
-  let isFs = $state(false), pseudoFs = $state(false), full = $derived(isFs || pseudoFs)
+  let full = $derived(layar.penuh)
   let kamera = $state('stik'), tenaga = $state(0), efek = $state({ x: 0, y: 0 }), terkirim = $state(-1)
   let bisaPukul = $derived(giliranku && terkirim !== v.no)
   const bola = (n) => mod?.ikonBola(n)
@@ -52,7 +54,7 @@
     else if (e.k === 'bidik') { if (e.id !== me) engine?.bidikan(e) }
     else if (e.k === 'taruh') { if (e.id !== me) engine?.taruhLain(e.x, e.z) }
   })
-  onDestroy(() => { lepasEv(); clearTimeout(tBidik); clearTimeout(tTaruh); cancelAnimationFrame(rafIsi); if (document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {}) })
+  onDestroy(() => { lepasEv(); clearTimeout(tBidik); clearTimeout(tTaruh); cancelAnimationFrame(rafIsi); if (layar.penuh) layarPenuh(false) })
   let noLama = null
   $effect(() => {
     if (!siap3d) return
@@ -142,20 +144,7 @@
   const stopPutar = () => clearInterval(tPutar)
   onDestroy(() => clearInterval(tPutar))
   function gantiKamera() { kamera = kamera === 'stik' ? 'atas' : 'stik'; engine?.setMode(kamera) }
-  async function toggleFs() {
-    if (full) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() { isFs = document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl; if (!isFs) pseudoFs = false }
+  const toggleFs = () => layarPenuh()
 
   // ---------- waktu ----------
   let sisa = $state(0)
@@ -183,14 +172,13 @@
 </script>
 
 <svelte:window onkeydown={onKey} onkeyup={onKeyUp} onblur={() => { if (isi) { isi = 0; aturTenaga(0) } }} />
-<svelte:document onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} />
 
 {#snippet ikon(n, cls = 'size-5')}<img src={bola(n)} alt={n === 0 ? 'bola putih' : `bola ${n}`} class="{cls} shrink-0" draggable="false" />{/snippet}
 {#snippet pip(p)}{#if v.target > 1}<span class="flex gap-0.5" title="Menang {p.menang} dari {v.target} ronde">{#each Array(v.target) as _, i (i)}<i class="size-2 rounded-full {i < p.menang ? 'bg-[#ffd23d]' : 'bg-white/25'}"></i>{/each}</span>{/if}{/snippet}
 
 <div class="flex flex-col gap-3">
   <div bind:this={stageEl} data-theme="dark"
-    class="stage overflow-hidden text-white select-none {full ? 'fixed inset-0 z-50 h-dvh w-screen' : 'relative aspect-[9/15.5] max-h-[calc(100dvh-1rem)] w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10]'}">
+    class="stage jendela text-white select-none {full ? 'penuh' : ''}">
     <canvas bind:this={canvasEl} use:roda class="block size-full" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}
       aria-label="Meja biliar. Seret untuk membidik, panah kiri dan kanan untuk menggeser halus, tahan spasi untuk memukul."></canvas>
 
@@ -229,7 +217,7 @@
           <span class="chip">{MODE[v.mode]}{#if v.target > 1}<span class="opacity-70">ronde {v.ronde}</span>{/if}{#if v.mode !== 8 && v.sasaran[0]}<span class="flex items-center gap-1 opacity-90">berikutnya {@render ikon(v.sasaran[0], 'size-4')}</span>{/if}</span>
           <div class="pointer-events-auto flex gap-1.5">
             <button type="button" class="tool" onclick={gantiKamera} title="Ganti kamera (C)">{kamera === 'stik' ? 'Dari atas' : 'Dari stik'}</button>
-            <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)">{full ? 'Keluar' : 'Penuh'}</button>
+            <TombolLayar />
           </div>
         </div>
       </div>

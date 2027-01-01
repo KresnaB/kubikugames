@@ -17,6 +17,8 @@
   import Rules from '../lib/Rules.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, avatarOf } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
   import { msfx, preloadMahyong } from './mahyongSound.js'
 
   let v = $derived(net.st.view)
@@ -30,7 +32,7 @@
 
   let stageEl = $state(), canvasEl = $state(), engine = null, mod = $state.raw(null)
   let siap3d = $state(false), galat = $state('')
-  let isFs = $state(false), pseudoFs = $state(false), full = $derived(isFs || pseudoFs)
+  let full = $derived(layar.penuh)
   let jangkar = $state.raw([]), atasTangan = $state(78), tegak = $state(false)
   let pilih = $state(null) // jenis ubin yang sedang diangkat
   const LS = 'kubiku:mahyong'
@@ -69,7 +71,7 @@
     })()
     return () => { gone = true; ro?.disconnect(); engine?.dispose(); engine = null }
   })
-  onDestroy(() => { clearTimeout(tSeru); clearTimeout(tHasil); if (document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {}) })
+  onDestroy(() => { clearTimeout(tSeru); clearTimeout(tHasil); if (layar.penuh) layarPenuh(false) })
   $effect(() => { if (!siap3d) return; const x = v, s = saya; untrack(() => engine.set(x, s)) })
 
   // ---------- seruan, bunyi, dan layar hasil ----------
@@ -143,20 +145,7 @@
     else return
     e.preventDefault()
   }
-  async function toggleFs() {
-    if (full) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() { isFs = document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl; if (!isFs) pseudoFs = false }
+  const toggleFs = () => layarPenuh()
   function gantiSudut() { sudut = !sudut; engine?.setSudut(sudut); try { localStorage.setItem(LS, sudut ? '1' : '0') } catch {} }
 
   // ---------- bantuan: menunggu ubin apa ----------
@@ -184,13 +173,12 @@
 </script>
 
 <svelte:window onkeydown={onKey} />
-<svelte:document onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} />
 
 {#snippet ubin(k, cls = 'w-7')}<img src={img(k)} alt={nama(k)} title={nama(k)} class="ubin {cls}" draggable="false" />{/snippet}
 
 <div class="flex flex-col gap-3">
   <div bind:this={stageEl} data-theme="dark"
-    class="stage overflow-hidden text-white select-none {full ? 'fixed inset-0 z-50 h-dvh w-screen' : 'relative aspect-[9/15.5] max-h-[calc(100dvh-1rem)] w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10]'}">
+    class="stage jendela text-white select-none {full ? 'penuh' : ''}">
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <canvas bind:this={canvasEl} class="block size-full" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={() => (tekan = null)} onpointerleave={(e) => !sentuh(e) && engine?.setPilih(null)}
       aria-label="Meja mahyong. Panah kiri dan kanan memilih ubin, Enter membuang."></canvas>
@@ -207,7 +195,7 @@
         </div>
         <div class="pointer-events-auto flex gap-1.5">
           <button type="button" class="tool" aria-pressed={sudut} onclick={gantiSudut} title="Angka kecil di sudut ubin" aria-label="Angka di sudut ubin">{sudut ? '1 2 3' : 'Polos'}</button>
-          <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)">{full ? 'Keluar' : 'Penuh'}</button>
+          <TombolLayar />
         </div>
       </div>
 

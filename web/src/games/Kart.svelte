@@ -5,6 +5,8 @@
   import Icon from '../lib/Icon.svelte'
   import { GAMES } from '../lib/catalog.js'
   import { net, act, onEv, nameOf } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
   import { ksfx, engineHum, preloadKart } from './kartSound.js'
   import { CHARS, COLORS } from './kartChars.js'
 
@@ -48,7 +50,6 @@
   let faces = $state.raw({ chars: [], v: [], w: [], g: [] })
 
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
-  let isFs = $state(false), pseudoFs = $state(false)
   let touchUi = $state(coarse)
   let autoGas = $state(coarse)
   let camFar = $state(false)
@@ -321,29 +322,12 @@
   onDestroy(() => {
     clearTimeout(bannerT)
     engineHum(null)
-    if (document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {})
+    if (layar.penuh) layarPenuh(false)
     try { screen.orientation?.unlock?.() } catch {}
   })
 
   // ---------- layar penuh ----------
-  async function toggleFs() {
-    if (isFs || pseudoFs) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-      if (touchUi) await screen.orientation?.lock?.('landscape').catch(() => {})
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() {
-    isFs = document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl
-    if (!isFs) { pseudoFs = false; try { screen.orientation?.unlock?.() } catch {} }
-  }
+  const toggleFs = () => layarPenuh(undefined, { mendatar: true })
   function toggleCam() { camFar = !camFar; if (engine) engine.camFar = camFar }
 
   const fmt = (ms) => (ms ? `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, '0')}` : '--')
@@ -353,12 +337,12 @@
   let canGuard = $derived(hud.cnt === 1 && !hud.roll && [3, 4, 5].includes(hud.item)) // sama dengan can_trail di server
   let podium = $derived([...v.players].sort((a, b) => a.place - b.place))
   let tour = $derived(v.tour.length > 1)
-  let full = $derived(isFs || pseudoFs)
+  let full = $derived(layar.penuh)
   let stats = $derived(v.parts ? STATS.map((_, i) => v.parts.v[pick.v][2][i] + v.parts.w[pick.w][2][i] + v.parts.g[pick.g][2][i]) : [])
   let safe = $derived(full ? 'padding: max(.7rem, env(safe-area-inset-top)) max(.7rem, env(safe-area-inset-right)) max(.7rem, env(safe-area-inset-bottom)) max(.7rem, env(safe-area-inset-left))' : '')
 </script>
 
-<svelte:window onkeydown={(e) => onKey(e, true)} onkeyup={(e) => onKey(e, false)} onblur={releaseAll} onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} />
+<svelte:window onkeydown={(e) => onKey(e, true)} onkeyup={(e) => onKey(e, false)} onblur={releaseAll} />
 
 {#snippet charge(w)}
   <div class="flex gap-1 rounded-full bg-[#1b1430]/75 p-1.5" aria-hidden="true">
@@ -388,7 +372,7 @@
     bind:clientWidth={stageW}
     bind:clientHeight={stageH}
     data-theme="dark"
-    class="stage overflow-hidden select-none {full ? 'fixed inset-0 z-50 h-dvh w-screen' : `relative w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10] ${v.phase === 'pick' ? 'aspect-[5/8]' : 'aspect-[4/5]'}`}"
+    class="stage jendela select-none {full ? 'penuh' : ''}"
     ontouchstart={() => (touchUi = true)}
   >
     {#key v.track.id}<canvas bind:this={canvasEl} class="block size-full"></canvas>{/key}
@@ -437,9 +421,7 @@
             <div class="pointer-events-auto flex gap-1">
               <button type="button" class="tool" class:on={autoGas} onclick={() => (autoGas = !autoGas)} title="Gas otomatis" aria-pressed={autoGas}>Gas<span class="hidden sm:inline">&nbsp;otomatis</span></button>
               <button type="button" class="tool" onclick={toggleCam} title="Jarak kamera (C)" aria-label="Ganti jarak kamera"><Icon name="eye" class="size-4" /></button>
-              <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)" aria-label={full ? 'Keluar layar penuh' : 'Layar penuh'}>
-                {#if full}<Icon name="x" class="size-4" />{:else}<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>{/if}
-              </button>
+              <TombolLayar mendatar />
             </div>
             <canvas bind:this={miniEl} class="size-24 sm:size-36"></canvas>
           </div>
@@ -552,9 +534,7 @@
             </div>
             <div class="pointer-events-auto flex items-center gap-1.5">
               <span class="ink font-display text-3xl font-bold tabular-nums text-[#ffd23d] sm:text-5xl" role="timer" aria-label="Sisa waktu {pickLeft} detik">{pickLeft}</span>
-              <button type="button" class="tool" onclick={toggleFs} aria-label={full ? 'Keluar layar penuh' : 'Layar penuh'}>
-                {#if full}<Icon name="x" class="size-4" />{:else}<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>{/if}
-              </button>
+              <TombolLayar mendatar />
             </div>
           </div>
           {#if side}{@render riders()}{/if}

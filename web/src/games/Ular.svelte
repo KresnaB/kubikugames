@@ -3,6 +3,7 @@
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { rolling } from '../lib/rolling.svelte.js'
   import { sfx } from '../lib/sound.svelte.js'
   import TeamTag, { teamWin } from '../lib/TeamTag.svelte'
@@ -151,7 +152,7 @@
 {/snippet}
 
 <div class="flex flex-col gap-3">
-  <div class="flex items-center gap-2">
+  <div use:pindah={'kepala'} class="flex items-center gap-2">
     <span class="chip min-w-0 truncate">🗺️ {T.name} · {N}×{N} · {v.nd} 🎲</span>
     <div class="min-w-10 flex-1 {v.phase === 'roll' ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
     <Rules title="Aturan" compact>
@@ -167,10 +168,10 @@
     </Rules>
   </div>
 
-  <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+  <div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
     <!-- papan + baris start di bawahnya -->
     <div class="relative mx-auto w-full select-none overflow-hidden rounded-3xl border-4 border-ink shadow-2xl shadow-indigo-950/50"
-      style="aspect-ratio:{N}/{N + 1};max-width:min(720px, calc((100dvh - 12rem) * {N / (N + 1)}));background:{ART[`bg-${v.theme}`] ? `url(${ART[`bg-${v.theme}`]}) center/cover` : '#14532d'}">
+      style="aspect-ratio:{N}/{N + 1};max-width:min(720px, calc(var(--isi) * {N / (N + 1)}));background:{ART[`bg-${v.theme}`] ? `url(${ART[`bg-${v.theme}`]}) center/cover` : '#14532d'}">
       <div class="absolute inset-x-0 top-0 grid" style="height:{(N / (N + 1)) * 100}%;grid-template-columns:repeat({N},1fr)">
         {#each cells as c, j (c)}
           {@const jump = jumpAt(c)}
@@ -235,7 +236,7 @@
       {/if}
     </div>
 
-    <aside class="flex flex-col gap-3">
+    <aside class="sisi flex flex-col gap-3">
       <!-- tinggi tetap supaya kartu di bawahnya tidak bergeser -->
       <div class="card flex min-h-[12.5rem] flex-col items-center justify-center gap-3 !p-4 text-center {myTurn ? 'my-turn' : ''}">
         {#if v.phase === 'over'}
@@ -268,7 +269,7 @@
         {/each}
       </div>
 
-      <div class="card !p-4">
+      <div class="card riwayat !p-4">
         <h3 class="mb-2 font-bold">Riwayat</h3>
         <ul class="flex h-40 flex-col gap-1 overflow-y-auto text-sm">
           {#each v.log as l, i (v.lid - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

@@ -4,6 +4,8 @@
   import Rules from '../lib/Rules.svelte'
   import TeamTag, { teamName } from '../lib/TeamTag.svelte'
   import { net, act, onEv, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { layar, layarPenuh } from '../lib/layar.svelte.js'
+  import TombolLayar from '../lib/TombolLayar.svelte'
   import { sfx } from '../lib/sound.svelte.js'
   import { gsfx, gulir, preloadGundu } from './gunduSound.js'
   import { WARNA } from './golfTema.js'
@@ -44,7 +46,7 @@
   // ---------- panggung 3D ----------
   let stageEl = $state(), canvasEl = $state(), engine = null
   let siap3d = $state(false), galat = $state(false), petaSiap = $state(0)
-  let isFs = $state(false), pseudoFs = $state(false), full = $derived(isFs || pseudoFs)
+  let full = $derived(layar.penuh)
   let bidik = $state.raw(null), hud = $state.raw({ jauh: 0, tonton: null }), daftar = $state(false), lihat = $state(false), intro = $state(false), petunjuk = $state(true)
   const bunyi = { masuk: 'cup', air: 'plung' }
   const suara = (n, laju = 1, kuat = 1) => { if (n === 'pecah') gsfx('pecah', laju, kuat); else if (bunyi[n]) { if (kuat > 0.45) sfx(bunyi[n]) } else gsfx(n, laju, kuat) }
@@ -92,7 +94,7 @@
     })()
     return () => { gone = true; ro?.disconnect(); engine?.dispose(); engine = null; gulir(null) }
   })
-  onDestroy(() => { off(); clearTimeout(bannerT); clearTimeout(introT); if (stageEl && document.fullscreenElement === stageEl) document.exitFullscreen?.().catch(() => {}) })
+  onDestroy(() => { off(); clearTimeout(bannerT); clearTimeout(introT); if (layar.penuh) layarPenuh(false) })
   $effect(() => { if (siap3d) engine.set(v, me) })
   // peta diminta sekali tiap lubang; diulang kalau jawabannya tidak datang
   $effect(() => {
@@ -136,20 +138,7 @@
     if (n > tasLalu && v.phase === 'play') { const [nama, guna] = ITEM[tas[n - 1]]; sfx('coin'); say(`🎁 ${nama}: ${guna}`, 'bg-violet-600', 3600) }
     tasLalu = n
   })
-  async function toggleFs() {
-    if (full) {
-      pseudoFs = false
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {})
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.()
-      return
-    }
-    try {
-      if (stageEl.requestFullscreen) await stageEl.requestFullscreen()
-      else if (stageEl.webkitRequestFullscreen) stageEl.webkitRequestFullscreen()
-      else pseudoFs = true // iPhone: tidak ada API layar penuh untuk elemen
-    } catch { pseudoFs = true }
-  }
-  function onFsChange() { isFs = !!stageEl && (document.fullscreenElement === stageEl || document.webkitFullscreenElement === stageEl); if (!isFs) pseudoFs = false }
+  const toggleFs = () => layarPenuh()
   const PANAH = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space']
   function onKey(e, turun) {
     if (galat || !engine || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName) || document.querySelector('[role="dialog"]')) return
@@ -193,7 +182,6 @@
 </script>
 
 <svelte:window onkeydown={(e) => onKey(e, true)} onkeyup={(e) => onKey(e, false)} />
-<svelte:document onfullscreenchange={onFsChange} onwebkitfullscreenchange={onFsChange} />
 
 {#snippet bola(p)}<span class="size-3 shrink-0 rounded-full border border-ink" style="background:{col(p)}"></span>{/snippet}
 
@@ -221,7 +209,7 @@
   {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div bind:this={stageEl} data-theme="dark" tabindex="0" role="group" aria-label="Lapangan golf"
-      class="stage overflow-hidden text-white outline-none {full ? 'fixed inset-0 z-50 h-dvh w-screen' : 'relative aspect-[9/15] max-h-[calc(100dvh-1rem)] w-full rounded-[1.25rem] border-[1.5px] border-line sm:aspect-[16/10]'}">
+      class="stage jendela text-white outline-none {full ? 'penuh' : ''}">
       <canvas bind:this={canvasEl} class="block size-full touch-none {lihat ? 'cursor-move' : bidik ? 'cursor-grabbing' : 'cursor-grab'}" aria-hidden="true"></canvas>
       {#if !siap3d || petaSiap !== v.hole}
         <div class="absolute inset-0 grid place-items-center bg-[#12352a] p-6 text-center"><p class="text-lg font-bold">Menyiapkan lubang {v.hole}…</p></div>
@@ -238,11 +226,11 @@
         <div class="pointer-events-auto flex flex-1 justify-end gap-1 sm:gap-1.5">
           <button type="button" class="tool" onclick={togglePeta} aria-pressed={lihat} title="Lihat seluruh lubang (M)">{lihat ? 'Kembali' : 'Peta'}</button>
           <button type="button" class="tool" onclick={() => (daftar = !daftar)} aria-expanded={daftar}>Skor</button>
-          <button type="button" class="tool" onclick={toggleFs} title="Layar penuh (F)">{full ? 'Keluar' : 'Penuh'}</button>
+          <TombolLayar />
         </div>
       </div>
 
-      {#if banner}<div class="pop pointer-events-none absolute inset-x-0 top-24 mx-auto w-fit max-w-[90%] rounded-2xl border-2 border-ink {banner.warna} px-4 py-2 text-center text-sm font-bold shadow-xl short:top-14" role="status">{banner.text}</div>{/if}
+      {#if banner}<div class="pop pointer-events-none absolute inset-x-0 top-24 mx-auto w-fit max-w-[90%] rounded-2xl border-2 border-ink {banner.warna} px-4 py-2 text-center text-sm font-bold shadow-xl pendek:top-14" role="status">{banner.text}</div>{/if}
 
       <!-- bawah: tenaga, petunjuk, item -->
       {#if v.phase === 'play'}
@@ -278,7 +266,7 @@
       {#if v.phase !== 'play'}
         <div class="pop absolute left-1/2 top-1/2 max-h-[82%] w-[min(94%,30rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-4 border-ink bg-ink/90 p-4 shadow-2xl">
           {#if v.phase === 'over'}
-            <p class="text-center text-4xl short:hidden">🏆</p>
+            <p class="text-center text-4xl pendek:hidden">🏆</p>
             <p class="mb-3 text-center text-xl font-black">{v.teams ? `${teamName(winners[0]?.team)} menang!` : `${winners.map((p) => p.name).join(' & ')} menang!`}</p>
             {#each board as p, i (p.id)}
               <div class="flex items-center gap-2 py-0.5 text-sm"><span class="w-5 text-right text-muted">{i + 1}</span>{@render bola(p)}{#if v.teams}<TeamTag t={p.team} />{/if}<span class="flex-1 truncate">{avatarOf(p.id)} {p.name}</span><span class="text-xs text-muted">{beda(p)}</span><span class="w-8 text-right font-bold tabular-nums text-amber-300">{p.total}</span></div>

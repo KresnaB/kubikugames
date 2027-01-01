@@ -2,6 +2,7 @@
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import { net, act, nameOf, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   // sprite dari Neon (glob: aman walau file belum ada)
@@ -95,8 +96,8 @@
   </span>
 {/snippet}
 
-<div class="flex flex-col gap-3">
-  <div class="flex items-center gap-2">
+<div class="flex flex-col gap-3 luas:grid luas:grid-cols-[minmax(0,1fr)_270px] luas:items-center">
+  <div use:pindah={'kepala'} class="flex items-center gap-2">
     <span class="chip shrink-0">Ronde {v.round}</span>
     <div class="min-w-24 flex-1 {v.phase === 'pick' ? '' : 'invisible'}"><Timer left={v.left_ms} total={v.total_ms} /></div>
     <Rules title="Aturan" compact>
@@ -112,6 +113,7 @@
     </Rules>
   </div>
 
+  <div class="flex min-w-0 flex-col gap-3">
   <!-- arena kejar-kejaran -->
   <div class="relative aspect-[4/3] w-full select-none overflow-hidden rounded-3xl border-4 border-ink shadow-2xl shadow-indigo-950/50 sm:aspect-[16/7]"
     style="background:{ART.forest ? `url(${ART.forest}) center bottom/cover` : 'linear-gradient(#134e4a,#0f172a 70%,#3f3f46 70%)'}">
@@ -196,8 +198,11 @@
     </div>
   {/if}
 
+  </div>
+
+  <aside class="sisi flex flex-col gap-3">
   <!-- status pemain (urutan duduk tetap supaya tidak bergeser): posisi, HP, kartu tersedia -->
-  <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid gap-2 sm:grid-cols-2 luas:grid-cols-1">
     {#each v.players as p (p.id)}
       {@const id = p.id}
       <div class="card flex min-h-[4.6rem] items-center gap-2 !p-2.5 {p.alive ? '' : 'opacity-50'} {v.target === id && p.alive && v.phase !== 'pick' ? 'ring-2 ring-cyan-300' : ''}" style="border-color:{col(id)}66">
@@ -223,14 +228,13 @@
     {/each}
   </div>
 
-  <div>
-    <div class="card !p-3.5">
+    <div class="card riwayat !p-3.5">
       <h3 class="mb-1.5 font-bold">Riwayat</h3>
       <ul class="flex h-28 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.log.length - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}
       </ul>
     </div>
-  </div>
+  </aside>
 </div>
 
 <style>

@@ -123,7 +123,7 @@
     </div>
   </div>
 
-  <div class="grid gap-4 md:grid-cols-2">
+  <div class="grid gap-4 luas:grid-cols-2">
     {#if role}
       <button class="card flex cursor-pointer items-center gap-4 !p-4 text-left" onclick={() => (show = !show)} aria-label="Tampilkan atau sembunyikan peran">
         <img src={art(`role-${v.role}`)} alt="" class="size-24 shrink-0 transition {show ? '' : 'blur-lg'}" />

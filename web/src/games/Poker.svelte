@@ -25,6 +25,7 @@
   import Timer from '../lib/Timer.svelte'
   import PlayCard from '../lib/PlayCard.svelte'
   import { net, act, avatarOf } from '../lib/net.svelte.js'
+  import { pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
   let v = $derived(net.st.view)
@@ -168,9 +169,9 @@
   </div>
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       <span class="chip">Tangan #{v.hand}<span class="text-muted">/{v.hands}</span></span>
       <span class="chip gap-1.5">{@render chip('#f59e0b', 'size-4')}Blind {v.sb}/{v.bb}</span>
       {#if v.phase !== 'over' && v.blind_next <= v.hands}<span class="chip text-fg-2">Naik di #{v.blind_next}</span>{/if}
@@ -318,8 +319,8 @@
     {/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
-    <div class="card !p-4">
+  <aside class="sisi flex flex-col gap-3">
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-56 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

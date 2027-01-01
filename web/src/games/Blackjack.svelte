@@ -17,13 +17,15 @@
 </script>
 
 <script>
-  import { onMount, untrack } from 'svelte'
+  import { getContext, onMount, untrack } from 'svelte'
   import Rules from '../lib/Rules.svelte'
   import Timer from '../lib/Timer.svelte'
   import PlayCard from '../lib/PlayCard.svelte'
   import { net, act, avatarOf } from '../lib/net.svelte.js'
+  import { kotak, pindah } from '../lib/slot.js'
   import { sfx } from '../lib/sound.svelte.js'
 
+  const jendela = getContext('panggung')
   let v = $derived(net.st.view)
   let me = $derived(net.st.me)
   let meP = $derived(v.players.find((p) => p.id === me))
@@ -64,7 +66,7 @@
       node.animate([{ transform: 'perspective(400px) rotateY(90deg)' }, { transform: 'none' }], { duration: 380, delay, easing: 'ease-out', fill: 'backwards' })
       return
     }
-    const f = shoeEl?.getBoundingClientRect(), t = node.getBoundingClientRect()
+    const f = (shoeEl && kotak(shoeEl)), t = kotak(node)
     const from = f && !calm
       ? `translate(${f.left + f.width / 2 - (t.left + t.width / 2)}px,${f.top + f.height / 2 - (t.top + t.height / 2)}px) rotate(-25deg) scale(.7)`
       : 'translateY(-16px) scale(.85)'
@@ -179,9 +181,21 @@
   {#if b}<span class="pop absolute -right-1.5 -top-2.5 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-black shadow-lg {b.c}">{b.t}</span>{/if}
 {/snippet}
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
+<!-- pemain lain -->
+{#snippet lawan()}
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 luas:grid-cols-1">
+          {#each others as p (p.id)}
+            <div class="relative rounded-2xl border-2 p-2 transition
+              {v.phase === 'play' && p.active_hand != null ? 'border-amber-300/60 bg-amber-300/10' : 'border-tint/10 bg-tint/5'} {p.out ? 'opacity-50' : ''}">
+              {@render seat(p, false)}
+            </div>
+          {/each}
+        </div>
+{/snippet}
+
+<div class="grid gap-4 luas:grid-cols-[minmax(0,1fr)_280px]">
   <div class="flex min-w-0 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+    <div use:pindah={'kepala'} class="flex flex-wrap items-center gap-2">
       <span class="chip font-bold">Ronde {v.round}/{v.rounds}</span>
       <span class="chip">Min {v.min_bet}</span>
       <div class="min-w-32 flex-1">{#if timed}<Timer left={v.left_ms} total={v.total_ms} />{/if}</div>
@@ -294,21 +308,12 @@
         </div>
       {/if}
 
-      <!-- pemain lain -->
-      {#if others.length}
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {#each others as p (p.id)}
-            <div class="relative rounded-2xl border-2 p-2 transition
-              {v.phase === 'play' && p.active_hand != null ? 'border-amber-300/60 bg-amber-300/10' : 'border-tint/10 bg-tint/5'} {p.out ? 'opacity-50' : ''}">
-              {@render seat(p, false)}
-            </div>
-          {/each}
-        </div>
-      {/if}
+      {#if others.length && !jendela.luas}{@render lawan()}{/if}
     {/if}
   </div>
 
-  <aside class="flex flex-col gap-3">
+  <aside class="sisi flex flex-col gap-3">
+    {#if jendela.luas && v.phase !== 'over' && others.length}{@render lawan()}{:else}
     <div class="card !p-4">
       <h3 class="mb-2 font-bold">Chip</h3>
       {#each ranking as p (p.id)}
@@ -318,7 +323,8 @@
         </div>
       {/each}
     </div>
-    <div class="card !p-4">
+    {/if}
+    <div class="card riwayat !p-4">
       <h3 class="mb-2 font-bold">Riwayat</h3>
       <ul class="flex h-48 flex-col gap-1 overflow-y-auto text-sm">
         {#each v.log as l, i (v.seq - i)}<li class="rise {i ? 'text-muted' : ''}">{l}</li>{/each}

@@ -31,6 +31,7 @@
   import Gundu from './games/Gundu.svelte'
   import Mahyong from './games/Mahyong.svelte'
   import Biliar from './games/Biliar.svelte'
+  import Hoki from './games/Hoki.svelte'
   import { GAMES } from './lib/catalog.js'
   import { net, me, connect, disconnect, send, toast, copyText, pinOf, savePin } from './lib/net.svelte.js'
   import PartySetup from './lib/PartySetup.svelte'
@@ -39,15 +40,18 @@
   import { kartMusic } from './games/kartSound.js'
   import { TEMA } from './games/gunduTema.js'
   import { mahyongMusic } from './games/mahyongSound.js'
+  import { hokiMusic } from './games/hokiSound.js'
   import { biliarMusic } from './games/biliarSound.js'
   import SoundToggles from './lib/SoundToggles.svelte'
   import ThemeToggle from './lib/ThemeToggle.svelte'
   import Icon from './lib/Icon.svelte'
   import { modal } from './lib/modal.js'
   import { belumSiap } from './lib/Lagi.svelte'
+  import Panggung from './lib/Panggung.svelte'
+  import { layar } from './lib/layar.svelte.js'
 
   let { code, go, leave } = $props()
-  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar }
+  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar, hoki: Hoki }
 
   let stage = $state('check') // check | missing | name | pin | live
   let locked = false
@@ -87,7 +91,7 @@
   let View = $derived(st?.view ? VIEWS[st.game] : null)
   let over = $derived(st?.view?.phase === 'over')
   // musik khas game selama game berjalan, kembali ke musik lobby saat memilih game / selesai / keluar party
-  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : null) })
+  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : on && st.game === 'hoki' ? hokiMusic() : null) })
   onDestroy(() => setMusicTrack('lobby'))
   // main lagi setelah game selesai: semua pemain online selain host harus menekan Siap (sama seperti di lobby)
   let readySet = $derived(new Set(st?.ready ?? []))
@@ -146,12 +150,19 @@
   // HP: begitu giliranku tiba, kartu aksinya digulir sampai terlihat (layar pendek: tombolnya bisa jatuh di bawah layar)
   let turnKey = $derived(playing ? `${st.view.phase}:${st.view.cur}` : '')
   $effect(() => {
-    if (!turnKey || wide) return
+    if (!turnKey) return
     tick().then(() => {
       if (!document.querySelector('.my-turn')) return
       // game kartu: kartu aksi + kartu di tangan (my-turn-soft); kalau tidak muat dua-duanya, mulai dari kartu aksi
       const r = [...document.querySelectorAll('.my-turn, .my-turn-soft')].map((e) => e.getBoundingClientRect())
       const top = Math.min(...r.map((x) => x.top)) - 20, low = Math.max(...r.map((x) => x.bottom)) + 12 - innerHeight
+      // isi jendela game bisa digulir sendiri (layar HP)
+      const g = document.querySelector('[data-gulir]'), k = g?.getBoundingClientRect(), s = g ? k.height / g.clientHeight : 1
+      if (g) {
+        const a = Math.min(...r.map((x) => x.top)) - k.top - 18, b = Math.max(...r.map((x) => x.bottom)) - k.bottom + 8, d = b > 0 ? Math.min(b, a) : Math.min(0, a)
+        if (d) g.scrollBy({ top: d / s, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+        return
+      }
       const dy = low > 0 ? Math.min(low, top) : Math.min(0, top)
       if (dy) scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
     })
@@ -164,9 +175,9 @@
   let meReady = $derived(readySet.has(st?.me))
   // tombol Siap anggota: di bawah daftar pemain (desktop) / menempel di bawah layar (HP)
   let showReady = $derived(st && st.me !== st.host && (!st.view || over))
-  // skor akhir: tombol main lagi / siap juga ada di dalam panggung game ini; game lain memakai kartu di samping (desktop) atau di bawah layar (HP)
-  const PANGGUNG = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff']
-  let showBar = $derived(over ? !PANGGUNG.includes(st.game) : showReady)
+  // game 3D punya jendela sendiri; game lain dibungkus Panggung. Skor akhir: tombol main lagi / siap ada di dalam jendelanya
+  const SENDIRI = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff', 'hoki']
+  let showBar = $derived(!over && showReady)
 
   const copy = async () => (await copyText(link)) && toast('Link undangan disalin!')
   // baru bikin party dan masih sendirian -> langsung tawarkan undangan
@@ -198,8 +209,13 @@
   const onMq = () => { wide = mq.matches; if (wide) drawer = null }
   mq.addEventListener('change', onMq)
   onDestroy(() => mq.removeEventListener('change', onMq))
-  $effect(() => { if (wide || drawer === 'chat') seen = net.chat.length })
+  $effect(() => { if ((wide && !layar.penuh) || drawer === 'chat') seen = net.chat.length })
   let unread = $derived(Math.max(0, net.chat.filter((m, i) => i >= seen && m.by !== 0 && m.by !== st?.me).length))
+  // layar penuh: panel samping tertutup jendela game, jadi obrolan dibuka lewat laci
+  let laci = $derived(!wide || layar.penuh)
+  $effect(() => { layar.baru = unread })
+  $effect(() => { if (layar.obrolan) { layar.obrolan = false; drawer = 'chat' } })
+  $effect(() => { if (!laci) drawer = null })
   // game debat: di HP obrolan tersembunyi di laci, jadi beri jalan pintas + pesan terakhir selama fase diskusi
   let debate = $derived((st?.game === 'werewolf' && st.view?.phase === 'day') || (st?.game === 'impostor' && st.view?.phase === 'discuss'))
   let lastMsg = $derived(net.chat.findLast((m) => m.by !== 0 && m.text))
@@ -313,7 +329,7 @@
 {:else if !st}
   <p class="p-10 text-center text-muted">Menyambungkan…</p>
 {:else}
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-3 pb-4 pt-2 sm:gap-4 sm:px-4 sm:pt-3 {showBar ? 'max-lg:pb-32' : ''}">
+  <div class="mx-auto flex {View ? 'max-w-[max(72rem,min(110rem,calc((100dvh-8.5rem)*1.6+23rem)))]' : 'max-w-7xl'} flex-col gap-3 px-3 pb-4 pt-2 sm:gap-4 sm:px-4 sm:pt-3 {showBar ? 'max-lg:pb-32' : ''}">
     <header class="flex items-center gap-1.5 sm:gap-2">
       <button class="flex shrink-0 items-center gap-2 rounded-xl p-1 hover:bg-tint/10" onclick={leave} aria-label="Keluar ke beranda" title="Keluar ke beranda">
         <img src={logo} alt="" class="size-9" /><span class="hidden font-display text-lg font-bold md:inline">Kubiku Games</span>
@@ -355,7 +371,7 @@
             </button>
           {/if}
           <!-- area game: huruf membulat seperti papan permainan -->
-          <div class="font-display"><View /></div>
+          <div class="font-display">{#if SENDIRI.includes(st.game)}<View />{:else}{#key st.game}<Panggung warna={GAMES[st.game].color} {over}><View /></Panggung>{/key}{/if}</div>
           {#if over}
             <div class="card mt-4 flex flex-col items-center gap-3 !p-4 text-center">
               <h2 class="text-xl font-bold">Game selesai! Main lagi?</h2>
@@ -407,8 +423,8 @@
     <div class="fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-30 flex flex-col gap-1.5 rounded-[1.25rem] border-[1.5px] border-line bg-surface p-3 shadow-[0_3px_0_var(--lip),0_12px_30px_rgb(0_0_0/.2)]">{@render readyBar()}</div>
   {/if}
 
-  {#if drawer && !wide}
-    <div class="fixed inset-0 z-40 flex items-end justify-end bg-[rgb(15_11_30/.62)] md:items-stretch" role="presentation" onclick={(e) => e.target === e.currentTarget && (drawer = null)}>
+  {#if drawer && laci}
+    <div class="fixed inset-0 {layar.penuh ? 'z-[55]' : 'z-40'} flex items-end justify-end bg-[rgb(15_11_30/.62)] md:items-stretch" role="presentation" onclick={(e) => e.target === e.currentTarget && (drawer = null)}>
       <div class="sheet-up flex h-[80dvh] w-full flex-col gap-3 rounded-t-[1.25rem] border-[1.5px] border-line bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:h-auto md:w-[22rem] md:rounded-none md:border-y-0 md:border-r-0" use:modal={() => (drawer = null)} role="dialog" aria-modal="true" aria-label="Pemain dan obrolan">
         <div class="flex items-center gap-2">
           <div class="grid flex-1 grid-cols-2 gap-1 rounded-xl bg-well p-1" role="tablist">
