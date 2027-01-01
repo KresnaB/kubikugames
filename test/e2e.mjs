@@ -109,7 +109,8 @@ const victim = A.v().cur
 const dor = await A.ev('dor', (e) => e.target === victim, 8000)
 assert.equal(dor.lives, 1)
 ok('waktu habis -> DOR, nyawa berkurang 1')
-await A.until((c) => c.v().topic_no === 2, 'ganti topik setelah 1 gagal', 8000)
+// yang tertembak memilih topik berikutnya; kalau didiamkan server memilih sendiri setelah 9 detik
+await A.until((c) => c.v().topic_no === 2, 'ganti topik setelah 1 gagal')
 ok('topik berganti setelah gagal (fails=1)')
 
 // reconnect ke kursi yang sama
@@ -205,24 +206,36 @@ await A.until((c) => c.st.players.filter((p) => p.on).length === 4, '4 online')
 A.send({ t: 'pick', game: 'impostor' })
 await start(A)
 await Promise.all(P4.map((c) => c.until((c) => c.v()?.phase === 'clue', 'petunjuk')))
+// 4 pemain: 2 warga, 1 penyusup (kata beda), 1 Mr. White (tanpa kata)
 const words = P4.map((c) => c.v().word)
-const imp = P4.find((c) => words.filter((w) => w === c.v().word).length === 1)
-assert.ok(imp && new Set(words).size === 2, 'harus tepat 1 penyusup')
-assert.equal(A.v().imp, null)
-ok(`tepat satu pemain dapat kata berbeda (${imp.name})`)
-for (let i = 0; i < 4; i++) {
-  const c = byId(P4, A.v().cur)
-  c.act({ a: 'clue', text: `petunjuk-${c.name}` })
-  await A.until((x) => x.v().clues.length === i + 1, 'petunjuk masuk')
+const white = P4.find((c) => c.v().white)
+const imp = P4.find((c) => c !== white && words.filter((w) => w === c.v().word).length === 1)
+assert.ok(white && imp && white.v().word === null && new Set(words).size === 3, 'harus tepat 1 penyusup dan 1 Mr. White')
+assert.ok(P4.every((c) => c.v().roles === null && c.v().words === null), 'peran dan kata tidak boleh bocor')
+ok(`tepat satu pemain dapat kata berbeda (${imp.name}), Mr. White tanpa kata (${white.name})`)
+// satu ronde: semua yang hidup memberi petunjuk, siap, lalu mengeluarkan target
+const keluarkan = async (target, alive) => {
+  const n0 = A.v().clues.length
+  for (let i = 0; i < alive.length; i++) {
+    byId(P4, A.v().cur).act({ a: 'clue', text: 'zzyz' + 'abcd'[i] })
+    await A.until((c) => c.v().clues.length === n0 + i + 1, 'petunjuk masuk')
+  }
+  await A.until((c) => c.v().phase === 'discuss', 'diskusi')
+  alive.forEach((c) => c.act({ a: 'ready' }))
+  await A.until((c) => c.v().phase === 'vote', 'voting')
+  alive.forEach((c) => c.act({ a: 'vote', id: (c === target ? alive.find((x) => x !== target) : target).st.me }))
+  await A.until((c) => c.v().last_out === target.st.me, 'hasil vote')
 }
-await A.until((c) => c.v().phase === 'vote', 'voting')
-P4.forEach((c) => c.act({ a: 'vote', id: c === imp ? null : imp.st.me }))
-await A.until((c) => c.v().phase === 'result', 'hasil vote')
-assert.equal(A.v().last_out, imp.st.me)
-assert.equal(A.v().last_was_imp, true)
+await keluarkan(imp, P4)
+assert.equal(A.v().last_role, 'under')
+await A.until((c) => c.v().phase === 'clue' && c.v().round === 2, 'Mr. White masih hidup -> ronde 2', 10000)
+await keluarkan(white, P4.filter((c) => c !== imp))
+assert.equal(A.v().last_role, 'white')
+await white.until((c) => c.v().phase === 'guess', 'Mr. White menebak')
+white.act({ a: 'guess', text: 'zzzzzz' })
 await A.until((c) => c.v().phase === 'over', 'selesai', 10000)
-assert.equal(A.v().imp_won, false)
-ok('penyusup tertangkap, warga menang')
+assert.equal(A.v().win, 'civ')
+ok('penyusup dan Mr. White tertangkap, warga menang')
 A.send({ t: 'lobby' })
 await A.until((c) => c.st.view === null, 'lobby')
 
@@ -332,8 +345,12 @@ await A.until((c) => c.v().phase === 'punish' && c.v().last && !c.v().last.ok &&
 const hk = A.v().punish
 assert.ok(hk && !hk.includes('{pemain}') && seed.punishments.umum.some((x) => x.split('{')[0] === hk.slice(0, x.split('{')[0].length)), 'hukuman dari bank hukuman')
 cur4.act({ a: 'punished' })
-await A.until((c) => c.v().phase === 'spin' || c.v().phase === 'over', 'lanjut setelah hukuman')
+await A.until((c) => c.v().phase === 'group' && c.v().card, 'kartu bersama setelah 2 giliran')
 ok(`truth sah +1, dare tidak sah 0 lalu hukuman: "${hk}"`)
+P4.forEach((c) => c.act({ a: 'point', id: D.st.me }))
+await A.until((c) => c.v().phase === 'tally', 'hasil kartu bersama')
+assert.deepEqual(A.v().top, [D.st.me])
+ok('kartu bersama: semua menunjuk, yang terbanyak terpilih')
 A.send({ t: 'lobby' })
 await A.until((c) => c.st.view === null, 'lobby')
 
