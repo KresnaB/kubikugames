@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { ball, box, cone, torus } from './kartModels.js'
 import { fase } from './dapurAturan.js'
 import { ALAT, daun, geoBahan, grup, karung, pipa, putaran } from './dapurBahan.js'
-import { acakan, berbayang, buatRupa, cyl, gelapkanDapur, geoCair, kusut, panggang, rakit, rbox, sisiRata } from './dapurRupa.js'
+import { acakan, berbayang, buatRupa, cyl, gelapkanDapur, geoCair, keping, kusut, panggang, rakit, rbox, sisiRata } from './dapurRupa.js'
 
 const PI = Math.PI
 export const TINGGI = 0.7 // permukaan meja
@@ -106,14 +106,6 @@ const RUPA = {
 
 function tekstur(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
 const geser = (w, l, s = 0) => '#' + C.set(w).offsetHSL(0, s, l).getHexString(), C = new THREE.Color()
-/** keping lantai bersudut miring, permukaannya di y = 0: 8 verteks, 10 segitiga */
-function keping(w, d, b = 0.022, sudut = null) {
-  const a = sudut ?? [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]], n = a.length, cx = a.reduce((t, p) => t + p[0], 0) / n, cz = a.reduce((t, p) => t + p[1], 0) / n, p = [], m = [], ix = []
-  for (const [x, z] of a) { const l = Math.hypot(x - cx, z - cz), k = (l - b * 1.45) / l; p.push(cx + (x - cx) * k, 0, cz + (z - cz) * k); m.push(0, 1, 0) }
-  for (const [x, z] of a) { const l = Math.hypot(x - cx, z - cz); p.push(x, -b * 0.9, z); m.push(((x - cx) / l) * 0.75, 0.66, ((z - cz) / l) * 0.75) }
-  for (let i = 1; i < n - 1; i++) ix.push(0, i + 1, i); for (let i = 0; i < n; i++) { const j = (i + 1) % n; ix.push(i, j, j + n, i, j + n, i + n) }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(m, 3)); g.setIndex(ix); return g
-}
 const KEPING = new Map(), kp = (w, d, b) => { const k = w + '_' + d + '_' + b; if (!KEPING.has(k)) KEPING.set(k, keping(w, d, b)); return KEPING.get(k) }
 
 // ---------- isi halaman: kecil-kecil, banyak, dan sangat murah ----------

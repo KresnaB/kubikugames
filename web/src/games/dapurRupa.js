@@ -1,6 +1,6 @@
 // Rupa Dapur Ngebul: semua benda padat digambar satu bahan yang sama, jadi murah dan senada. Yang mahal (celah gelap, bayangan kontak,
 // cahaya lampu) dihitung sekali saat dapur dibuka lalu disimpan di verteks dan satu gambar kecil; tidak ada lapisan olah gambar sesudahnya.
-// Verteks: color = warna + terang celah (a), sifat = [kilap, goyang, nyala, -].
+// Verteks: color = warna + terang celah (a), sifat = [kilap, goyang, nyala, ikut warna instance]. Dipakai juga panggung Bual-bualan.
 import * as THREE from 'three'
 
 const PI = Math.PI, V = new THREE.Vector3(), N3 = new THREE.Matrix3(), C = new THREE.Color()
@@ -42,6 +42,14 @@ export function sisiRata(tris) {
   tris.forEach(([x, y, z, c], i) => { a.set(y[0] - x[0], y[1] - x[1], y[2] - x[2]); b.set(z[0] - x[0], z[1] - x[1], z[2] - x[2]); a.cross(b).normalize(); C.set(c); [x, y, z].forEach((q, j) => { p.set(q, i * 9 + j * 3); a.toArray(n, i * 9 + j * 3); C.toArray(w, i * 9 + j * 3) }) })
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); g.setAttribute('color', new THREE.BufferAttribute(w, 3)); return g
 }
+/** keping lantai bersudut miring, permukaannya di y = 0: 8 verteks, 10 segitiga */
+export function keping(w, d, b = 0.022, sudut = null) {
+  const a = sudut ?? [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]], n = a.length, cx = a.reduce((t, p) => t + p[0], 0) / n, cz = a.reduce((t, p) => t + p[1], 0) / n, p = [], m = [], ix = []
+  for (const [x, z] of a) { const l = Math.hypot(x - cx, z - cz), k = (l - b * 1.45) / l; p.push(cx + (x - cx) * k, 0, cz + (z - cz) * k); m.push(0, 1, 0) }
+  for (const [x, z] of a) { const l = Math.hypot(x - cx, z - cz); p.push(x, -b * 0.9, z); m.push(((x - cx) / l) * 0.75, 0.66, ((z - cz) / l) * 0.75) }
+  for (let i = 1; i < n - 1; i++) ix.push(0, i + 1, i); for (let i = 0; i < n; i++) { const j = (i + 1) % n; ix.push(i, j, j + n, i, j + n, i + n) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(m, 3)); g.setIndex(ix); return g
+}
 
 // ---------- merakit ----------
 /** menyatukan verteks kembar pada geometri tanpa indeks */
@@ -71,7 +79,7 @@ function jarang(geo, skala) {
 }
 const Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3()
 /**
- * Gabungkan bagian [geometri, warna, letak?, putaran?, skala?] menjadi satu geometri hemat. warna: '#rrggbb', {w, k: kilap, g: goyang, t: tinggi tempat goyangnya penuh, n: nyala},
+ * Gabungkan bagian [geometri, warna, letak?, putaran?, skala?] menjadi satu geometri hemat. warna: '#rrggbb', {w, k: kilap, g: goyang, t: tinggi tempat goyangnya penuh, n: nyala, c: 1 = ikut warna instance},
  * atau null bila geometrinya sudah berwarna. Bagian besar ditaruh di belakang: hanya itu yang digambar ke peta bayangan (userData.bayang).
  */
 export function rakit(parts, { celah = 1, besar = 0.2, sel = 0, skala = 1 } = {}) {
@@ -97,7 +105,7 @@ export function rakit(parts, { celah = 1, besar = 0.2, sel = 0, skala = 1 } = {}
       const j = asal ? asal[i] : i, x = P.getX(j), y = P.getY(j), z = P.getZ(j); pos[v * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; pos[v * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; pos[v * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]
       const a1 = B.getX(j), b1 = B.getY(j), c1 = B.getZ(j), nx = m[0] * a1 + m[3] * b1 + m[6] * c1, ny = m[1] * a1 + m[4] * b1 + m[7] * c1, nz = m[2] * a1 + m[5] * b1 + m[8] * c1, l = 127 / (Math.hypot(nx, ny, nz) || 1); nor[v * 4] = Math.round(nx * l); nor[v * 4 + 1] = Math.round(ny * l); nor[v * 4 + 2] = Math.round(nz * l)
       if (w) { col[v * 4] = C.r * 65535; col[v * 4 + 1] = C.g * 65535; col[v * 4 + 2] = C.b * 65535 } else { col[v * 4] = jepit(W.getX(j)) * 65535; col[v * 4 + 1] = jepit(W.getY(j)) * 65535; col[v * 4 + 2] = jepit(W.getZ(j)) * 65535 }
-      if (jadi) { col[v * 4 + 3] = a.color.array[j * 4 + 3]; for (let t = 0; t < 4; t++) sif[v * 4 + t] = a.sifat.array[j * 4 + t] } else { col[v * 4 + 3] = 65535; sif[v * 4] = kil; sif[v * 4 + 1] = o.t ? goy * jepit(y / o.t) : goy; sif[v * 4 + 2] = nya }
+      if (jadi) { col[v * 4 + 3] = a.color.array[j * 4 + 3]; for (let t = 0; t < 4; t++) sif[v * 4 + t] = a.sifat.array[j * 4 + t] } else { col[v * 4 + 3] = 65535; sif[v * 4] = kil; sif[v * 4 + 1] = o.t ? goy * jepit(y / o.t) : goy; sif[v * 4 + 2] = nya; sif[v * 4 + 3] = o.c ? 255 : 0 }
     }
     for (let i = 0; i < idx.length; i += 3) { ind[k++] = v0 + idx[i]; ind[k++] = v0 + idx[i + (balik ? 2 : 1)]; ind[k++] = v0 + idx[i + (balik ? 1 : 2)] }
   }
@@ -173,7 +181,7 @@ export function panggang(geos, D, lampu = []) {
 
 // ---------- bahan ----------
 // warna akhir: terang tidak memutih (rumus Khronos Neutral), sedikit lebih jenuh, tepi layar meredup, lalu kabut
-const AKHIR = `
+export const AKHIR = `
 uniform vec3 uKabut; uniform vec2 uJauh, uLayar;
 vec3 nada(vec3 c){ float l = dot(c, vec3(.2126,.7152,.0722)); c = max(vec3(0.), mix(vec3(l), c, .96)); float x = min(c.r, min(c.g, c.b)); float o = x < .08 ? x - 6.25*x*x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if (p < .76) return c; float d = .24; float q = 1. - d*d/(p + d - .76); c *= q/p; return mix(c, vec3(q), 1. - 1./(.15*(p - q) + 1.)); }
 vec3 akhir(vec3 c, float jauh){ c = nada(c); vec2 v = gl_FragCoord.xy*uLayar - .5; c *= 1. - dot(v, v)*.52; return mix(c, uKabut, smoothstep(uJauh.x, uJauh.y, jauh)); }`
@@ -182,14 +190,19 @@ const VERT = `
 #include <common>
 #include <shadowmap_pars_vertex>
 attribute vec4 sifat; uniform float uT, uAngin; varying vec3 vN, vW; varying vec4 vC; varying vec3 vS; varying float vJ;
+/*PARS*/
 void main(){
-  vec4 p = vec4(position, 1.); vec3 n = normal;
+  vec4 p = vec4(position, 1.); vec3 n = normal; vC = color;
+  #ifdef USE_INSTANCING_COLOR
+    vC.rgb *= mix(vec3(1.), instanceColor, sifat.w);
+  #endif
+  /*UBAH*/
   #ifdef USE_INSTANCING
     p = instanceMatrix*p; n = mat3(instanceMatrix)*n;
   #endif
   vec4 w = modelMatrix*p; n = normalize(mat3(modelMatrix)*n);
   if (sifat.y > 0.) { float a = sifat.y*uAngin; w.x += a*(sin(uT*1.5 + w.x*.6 + w.z*.4) + .4*sin(uT*3.7 + w.z*2.1))*.16; w.z += a*sin(uT*1.2 + w.x*.8)*.09; }
-  vN = n; vW = w.xyz; vC = color; vS = sifat.xyz; vec4 m = viewMatrix*w; vJ = -m.z; gl_Position = projectionMatrix*m;
+  vN = n; vW = w.xyz; vS = sifat.xyz; vec4 m = viewMatrix*w; vJ = -m.z; gl_Position = projectionMatrix*m;
   #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
     vDirectionalShadowCoord[0] = directionalShadowMatrix[0]*vec4(w.xyz + n*directionalLightShadows[0].shadowNormalBias, 1.);
   #endif
@@ -215,7 +228,12 @@ float bayang(){
   #endif
 }
 void main(){
-  vec3 N = normalize(vN), A = normalize(cameraPosition - vW), c = vC.rgb; float nl = dot(N, uArah), k = vS.x, sh = nl > -.15 ? bayang() : 0.;
+  #ifdef SEGI
+    vec3 N = normalize(cross(dFdx(vW), dFdy(vW)));
+  #else
+    vec3 N = normalize(vN);
+  #endif
+  vec3 A = normalize(cameraPosition - vW), c = vC.rgb; float nl = dot(N, uArah), k = vS.x, sh = nl > -.15 ? bayang() : 0.;
   vec4 p = texture2D(uPeta, (vW.xz - uKotak.xy)*uKotak.zw);
   float datar = smoothstep(.45, .85, N.y), ao = vC.a*(1. - datar*((1. - p.r)*smoothstep(.3, .04, vW.y)*.78 + (1. - p.g)*smoothstep(.1, .03, abs(vW.y - .7))*.6));
   if (uAwan > 0.) { float a = sin(vW.x*.33 + uT*.22 + sin(vW.z*.29 + uT*.05)*1.3)*sin(vW.z*.37 - uT*.13 + sin(vW.x*.21)); sh *= 1. - uAwan*smoothstep(.1, .55, a); }
@@ -267,10 +285,12 @@ void main(){ vec2 q = gl_PointCoord - .5; float a; if (vB.z > .5) { float s = si
 export function buatRupa(ringan = false) {
   const kosong = new THREE.DataTexture(new Uint8Array([255, 255, 0, 0]), 1, 1); kosong.needsUpdate = true
   const v = (value) => ({ value }), U = { uT: v(0), uAngin: v(1), uArah: v(new THREE.Vector3(-0.35, 0.85, 0.4).normalize()), uSinar: v(new THREE.Color(1, 1, 1)), uLangit: v(new THREE.Color(0.5, 0.5, 0.6)), uTanah: v(new THREE.Color(0.3, 0.3, 0.3)), uHangat: v(new THREE.Color(0, 0, 0)), uPeta: v(kosong), uKotak: v(new THREE.Vector4(0, 0, 1, 1)), uSenter: v(new THREE.Vector4()), uAwan: v(0), uKabut: v(new THREE.Color()), uJauh: v(new THREE.Vector2(900, 1000)), uLayar: v(new THREE.Vector2(0.001, 0.001)), uSkala: v(500) }
-  const utama = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, vertexColors: true, lights: true, toneMapped: false, defines: ringan ? { RINGAN: 1 } : {}, uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), ...U } })
-  const lain = []
+  const padat = (vertexShader, defines = {}, uniforms = {}) => new THREE.ShaderMaterial({ vertexShader, fragmentShader: FRAG, vertexColors: true, lights: true, toneMapped: false, defines: ringan ? { RINGAN: 1, ...defines } : defines, uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), ...U, ...uniforms } })
+  const utama = padat(VERT), lain = []
   return {
     U, utama, kosong,
+    /** bahan padat yang bentuknya digerakkan kartu grafis: `ubah` mengubah p (letak) dan vC (warna); sisinya rata dengan sendirinya */
+    segi(pars = '', ubah = '', uniforms = {}) { const m = padat(VERT.replace('/*PARS*/', pars).replace('/*UBAH*/', ubah), { SEGI: 1 }, uniforms); m.side = THREE.DoubleSide; lain.push(m); return m },
     cairan(dalam, dangkal, panas) { const m = new THREE.ShaderMaterial({ vertexShader: AIR_V, fragmentShader: AIR_F, toneMapped: false, uniforms: { ...U, uDalam: v(new THREE.Color(dalam)), uDangkal: v(new THREE.Color(dangkal)), uPanas: v(panas ? 1 : 0) } }); lain.push(m); return m },
     /** jenis: 0 = kunang-kunang/debu, 1 = daun jatuh, 2 = bara naik */
     udara(D, jenis, warna, n, pelan = 1) {
