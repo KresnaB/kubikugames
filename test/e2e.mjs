@@ -833,6 +833,66 @@ console.log('Air Hockey 3D')
   X.close(); Y2.close()
 }
 
+// ---------- Dapur ----------
+console.log('Dapur')
+{
+  const { Denah, langkah } = await import('../web/src/games/dapurAturan.js')
+  const { code: dc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(dc, 'Xena'), Y = client(dc, 'Yudi')
+  await X.connect(); await Y.connect()
+  await X.until((c) => c.st?.players.length === 2, '2 koki')
+  X.send({ t: 'pick', game: 'dapur' })
+  X.send({ t: 'settings', s: { dapur: 'tenda', ronde: '1', ramai: '0', waktu: 180 } })
+  await start(X)
+  const org = (c, d) => c.v().players.find((p) => p.id === d.st.me)
+  await X.until((c) => c.v()?.phase === 'siap', 'bersiap')
+  Y.act({ a: 'koki', k: 5 }); await X.until((c) => org(c, Y).koki === 5, 'koki pilihan terlihat teman')
+  await Promise.all([X, Y].map((c) => c.until((c) => c.v().phase === 'main' && c.v().pesanan.length, 'dapur buka', 20000)))
+  const D = new Denah(X.v().dapur), W = D.w, cari = (h) => D.c.findIndex((c, t) => c === h || D.buah[t] === h), petak = (c, t) => c.v().sel.find((p) => p.t === t)
+  for (const c of [X, Y]) c.di = D.di(org(c, c).x, org(c, c).z)
+  // berjalan petak demi petak ke sebelah petak tujuan, seperti browser
+  const ke = async (c, t) => {
+    const dari = new Map([[c.di, -1]]), q = [c.di]; let u
+    while ((u = q.shift()) !== undefined) { const [x, z] = D.pusat(u), [a, b] = D.pusat(t); if (Math.abs(a - x) + Math.abs(b - z) === 1) break; for (const v of [u - 1, u + 1, u - W, u + W]) if (D.lewat(v) && !dari.has(v)) { dari.set(v, u); q.push(v) } }
+    const jalur = []; for (; u !== c.di; u = dari.get(u)) jalur.unshift(u)
+    for (const v of jalur) { const [x, z] = D.pusat(v); c.act({ a: 'g', x, z, r: 0, l: 1 }); c.di = v; await sleep(60) }
+  }
+  const ambil = async (c, t, beres, apa) => { await ke(c, t); c.act({ a: 'ambil', p: t }); await c.until((c) => beres(org(c, c).bawa), apa) }
+  // X memasak pesanan pertama sampai tersaji, dengan langkah yang sama seperti yang ditulis di kartunya
+  const pes = X.v().pesanan[0], m = X.v().menu.find((m) => m.id === pes.m), meja = D.c.findIndex((c, t) => c === '-' && D.lewat(t + W)), P = cari('P')
+  for (const f of m.isi) {
+    const { mentah, t } = langkah(f)
+    await ambil(X, cari(mentah), (b) => b === mentah, `ambil ${mentah}`)
+    for (const [b, alat] of t) {
+      const u = cari(alat), h = alat === 'T' ? 'terpotong' : 'matang', n = X.evs.length
+      await ambil(X, u, (b) => b === null, `${b} ke ${alat}`)
+      if (alat === 'T') X.act({ a: 'kerja', p: u })
+      await X.until((c) => c.evs.slice(n).some((e) => e.k === h && e.u === u), `${b} ${h}`)
+      await ambil(X, u, (x) => typeof x === 'string' && x !== b, `hasil ${b}`)
+    }
+    // isian pertama dikumpulkan di piring di atas meja
+    if (f === m.isi[0]) { await ambil(X, meja, (b) => b === null, 'taruh isian'); await ambil(X, P, (b) => b?.p?.length === 0, 'ambil piring'); await ambil(X, meja, (b) => b?.p?.[0] === f, 'tata di piring'); await ambil(X, meja, (b) => b === null, 'taruh piring') }
+    else { await ke(X, meja); X.act({ a: 'ambil', p: meja }); await Y.until((c) => petak(c, meja)?.b?.p?.includes(f), `${f} di piring, terlihat teman`) }
+  }
+  await ambil(X, meja, (b) => b?.p?.length === m.isi.length, 'angkat piring lengkap')
+  await ambil(X, cari('S'), (b) => b === null, 'sajikan')
+  const s = await Y.ev('saji'); assert.deepEqual([s.id, s.m, s.uang], [X.st.me, m.id, m.harga])
+  await Y.until((c) => c.v().disaji === 1 && c.v().uang >= m.harga, 'uang bertambah'); assert.equal(org(Y, X).jasa.saji, 1)
+  // bahan dilempar: terlihat oleh teman, lalu mendarat
+  await ambil(Y, cari('telur'), (b) => b === 'telur', 'ambil telur'); Y.act({ a: 'lempar', r: Math.PI })
+  const l = await X.ev('lempar'); assert.deepEqual([l.id, l.b], [Y.st.me, 'telur']); assert.ok(l.ms > 0); await Y.until((c) => org(c, c).bawa === null, 'tangan kosong')
+  // letak yang tidak masuk akal ditolak; kiriman aneh tidak merusak apa pun
+  Y.act({ a: 'g', x: 11, z: 1 }); Y.act({ a: 'g', x: 1, z: 1 }); const k = await Y.ev('balik'); assert.ok(Number.isFinite(k.x) && Number.isFinite(k.z))
+  for (const a of [{ a: 'ambil', p: 1e9 }, { a: 'ambil', p: -1 }, { a: 'ambil', n: 99999 }, { a: 'kerja' }, { a: 'g', x: 'a', z: null }, { a: 'lempar', r: 'x' }, { a: 'koki', k: 999 }, { a: 'sapa', n: -4 }, { a: {} }, {}]) Y.act(a)
+  await X.ev('sapa', (e) => e.id === Y.st.me)
+  // putus lalu tersambung lagi di tengah memasak
+  Y.close(); await X.until((c) => org(c, Y).on === false, 'koki terputus')
+  const Y2 = client(dc, 'Yudi', Y.token); await Y2.connect(); await Y2.until((c) => c.v()?.phase === 'main' && org(c, c).on, 'kembali ke dapur')
+  const d = await Y2.ev('d'); assert.ok(d.j > 0)
+  ok(`${m.nama} dimasak langkah demi langkah dan tersaji (Rp${s.uang} rb), lempar, kiriman aneh, sambung ulang`)
+  X.close(); Y2.close()
+}
+
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
 // hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
 if (/127\.0\.0\.1|localhost/.test(BASE)) {

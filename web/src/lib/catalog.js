@@ -25,6 +25,7 @@ const kartIcon = Object.values(import.meta.glob('../assets/games/kart.svg', { ea
 const hokiIcon = Object.values(import.meta.glob('../assets/games/hoki.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const bowlingIcon = Object.values(import.meta.glob('../assets/games/bowling.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const dapurIcon = Object.values(import.meta.glob('../assets/games/dapur.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -405,6 +406,27 @@ export const GAMES = {
       { k: 'bantuan', label: 'Garis bantu', def: 'sedang', options: [['penuh', 'Sampai pin'], ['sedang', 'Setengah jalan'], ['mati', 'Mati']] },
       { k: 'pagar', label: 'Pagar selokan', def: '0', options: [['0', 'Tanpa pagar'], ['1', 'Ada, untuk pemula']] },
       { k: 'waktu', label: 'Waktu per lemparan', def: 30, min: 10, max: 90, unit: 'dtk' },
+    ],
+  },
+  dapur: {
+    name: 'Dapur Ngebul', icon: dapurIcon, min: 1, max: 6, color: 'from-amber-400 via-orange-500 to-red-600', bots: true,
+    cat: 'papan', tag: 'Masak bareng sebelum pembelinya kabur. Awas gosong!',
+    desc: 'Masak bareng di dapur 3D untuk 1 sampai 6 koki. Potong bahan, rebus, goreng, tata di piring, lalu sajikan sebelum pembelinya pergi. Ada 10 dapur dengan kejutannya sendiri, dari tenda kaki lima dan pasar terapung sampai stasiun yang dilewati kereta. Kurang orang? Isi dengan bot.',
+    how: [
+      'Semua pemain satu tim. Kumpulkan uang sebanyak mungkin sebelum waktunya habis, lalu dapatkan sampai 3 bintang di tiap dapur.',
+      'Pesanan ada di kartu atas: gambar piring jadi, bahan mentahnya, dan alat yang dipakai berurutan. Ambil bahan dari kotak, olah, tata semuanya di satu piring, lalu antar ke loket kuning.',
+      'Kendali: W A S D atau panah untuk jalan, Spasi untuk mengambil dan menaruh, E untuk memotong atau mencuci, Shift untuk melesat. Di HP, geser di layar untuk jalan dan pakai tombol di kanan bawah. Gamepad juga bisa.',
+      'Panci, wajan, dan bakaran bekerja sendiri. Tanda centang berarti matang: angkat dengan piring atau tangan kosong. Kalau dibiarkan, masakannya gosong lalu terbakar. Ambil alat pemadam, tahan E, dan arahkan ke apinya.',
+      'Bahan bisa dilempar: pegang bahannya, tahan E untuk membidik, lalu lepas. Lemparan bisa mendarat di meja, talenan, kompor, atau tangan teman yang kosong.',
+      'Piring bekas pembeli kembali dalam keadaan kotor. Bawa ke wastafel dan cuci, kalau tidak, piring bersihnya habis.',
+      'Menyajikan berurutan sesuai antrean memberi tip yang makin besar. Pesanan yang kedaluwarsa mengurangi uang dan memutus tipnya.',
+      'Tiap dapur punya gangguan: kucing pencuri, listrik padam, kereta lewat, ombak, jembatan putus, lantai licin, atau percikan lahar. Tombol 1 sampai 6 (atau Sapa di HP) memanggil teman.',
+    ],
+    settings: [
+      { k: 'dapur', label: 'Dapur pertama', def: 'acak', options: [['acak', 'Acak'], ['tenda', 'Warung Tenda'], ['angkringan', 'Angkringan Tugu'], ['kantin', 'Kantin Sekolah'], ['puncak', 'Kedai Puncak'], ['stasiun', 'Stasiun Lama'], ['kapal', 'Kapal Nelayan'], ['pabrik', 'Pabrik Kerupuk'], ['terapung', 'Pasar Terapung'], ['hajatan', 'Hajatan Kampung'], ['kawah', 'Dapur Kawah']] },
+      { k: 'ronde', label: 'Jumlah dapur', def: '3', options: [['1', '1 dapur'], ['2', '2 dapur'], ['3', '3 dapur'], ['5', '5 dapur'], ['10', 'Semua, 10 dapur']] },
+      { k: 'ramai', label: 'Pembeli', def: '1', options: [['0', 'Sabar'], ['1', 'Biasa'], ['2', 'Ramai dan tidak sabaran']] },
+      { k: 'waktu', label: 'Waktu tiap dapur', def: 180, min: 60, max: 420, unit: 'dtk' },
     ],
   },
   biliar: {
