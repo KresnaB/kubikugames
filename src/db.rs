@@ -64,6 +64,8 @@ impl Db {
              CREATE TABLE IF NOT EXISTS tod(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, topic TEXT NOT NULL, text TEXT NOT NULL);
              CREATE TABLE IF NOT EXISTS seen(who INTEGER NOT NULL, kind TEXT NOT NULL, item INTEGER NOT NULL, at INTEGER NOT NULL,
                  PRIMARY KEY(who, kind, item)) WITHOUT ROWID;
+             CREATE TABLE IF NOT EXISTS tabungan(who INTEGER NOT NULL, game TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL DEFAULT (unixepoch()),
+                 PRIMARY KEY(who, game)) WITHOUT ROWID;
              DELETE FROM seen WHERE at < unixepoch() - 15552000;",
         )
         .expect("gagal membuat tabel");
@@ -174,6 +176,17 @@ impl Db {
         let mut st = c.prepare(&format!("SELECT item, COUNT(*), MAX(at) FROM seen WHERE kind=? AND who IN ({list}) GROUP BY item")).unwrap();
         let r = st.query_map([kind], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?)))).unwrap().filter_map(Result::ok).collect();
         r
+    }
+
+    /// kemajuan pemain yang bertahan antarparty (uang, alat, buku ikan). `who` = hash token, lihat seen::who
+    pub fn tabungan(&self, who: i64, game: &str) -> Option<Value> {
+        let c = self.0.lock().unwrap();
+        let s: String = c.query_row("SELECT data FROM tabungan WHERE who=? AND game=?", params![who, game], |r| r.get(0)).optional().ok().flatten()?;
+        serde_json::from_str(&s).ok()
+    }
+    pub fn tabung(&self, who: i64, game: &str, data: &Value) {
+        let c = self.0.lock().unwrap();
+        let _ = c.execute("INSERT INTO tabungan(who, game, data) VALUES (?, ?, ?) ON CONFLICT(who, game) DO UPDATE SET data=excluded.data, at=unixepoch()", params![who, game, data.to_string()]);
     }
 
     pub fn topics(&self) -> Vec<Topic> {

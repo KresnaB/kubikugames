@@ -927,6 +927,44 @@ console.log('Seruduk!')
   X.close(); Y2.close()
 }
 
+// ---------- Mancing Mania ----------
+console.log('Mancing Mania')
+{
+  const { D, IKAN, harga, lama, keDarat, keDermaga } = await import('../web/src/games/mancingTarung.js')
+  const { code: pc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(pc, 'Xena'), Y = client(pc, 'Yudi')
+  await X.connect(); await Y.connect(); await X.until((c) => c.st?.players.length === 2, '2 pemain mancing')
+  X.send({ t: 'pick', game: 'mancing' }); X.send({ t: 'settings', s: { waktu: '5', cara: 'harga', modal: 'simpan' } })
+  await start(X); await Promise.all([X, Y].map((c) => c.until((c) => c.v()?.phase === 'main', 'mulai mancing')))
+  const l = D.lokasi[0], aku = (c, d = c) => d.v().players.find((p) => p.id === c.st.me)
+  const air = (c) => { const p = aku(c); for (let r = 4; r < 11; r += 0.5) for (let a = 0; a < 6.3; a += 0.1) { const x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (keDarat(l, x, z) > 1 && keDermaga(l, x, z) > 1) return { x, z } } assert.fail('tidak ada air di dekat tempat mulai') }
+  const lempar = async (c) => { c.evs.length = 0; c.act({ a: 'l', ...air(c) }); await c.ev('lempar', (e) => e.id === c.st.me) }
+  assert.deepEqual([X.v().saya.uang, X.v().saya.punya, Y.v().saya.uang], [0, [1, 1, 0, 1], 0])
+  // letak ngawur ditolak, yang wajar terlihat di layar lain
+  const p0 = aku(X); X.act({ a: 'g', x: 500, z: 500, r: 0, l: 0, o: X.v().saya.lompat }); X.act({ a: 'g', x: p0.x + 0.2, z: p0.z, r: 1, l: 1, o: X.v().saya.lompat })
+  const g = await Y.ev('p', (e) => e.a.some((q) => q[0] === X.st.me)); assert.ok(Math.abs(g.a.find((q) => q[0] === X.st.me)[1] - p0.x - 0.2) < 0.05, 'letak pemain lain')
+  // menarik sebelum digigit: ikannya kabur
+  await lempar(X); await Y.ev('lempar', (e) => e.id === X.st.me); X.act({ a: 't' }); assert.equal((await X.ev('usai')).h, 'kecepatan')
+  // mengaku dapat terlalu cepat ditolak, lalu menarik sungguhan sampai dapat
+  await lempar(X); let f = await X.ev('gigit', undefined, 25000); X.act({ a: 't' }); await X.ev('tarik'); X.act({ a: 's', ok: true }); assert.equal((await X.ev('usai')).h, 'lepas', 'dapat seketika ditolak')
+  await lempar(X); f = await X.ev('gigit', undefined, 25000); X.act({ a: 't' }); await Y.ev('tarik', (e) => e.id === X.st.me); await sleep(lama(IKAN[f.f].tier) * 700); Y.evs.length = 0; X.act({ a: 's', ok: true })
+  const d = await Y.ev('dapat'), ikan = IKAN[d.f]; assert.deepEqual([d.id, d.f, d.kg, d.h], [X.st.me, f.f, f.kg, harga(ikan.tier, f.kg)], 'harga server sama dengan rumus browser'); assert.ok(f.kg >= ikan.min && f.kg <= ikan.max)
+  await X.until((c) => c.v().saya.uang === d.h && c.v().saya.buku[d.f][0] === 1, 'uang dan buku ikan'); assert.equal(aku(X, Y).nilai, d.h)
+  ok(`lempar, gigitan, tarikan, dan tangkapan terlihat di kedua layar (${ikan.nama} ${d.kg} kg, Rp${d.h} rb)`)
+  // toko: yang terlalu mahal, belum dimiliki, atau tidak ada ditolak
+  for (const o of [{ a: 'beli', j: 0, i: 15 }, { a: 'beli', j: 9, i: 0 }, { a: 'pakai', j: 0, i: 15 }, { a: 'pergi', i: 7 }, { a: 'n' }, { a: 'beli', j: 1 }]) X.act(o)
+  X.act({ a: 'topi', i: 6 }); await Y.until(() => aku(X, Y).topi === 6, 'topi baru terlihat'); assert.deepEqual([X.v().saya.uang, X.v().saya.punya, aku(X).naik, aku(X).lok], [d.h, [1, 1, 0, 1], false, 0])
+  // tabungan: sambung ulang, lalu permainan baru dengan dan tanpa tabungan
+  X.close(); await Y.until(() => aku(X, Y).on === false, 'terputus'); const X2 = client(pc, 'Xena', X.token); await X2.connect(); await X2.until((c) => c.v()?.saya?.uang === d.h, 'uang setelah sambung ulang')
+  const tuan = [X2, Y].find((c) => c.st.me === c.st.host) ?? X2
+  const ulang = async (modal) => { tuan.send({ t: 'lobby' }); await X2.until((c) => c.st.view === null, 'lobi'); tuan.send({ t: 'settings', s: { modal } }); await start(tuan); await X2.until((c) => c.v()?.phase === 'main', 'main lagi') }
+  await ulang('nol'); assert.deepEqual([X2.v().saya.uang, aku(X2).topi === 6], [0, false]); await ulang('simpan'); assert.equal(X2.v().saya.uang, d.h, 'uang tersimpan antarpermainan'); assert.ok(X2.v().saya.buku[d.f]); assert.equal(aku(X2).nilai, 0)
+  ok('toko menolak yang tidak sah, sambung ulang, dan tabungan tetap ada di permainan berikutnya')
+  tuan.send({ t: 'lobby' }); await X2.until((c) => c.st.view === null, 'lobi'); tuan.send({ t: 'bots', on: true, total: 8, level: 3 }); await start(tuan); await X2.until((c) => c.v()?.players.length === 8, '8 pemain'); X2.evs.length = 0
+  const b = await X2.ev('dapat', undefined, 60000); assert.ok(aku({ st: { me: b.id } }, X2)); ok('bot ikut memancing')
+  X2.close(); Y.close()
+}
+
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
 // hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
 if (/127\.0\.0\.1|localhost/.test(BASE)) {

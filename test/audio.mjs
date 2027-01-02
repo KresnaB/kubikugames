@@ -23,8 +23,8 @@ function check(js, folder, ids, calls, extra = []) {
 }
 const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
 const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
-assert.equal(games.length, 30)
-check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling', 'dapur', 'seruduk'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+assert.equal(games.length, 31)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling', 'dapur', 'seruduk', 'mancing'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
 // tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
 const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
 const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
@@ -95,3 +95,13 @@ const sarena = [...readFileSync(new URL('../src/games/seruduk_fisika.rs', import
 assert.deepEqual([...read('lib/catalog.js').split('\n  seruduk: {')[1].split("{ k: 'arena'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(1).map((m) => m[1] + m[2]), sarena.map((a, i) => a + stema[i]))
 const slagu = [...ss.split('LAGU = [')[1].split(']')[0].matchAll(/'(\w+)'/g)].map((m) => m[1]); assert(slagu.length === sarena.length && slagu.every((l) => tracks.includes(l)))
 console.log('ok seruduk', snama.length, 'efek pinjaman,', sarena.length, 'arena')
+// Mancing Mania: suara pinjaman, dan jumlah lokasi yang sama di data, tampilan, lagu, warna peta, serta teks lobi
+const ms = read('games/mancingSound.js'), mfx = ms.split('const SFX = {')[1].split('\n}')[0], mnama = [...mfx.matchAll(/(\w+): \[/g)].map((m) => m[1]), mglob = ms.split('const url')[1].split('\n')[0], mpakai = new Set()
+for (const [, d, f] of mfx.matchAll(/'(\w+)\/(\w+)'/g)) { assert(existsSync(new URL(`assets/${d}/audio/${f}.mp3`, web)), `mancing ${d}/${f}`); assert(new RegExp(`${d}/audio/\\{[^}]*\\b${f}\\b`).test(mglob), `mancing ${f} tidak dimuat`) }
+for (const [src, re] of [[read('games/Mancing.svelte'), /msfx\((.*?)\)(?:,|;| |\n|$)/g], [read('games/mancingEngine.js'), /cb\.sfx\((.*?)\)(?:,|;| |\n|$)/g]]) for (const c of src.matchAll(re)) for (const m of c[1].matchAll(/(?:^|[?:] )'(\w+)'/g)) { assert(mnama.includes(m[1]), `efek mancing ${m[1]}`); mpakai.add(m[1]) }
+const md = JSON.parse(read('games/mancing.json')), mlagu = ms.split('LAGU = [')[1].split('] //')[0], mk = read('lib/catalog.js').split('\n  mancing: {')[1].split('\n  },')[0]
+assert.equal(read('games/mancingLokasi.js').split('export const TEMA = [')[1].split('\n]')[0].match(/^  \{ nama: /gm).length, md.lokasi.length); assert.equal(read('games/Mancing.svelte').split('LANGIT = [')[1].split(']]')[0].split('[').length - 1, md.lokasi.length)
+assert.equal(mlagu.split(', ').length, md.lokasi.length); for (const [, l] of mlagu.matchAll(/'(\w+)'/g)) assert(tracks.includes(l), `lagu mancing ${l}`)
+assert(mk.includes(`${md.lokasi.reduce((n, l) => n + l.ikan.length, 0)} jenis ikan dalam ${md.tier.length} tingkat`), 'jumlah ikan di teks lobi')
+for (const n of mnama) assert(mpakai.has(n) || read('games/mancingEngine.js').includes(`'${n}'`), `efek mancing ${n} tak terpakai`)
+console.log('ok mancing', mnama.length, 'efek pinjaman')

@@ -441,6 +441,8 @@ impl Room {
         s["bot_ids"] = json!(self.players.iter().filter(|p| p.bot).map(|p| p.id).collect::<Vec<_>>());
         s["bot_level"] = json!(self.bot_level);
         s["who"] = json!(self.players.iter().filter(|p| !p.bot && p.conn.is_some()).map(|p| crate::seen::who(&p.token)).collect::<Vec<_>>());
+        // pengenal tetap tiap pemain, untuk game yang menyimpan kemajuan
+        s["who_id"] = json!(self.players.iter().filter(|p| !p.bot).map(|p| (p.id.to_string(), json!(crate::seen::who(&p.token)))).collect::<serde_json::Map<_, _>>());
         match games::create(&self.game_id, ps, &s, &self.db) {
             Ok(g) => {
                 self.game = Some(g);

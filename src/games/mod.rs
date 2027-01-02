@@ -37,6 +37,7 @@ pub mod bowling;
 pub mod bowling_fisika;
 pub mod dapur;
 pub mod dapur_peta;
+pub mod mancing;
 pub mod seruduk;
 pub mod seruduk_fisika;
 
@@ -101,7 +102,7 @@ pub const CATALOG: &[(&str, usize, usize, bool)] = &[
     ("bohong", 3, 12, true), ("cangkul", 2, 7, true), ("poker", 2, 10, true), ("blackjack", 1, 12, true),
     ("sudoku", 1, 15, true), ("kart", 2, 8, true), ("gundu", 1, 8, false),
     ("mahyong", 4, 4, true), ("biliar", 2, 8, true), ("hoki", 2, 8, true), ("bowling", 1, 8, true),
-    ("dapur", 1, 6, true), ("seruduk", 2, 8, true),
+    ("dapur", 1, 6, true), ("seruduk", 2, 8, true), ("mancing", 1, 8, true),
 ];
 
 /// game yang punya mode tim (pengaturan "teams")
@@ -181,6 +182,7 @@ pub fn create(id: &str, mut ps: Vec<P>, s: &Value, db: &Db) -> Result<Box<dyn Ga
         "hoki" => Box::new(hoki::Hoki::new(ps, s)),
         "bowling" => Box::new(bowling::Bowling::new(ps, s)),
         "dapur" => Box::new(dapur::Dapur::new(ps, s)),
+        "mancing" => Box::new(mancing::Mancing::new(ps, s, db)),
         "seruduk" => Box::new(seruduk::Seruduk::new(ps, s)),
         _ => Box::new(tod::Tod::new(ps, s, db)?),
     })

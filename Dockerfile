@@ -13,6 +13,8 @@ COPY Cargo.toml Cargo.lock ./
 COPY src src
 COPY seed.json ./
 COPY --from=web /web/dist web/dist
+# data game yang dibaca server dan browser
+COPY --from=web /web/src/games/mancing.json web/src/games/mancing.json
 RUN cargo build --release
 
 # 3) runtime kecil

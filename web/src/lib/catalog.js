@@ -27,6 +27,7 @@ const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', 
 const bowlingIcon = Object.values(import.meta.glob('../assets/games/bowling.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const dapurIcon = Object.values(import.meta.glob('../assets/games/dapur.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const serudukIcon = Object.values(import.meta.glob('../assets/games/seruduk.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const mancingIcon = Object.values(import.meta.glob('../assets/games/mancing.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -428,6 +429,28 @@ export const GAMES = {
       { k: 'ronde', label: 'Jumlah dapur', def: '3', options: [['1', '1 dapur'], ['2', '2 dapur'], ['3', '3 dapur'], ['5', '5 dapur'], ['10', 'Semua, 10 dapur']] },
       { k: 'ramai', label: 'Pembeli', def: '1', options: [['0', 'Sabar'], ['1', 'Biasa'], ['2', 'Ramai dan tidak sabaran']] },
       { k: 'waktu', label: 'Waktu tiap dapur', def: 180, min: 60, max: 420, unit: 'dtk' },
+    ],
+  },
+  mancing: {
+    name: 'Mancing Mania', icon: mancingIcon, min: 1, max: 8, color: 'from-sky-500 via-cyan-400 to-emerald-400', bots: true,
+    cat: 'papan', tag: 'Dari wader sampai paus biru. Siapa dapat monster duluan?',
+    desc: 'Mancing 3D santai untuk 1 sampai 8 pemain. Ada 144 jenis ikan dalam 8 tingkat kelangkaan, dari wader di Danau Desa sampai Kraken di Palung Bintang. Jual tangkapanmu untuk membeli joran, bober, dan perahu, lalu buka lokasi baru. Uang, alat, dan buku ikanmu tersimpan, jadi besok tinggal lanjut.',
+    how: [
+      'Jalan dengan W A S D atau panah. Tahan klik atau Spasi untuk mengisi tenaga, lepas untuk melempar kail. Di HP, geser sisi kiri untuk jalan dan tahan tombol Lempar.',
+      'Tunggu pelampungnya tenggelam, lalu cepat tarik. Goyangan kecil itu baru icip-icip: menarik terlalu cepat membuat ikannya kabur. Tarikan yang sigap mengurangi tenaga ikan.',
+      'Saat adu tarik, tahan untuk menggulung dan lepas untuk mengendurkan. Gulungan paling cepat saat tegangannya hijau. Terlalu lama di merah, talinya putus; terlalu kendur, ikannya lepas.',
+      'Kalau ikannya lari ke samping, miringkan joran ke arah panah (A dan D, atau geser) supaya ia cepat lelah.',
+      'Tingkat ikan: Common, Uncommon, Rare, Epik, Legendary, Deluxe, Supreme, dan Monster. Makin langka makin kecil peluangnya dan makin kuat tarikannya.',
+      'Harga ditentukan tingkatnya dulu, baru beratnya. Ikan Rare yang paling ringan tetap lebih mahal daripada ikan Uncommon yang paling berat.',
+      'Joran, bober, perahu, dan lokasi yang bagus menaikkan keberuntungan. Peluang tiap tingkat terlihat saat kamu melempar.',
+      'Air makin ke tengah makin gelap dan makin beruntung. Monster hanya ada di air dalam, jadi siapkan lemparan jauh atau perahu. Naik dan turun perahu dengan E.',
+      'Lempar ke kawanan ikan (bayangan yang berputar) supaya cepat digigit. Kalau bayangan raksasa muncul, lempar ke dekatnya: peluang monsternya naik berkali lipat selama 50 detik.',
+      'Kalau bermain bersama, pemenangnya dihitung dari tangkapan di permainan itu saja, bukan dari tabungan. Pilih "Mulai dari nol" kalau ingin semua orang mulai dengan alat yang sama.',
+    ],
+    settings: [
+      { k: 'waktu', label: 'Waktu', def: '15', options: [['5', '5 menit'], ['10', '10 menit'], ['15', '15 menit'], ['30', '30 menit'], ['60', '1 jam']] },
+      { k: 'cara', label: 'Juaranya', def: 'harga', options: [['harga', 'Nilai tangkapan terbesar'], ['berat', 'Ikan terberat'], ['ragam', 'Jenis ikan terbanyak']] },
+      { k: 'modal', label: 'Uang dan alat', def: 'simpan', options: [['simpan', 'Lanjutkan tabunganku'], ['nol', 'Mulai dari nol, uang 4x lipat']] },
     ],
   },
   seruduk: {
