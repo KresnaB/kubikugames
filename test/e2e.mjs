@@ -949,7 +949,7 @@ console.log('Mancing Mania')
   await lempar(X); let f = await X.ev('gigit', undefined, 25000); X.act({ a: 't' }); await X.ev('tarik'); X.act({ a: 's', ok: true }); assert.equal((await X.ev('usai')).h, 'lepas', 'dapat seketika ditolak')
   await lempar(X); f = await X.ev('gigit', undefined, 25000); X.act({ a: 't' }); await Y.ev('tarik', (e) => e.id === X.st.me); await sleep(lama(IKAN[f.f].tier) * 700); Y.evs.length = 0; X.act({ a: 's', ok: true })
   const d = await Y.ev('dapat'), ikan = IKAN[d.f]; assert.deepEqual([d.id, d.f, d.kg, d.h], [X.st.me, f.f, f.kg, harga(ikan.tier, f.kg)], 'harga server sama dengan rumus browser'); assert.ok(f.kg >= ikan.min && f.kg <= ikan.max)
-  await X.until((c) => c.v().saya.uang === d.h && c.v().saya.buku[d.f][0] === 1, 'uang dan buku ikan'); assert.equal(aku(X, Y).nilai, d.h)
+  await X.until((c) => c.v().saya.uang === d.h && c.v().saya.buku[d.f][0] === 1, 'uang dan buku ikan'); await Y.until(() => aku(X, Y).nilai === d.h, 'nilai terlihat di layar lain')
   ok(`lempar, gigitan, tarikan, dan tangkapan terlihat di kedua layar (${ikan.nama} ${d.kg} kg, Rp${d.h} rb)`)
   // toko: yang terlalu mahal, belum dimiliki, atau tidak ada ditolak
   for (const o of [{ a: 'beli', j: 0, i: 15 }, { a: 'beli', j: 9, i: 0 }, { a: 'pakai', j: 0, i: 15 }, { a: 'pergi', i: 7 }, { a: 'n' }, { a: 'beli', j: 1 }]) X.act(o)
@@ -963,6 +963,36 @@ console.log('Mancing Mania')
   tuan.send({ t: 'lobby' }); await X2.until((c) => c.st.view === null, 'lobi'); tuan.send({ t: 'bots', on: true, total: 8, level: 3 }); await start(tuan); await X2.until((c) => c.v()?.players.length === 8, '8 pemain'); X2.evs.length = 0
   const b = await X2.ev('dapat', undefined, 60000); assert.ok(aku({ st: { me: b.id } }, X2)); ok('bot ikut memancing')
   X2.close(); Y.close()
+}
+
+// ---------- Tarkam ----------
+console.log('Tarkam')
+{
+  const { code: kc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(kc, 'Xena'), Y = client(kc, 'Yudi'); await X.connect(); await Y.connect(); await X.until((c) => c.st?.players.length === 2, '2 pemain tarkam')
+  X.send({ t: 'pick', game: 'tarkam' }); X.send({ t: 'settings', s: { lapangan: 'stadion', menit: '2', per: '5', teams: '0', format: 'gugur' } })
+  await start(X); await Promise.all([X, Y].map((c) => c.until((c) => c.v()?.phase === 'pilih', 'pilih klub')))
+  const pes = (c, o = c) => c.v().peserta.find((p) => p.orang.includes(o.st.me)); assert.deepEqual([X.v().mode, X.v().peserta.length], ['satu', 2])
+  // klub lawan tidak bisa diambil; klub kosong langsung terlihat di layar lain
+  const bebas = [0, 1, 2, 3].find((k) => X.v().peserta.every((p) => p.klub !== k)); X.act({ a: 'k', n: pes(X, Y).klub }); X.act({ a: 'k', n: 99 }); X.act({ a: 'k', n: bebas }); await Y.until((c) => pes(c, X).klub === bebas, 'klub terlihat di layar lain')
+  X.act({ a: 's' }); Y.act({ a: 's' }); await Promise.all([X, Y].map((c) => c.until((c) => c.v().phase === 'main', 'laga mulai', 4000)))
+  const slot = (c) => c.v().laga[0].orang.findIndex(([id]) => id === c.st.me), kabar = (c) => c.evs.findLast((e) => e.k === 's'), bola = (c) => { const s = kabar(c).s, k = s[34 + 10 * 14 + slot(c) * 8]; return { k, x: s[34 + k * 14], z: s[34 + k * 14 + 1] } }
+  await Promise.all([X.ev('s'), Y.ev('s')]); const nomor = new Map(), masuk = async (c, x, z, t, ms) => { for (const a = Date.now(); Date.now() - a < ms;) { const n = nomor.get(c) ?? 1; c.act({ a: 'g', n, p: [x, z, t, x, z, t] }); nomor.set(c, n + 2); await sleep(33) } }
+  for (const a = Date.now(); kabar(X).s[1] !== 1 && Date.now() - a < 8000;) await sleep(100) // peluit sepak mula
+  // yang mengambil sepak mula mengoper; sesudahnya bola berjalan di kedua layar, dan nomor masukan dikirim balik
+  await Promise.all([X, Y].map((c) => masuk(c, slot(c) ? 1 : -1, 0.3, 2, 300))); await Promise.all([X, Y].map((c) => masuk(c, 0, 0, 0, 500)))
+  for (const a = Date.now(); kabar(Y).s[1] !== 2 && Date.now() - a < 6000;) await sleep(100); assert.equal(kabar(Y).s[1], 2, 'bola bergulir'); assert.ok(kabar(X).a[slot(X)] > 8, 'nomor masukan dikirim balik')
+  const a = bola(X); await masuk(X, 0, a.z > 0 ? -99 : 99, 1, 700); const b = bola(X); if (a.k === b.k) assert.ok(Math.abs(b.z - a.z) > 60 && Math.hypot(b.x - a.x, b.z - a.z) < 800, `lari ${b.z - a.z} cm`)
+  const [s1, s2] = [kabar(X), kabar(Y)]; assert.equal(s1.s.length, 34 + 10 * 14 + 2 * 8); assert.deepEqual([s2.m, s2.r], [0, 0]); ok('pilih klub, siap, sepak mula, lari, dan keadaan laga sampai ke kedua layar')
+  // penonton dari luar mendapat gerakan laganya setelah mendaftar
+  const Z = client(kc, 'Zaki'); await Z.connect(); await Z.until((c) => c.v()?.phase === 'main', 'penonton melihat laga'); Z.act({ a: 't', n: 0 }); assert.equal((await Z.ev('s')).s.length, s1.s.length)
+  Y.close(); await X.until((c) => c.v().players.find((p) => p.id === Y.st.me).on === false, 'terputus'); const Y2 = client(kc, 'Yudi', Y.token); await Y2.connect(); await Y2.ev('s'); ok('penonton mendapat siaran, dan pemain yang terputus tersambung lagi di tengah laga')
+  // bertiga: turnamen empat klub dengan satu klub komputer; liga: tiap pekan satu laga dan satu yang menonton
+  X.send({ t: 'lobby' }); await X.until((c) => c.st.view === null, 'lobi'); await start(X); await X.until((c) => c.v()?.phase === 'pilih', 'turnamen'); assert.deepEqual([X.v().mode, X.v().peserta.length, X.v().total, X.v().depan.length, X.v().peserta.filter((p) => p.komputer).length], ['gugur', 4, 2, 2, 1])
+  for (const c of [X, Y2, Z]) c.act({ a: 's' }); await X.until((c) => c.v().phase === 'main' && c.v().laga.length === 2, 'dua laga berjalan bersama', 4000); await X.ev('s')
+  X.send({ t: 'lobby' }); await X.until((c) => c.st.view === null, 'lobi'); X.send({ t: 'settings', s: { teams: '2' } }); X.send({ t: 'bots', on: true, total: 8, level: 3 }); await start(X); await X.until((c) => c.v()?.mode === 'bareng', 'main bareng'); for (const c of [X, Y2, Z]) c.act({ a: 's' })
+  await X.until((c) => c.v().phase === 'main' && c.v().laga[0].orang.length === 3, 'satu laga berisi semua orang', 4000); assert.equal(new Set(X.v().laga[0].orang.map((o) => o[0])).size, 3); ok('bertiga menjadi turnamen empat klub, dan main bareng menaruh semua orang di satu laga')
+  for (const c of [X, Y2, Z]) c.close()
 }
 
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------

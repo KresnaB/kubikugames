@@ -40,6 +40,8 @@ pub mod dapur_peta;
 pub mod mancing;
 pub mod seruduk;
 pub mod seruduk_fisika;
+pub mod tarkam;
+pub mod tarkam_fisika;
 
 /// Event ke klien: `to` None = semua orang di room.
 pub struct Ev {
@@ -103,10 +105,11 @@ pub const CATALOG: &[(&str, usize, usize, bool)] = &[
     ("sudoku", 1, 15, true), ("kart", 2, 8, true), ("gundu", 1, 8, false),
     ("mahyong", 4, 4, true), ("biliar", 2, 8, true), ("hoki", 2, 8, true), ("bowling", 1, 8, true),
     ("dapur", 1, 6, true), ("seruduk", 2, 8, true), ("mancing", 1, 8, true),
+    ("tarkam", 1, 8, true),
 ];
 
 /// game yang punya mode tim (pengaturan "teams")
-pub const TEAM_GAMES: &[&str] = &["ludo", "habis", "dor", "ular", "guess", "golf", "seruduk"];
+pub const TEAM_GAMES: &[&str] = &["ludo", "habis", "dor", "ular", "guess", "golf", "seruduk", "tarkam"];
 
 /// jumlah tim yang diminta host (0 = sendiri-sendiri). Dropdown lobby mengirim string.
 fn team_setting(s: &Value) -> usize {
@@ -184,6 +187,7 @@ pub fn create(id: &str, mut ps: Vec<P>, s: &Value, db: &Db) -> Result<Box<dyn Ga
         "dapur" => Box::new(dapur::Dapur::new(ps, s)),
         "mancing" => Box::new(mancing::Mancing::new(ps, s, db)),
         "seruduk" => Box::new(seruduk::Seruduk::new(ps, s)),
+        "tarkam" => Box::new(tarkam::Tarkam::new(ps, s)),
         _ => Box::new(tod::Tod::new(ps, s, db)?),
     })
 }

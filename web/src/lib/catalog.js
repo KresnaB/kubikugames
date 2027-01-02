@@ -28,6 +28,7 @@ const bowlingIcon = Object.values(import.meta.glob('../assets/games/bowling.svg'
 const dapurIcon = Object.values(import.meta.glob('../assets/games/dapur.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const serudukIcon = Object.values(import.meta.glob('../assets/games/seruduk.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mancingIcon = Object.values(import.meta.glob('../assets/games/mancing.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const tarkamIcon = Object.values(import.meta.glob('../assets/games/tarkam.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -429,6 +430,30 @@ export const GAMES = {
       { k: 'ronde', label: 'Jumlah dapur', def: '3', options: [['1', '1 dapur'], ['2', '2 dapur'], ['3', '3 dapur'], ['5', '5 dapur'], ['10', 'Semua, 10 dapur']] },
       { k: 'ramai', label: 'Pembeli', def: '1', options: [['0', 'Sabar'], ['1', 'Biasa'], ['2', 'Ramai dan tidak sabaran']] },
       { k: 'waktu', label: 'Waktu tiap dapur', def: 180, min: 60, max: 420, unit: 'dtk' },
+    ],
+  },
+  tarkam: {
+    name: 'Tarkam', icon: tarkamIcon, min: 1, max: 8, color: 'from-green-600 via-lime-500 to-yellow-400', bots: true,
+    cat: 'papan', tag: 'Sepak bola antarkampung: duel, turnamen, atau main setim!',
+    desc: 'Sepak bola antarkampung 3D untuk 1 sampai 8 pemain. Berdua langsung duel, lebih dari dua otomatis jadi turnamen gugur atau liga, atau main setim 2 lawan 2 sampai 4 lawan 4. Ada 16 klub kampung dengan kelebihan masing-masing dan 8 lapangan, dari Sawah Kering sampai Stadion Kecamatan, lengkap dengan penonton, tayangan ulang gol, dan adu penalti.',
+    how: [
+      'Lari dengan W A S D atau panah, Shift untuk lari kencang. Di HP, sentuh sisi kiri lalu geser; geser lebih jauh untuk lari kencang. Lari kencang menghabiskan napas, dan bolanya lebih mudah direbut.',
+      'Menyerang: J oper ke kawan di arah larimu, K tembak, L umpan lambung, I terobosan ke ruang kosong di depan kawan. Tahan lalu lepas untuk mengatur tenaganya. Tembakan yang ditahan kepenuhan akan melambung.',
+      'Bertahan: J merebut bola, K seluncur, I memanggil kawan ikut menekan, Q atau L ganti pemain. Pemain bertanda segitiga kuning adalah yang kamu kendalikan, dan kendalinya pindah sendiri ke penerima operan.',
+      'Seluncur yang mengenai kaki lawan dihitung pelanggaran. Dua kartu kuning berarti keluar lapangan, dan pelanggaran di kotak penalti berbuah penalti.',
+      'Stik gim bisa dipakai: A oper, B umpan, X tembak, Y terobosan, RB lari, LB ganti pemain.',
+      'Tiap klub punya empat angka (laju, tendang, oper, tahan) yang jumlahnya sama. Pilih yang cocok dengan gaya mainmu.',
+      'Tiap lapangan berbeda: pasir menahan bola, lapangan becek licin dan punya genangan, angin Kebun Teh membelokkan bola tinggi, sedangkan di Kandang Futsal dan Atap Ruko bola memantul dari dinding.',
+      'Lebih dari dua pemain yang main sendiri-sendiri: turnamen gugur (bagan dipenuhi klub komputer) atau liga (semua bertemu sekali, menang 3 poin, seri 1). Laga berjalan bersamaan, dan yang sudah selesai bisa menonton laga lain.',
+      'Main bareng: tiap orang memegang pemain yang berbeda di tim yang sama. Kalau seri di laga gugur, lanjut ke adu penalti: tiga tendangan masing-masing, lalu satu-satu.',
+    ],
+    settings: [
+      { k: 'teams', label: 'Permainan', def: '0', options: [['0', 'Duel, atau turnamen kalau lebih dari 2'], ['2', 'Main bareng: 2 tim'], ['1', 'Main bareng: semua lawan komputer']] },
+      { k: 'format', label: 'Kalau turnamen', def: 'gugur', options: [['gugur', 'Sistem gugur'], ['liga', 'Liga, semua bertemu']] },
+      { k: 'per', label: 'Pemain di lapangan', def: '7', options: [['5', '5 lawan 5'], ['7', '7 lawan 7'], ['11', '11 lawan 11']] },
+      { k: 'menit', label: 'Lama laga', def: '4', options: [['2', '2 menit, cepat'], ['4', '4 menit'], ['6', '6 menit'], ['10', '10 menit']] },
+      { k: 'lapangan', label: 'Lapangan', def: 'acak', options: [['acak', 'Acak, berganti tiap babak'], ['kelurahan', 'Lapangan Kelurahan'], ['sawah', 'Sawah Kering'], ['pantai', 'Pantai Nelayan'], ['becek', 'Lapangan Becek'], ['futsal', 'Kandang Futsal'], ['stadion', 'Stadion Kecamatan'], ['atap', 'Atap Ruko'], ['kebun', 'Kebun Teh']] },
+      { k: 'wasit', label: 'Wasit', def: '1', options: [['1', 'Ada pelanggaran dan kartu'], ['0', 'Bebas, tanpa pelanggaran']] },
     ],
   },
   mancing: {

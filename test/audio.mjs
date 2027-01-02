@@ -23,8 +23,8 @@ function check(js, folder, ids, calls, extra = []) {
 }
 const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
 const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
-assert.equal(games.length, 31)
-check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling', 'dapur', 'seruduk', 'mancing'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+assert.equal(games.length, 32)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling', 'dapur', 'seruduk', 'mancing', 'tarkam'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
 // tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
 const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
 const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
@@ -105,3 +105,14 @@ assert.equal(mlagu.split(', ').length, md.lokasi.length); for (const [, l] of ml
 assert(mk.includes(`${md.lokasi.reduce((n, l) => n + l.ikan.length, 0)} jenis ikan dalam ${md.tier.length} tingkat`), 'jumlah ikan di teks lobi')
 for (const n of mnama) assert(mpakai.has(n) || read('games/mancingEngine.js').includes(`'${n}'`), `efek mancing ${n} tak terpakai`)
 console.log('ok mancing', mnama.length, 'efek pinjaman')
+// Tarkam: rekaman sendiri, wasm sebaru fisikanya, dan urutan klub serta lapangan yang sama di server, tampilan, dan lobi
+assert.equal(sidik('tarkam'), tersimpan('tarkam'), 'tarkam.wasm usang: jalankan node web/wasm/build.mjs tarkam')
+const te = read('games/tarkamEngine.js'), ts = read('games/tarkamSound.js'), tf = readFileSync(new URL('../src/games/tarkam_fisika.rs', import.meta.url), 'utf8'), tl = read('games/tarkamLapangan.js'), tk = read('lib/catalog.js').split('\n  tarkam: {')[1].split('\n  },')[0]
+check(ts, 'assets/tarkam/audio/', ['tema', 'laga1', 'laga2'], [[read('games/Tarkam.svelte'), /ksfxTarkam\((.*?)\)/g], [te, /(?:sfx\?\.|\bf)\((.*?)\)/g]], [['penonton', 18], ['drum', 8.7273]])
+const tkredit = read('assets/tarkam/audio/CREDITS.md'); for (const f of readdirSync(new URL('assets/tarkam/audio/', web))) if (f.endsWith('.mp3')) assert(tkredit.includes(f), `sumber ${f} belum dicatat`)
+for (const n of names(ts, 'SFX', /(\w+): \[/g).map((m) => m[1])) assert((te + read('games/Tarkam.svelte')).includes(`'${n}'`), `efek tarkam ${n} tak terpakai`)
+const tlap = [...tf.split('LAPANGAN: [Lap; 8]')[1].split('\n];')[0].matchAll(/id: "(\w+)"/g)].map((m) => m[1]), ttema = [...tl.split('TEMA = [')[1].split('\n]')[0].matchAll(/^  \{ nama: '([^']+)'/gm)].map((m) => m[1])
+assert.equal(tlap.length, 8); assert.deepEqual([...tk.split("{ k: 'lapangan'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(1).map((m) => m[1] + m[2]), tlap.map((a, i) => a + ttema[i]))
+const { KLUB: tklub } = await import('../web/src/games/tarkamKlub.js'), tangka = [...tf.split('KLUB: [')[1].split('];\n')[0].split('= [')[1].matchAll(/\[(\d+), (\d+), (\d+), (\d+)\]/g)].map((m) => m.slice(1).map(Number))
+assert.equal(tangka.length, tklub.length); for (const a of tangka) assert.equal(a.reduce((x, y) => x + y), 20, 'jumlah angka klub harus sama'); assert.equal(new Set(tklub.map((k) => k.kode)).size, tklub.length); assert(tk.includes(`${tklub.length} klub`) && tk.includes(`${tlap.length} lapangan`))
+console.log('ok tarkam', tklub.length, 'klub,', tlap.length, 'lapangan')

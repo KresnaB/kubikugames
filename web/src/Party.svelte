@@ -36,6 +36,7 @@
   import Dapur from './games/Dapur.svelte'
   import Seruduk from './games/Seruduk.svelte'
   import Mancing from './games/Mancing.svelte'
+  import Tarkam from './games/Tarkam.svelte'
   import { GAMES } from './lib/catalog.js'
   import { net, me, connect, disconnect, send, toast, copyText, pinOf, savePin } from './lib/net.svelte.js'
   import PartySetup from './lib/PartySetup.svelte'
@@ -50,6 +51,7 @@
   import { dapurMusic } from './games/dapurSound.js'
   import { serudukMusic } from './games/serudukSound.js'
   import { mancingMusic } from './games/mancingSound.js'
+  import { tarkamMusic } from './games/tarkamSound.js'
   import SoundToggles from './lib/SoundToggles.svelte'
   import ThemeToggle from './lib/ThemeToggle.svelte'
   import Icon from './lib/Icon.svelte'
@@ -59,7 +61,7 @@
   import { layar } from './lib/layar.svelte.js'
 
   let { code, go, leave } = $props()
-  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar, hoki: Hoki, bowling: Bowling, dapur: Dapur, seruduk: Seruduk, mancing: Mancing }
+  const VIEWS = { dor: Dor, guess: Guess, chain: Chain, story: Chain, impostor: Impostor, bluff: Bluff, werewolf: Werewolf, tod: Tod, pasar: Pasar, ludo: Ludo, habis: Habis, jarah: Jarah, tangga: Tangga, goat: Goat, monster: Monster, ular: Ular, golf: Golf, bohong: Bohong, cangkul: Cangkul, poker: Poker, blackjack: Blackjack, sudoku: Sudoku, kart: Kart, gundu: Gundu, mahyong: Mahyong, biliar: Biliar, hoki: Hoki, bowling: Bowling, dapur: Dapur, seruduk: Seruduk, mancing: Mancing, tarkam: Tarkam }
 
   let stage = $state('check') // check | missing | name | pin | live
   let locked = false
@@ -99,7 +101,7 @@
   let View = $derived(st?.view ? VIEWS[st.game] : null)
   let over = $derived(st?.view?.phase === 'over')
   // musik khas game selama game berjalan, kembali ke musik lobby saat memilih game / selesai / keluar party
-  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : on && st.game === 'hoki' ? hokiMusic() : on && st.game === 'bowling' ? bowlingMusic(st.view.babak) : on && st.game === 'dapur' ? dapurMusic(st.view.ronde) : on && st.game === 'seruduk' ? serudukMusic(st.view.no_arena) : on && st.game === 'mancing' ? mancingMusic(st.view.lok) : null) })
+  $effect(() => { const on = st?.view && !over; setMusicTrack(on ? st.game : 'lobby', on && st.game === 'kart' ? kartMusic(st.view.track.song) : on && st.game === 'gundu' ? kartMusic(TEMA[st.view.peta.theme].song) : on && st.game === 'mahyong' ? mahyongMusic(st.view.no) : on && st.game === 'biliar' ? biliarMusic(st.view.ronde) : on && st.game === 'hoki' ? hokiMusic() : on && st.game === 'bowling' ? bowlingMusic(st.view.babak) : on && st.game === 'dapur' ? dapurMusic(st.view.ronde) : on && st.game === 'seruduk' ? serudukMusic(st.view.no_arena) : on && st.game === 'mancing' ? mancingMusic(st.view.lok) : on && st.game === 'tarkam' ? tarkamMusic(st.view.phase, st.view.lap) : null) })
   onDestroy(() => setMusicTrack('lobby'))
   // main lagi setelah game selesai: semua pemain online selain host harus menekan Siap (sama seperti di lobby)
   let readySet = $derived(new Set(st?.ready ?? []))
@@ -184,7 +186,7 @@
   // tombol Siap anggota: di bawah daftar pemain (desktop) / menempel di bawah layar (HP)
   let showReady = $derived(st && st.me !== st.host && (!st.view || over))
   // game 3D punya jendela sendiri; game lain dibungkus Panggung. Skor akhir: tombol main lagi / siap ada di dalam jendelanya
-  const SENDIRI = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff', 'hoki', 'bowling', 'dapur', 'seruduk', 'mancing']
+  const SENDIRI = ['golf', 'kart', 'gundu', 'mahyong', 'biliar', 'bluff', 'hoki', 'bowling', 'dapur', 'seruduk', 'mancing', 'tarkam']
   let showBar = $derived(!over && showReady)
 
   const copy = async () => (await copyText(link)) && toast('Link undangan disalin!')
