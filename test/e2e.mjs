@@ -833,6 +833,41 @@ console.log('Air Hockey 3D')
   X.close(); Y2.close()
 }
 
+// ---------- Seruduk! ----------
+console.log('Seruduk!')
+{
+  const { code: sc } = await fetch(`${BASE}/api/party`, { method: 'POST' }).then((r) => r.json())
+  const X = client(sc, 'Xena'), Y = client(sc, 'Yudi')
+  await X.connect(); await Y.connect()
+  await X.until((c) => c.st?.players.length === 2, '2 pemain seruduk')
+  X.send({ t: 'pick', game: 'seruduk' })
+  X.send({ t: 'settings', s: { arena: 'tatami', ronde: '3', item: '0', bantal: '0' } })
+  await start(X); await X.until((c) => c.v()?.phase === 'hitung', 'hitungan'); const xena = (c) => c.v().players.find((p) => p.id === X.st.me)
+  X.act({ a: 'k', n: 99 }); X.act({ a: 'k', n: 6 }); await Y.until((c) => c.v() && xena(c).kar === 6, 'karakter terlihat di layar lain')
+  await Promise.all([X, Y].map((c) => c.until((c) => c.v()?.phase === 'main', 'ronde mulai', 8000)))
+  const ke = (c) => X.v().players.findIndex((p) => p.id === c.st.me), b = (c) => { const s = X.evs.findLast((e) => e.k === 's').s, o = 5 + ke(c) * 21; return { x: s[o], z: s[o + 2], mode: s[o + 8], isi: s[o + 10] } }
+  const nomor = new Map(), masuk = async (c, x, z, t, ms) => { for (const a = Date.now(); Date.now() - a < ms;) { const n = nomor.get(c) ?? 1; c.act({ a: 'g', n, p: [x, z, t, x, z, t] }); nomor.set(c, n + 2); await sleep(33) } }
+  X.act({ a: 'k', n: 7 }); await Y.until((c) => xena(c).mau === 7 && xena(c).kar === 6, 'ganti karakter di tengah ronde menunggu ronde berikutnya')
+  // arah dijepit: nilai ngawur tidak membuatnya lebih cepat dari jalan biasa
+  const a = b(X), s = a.x > 0 ? -1 : 1; await masuk(X, s * 99, 0, 0, 400); const d = Math.abs(b(X).x - a.x); assert.ok(d > 0.5 && d < 3.2, `jalan ${d}`)
+  const arah = (c, k) => { const q = b(c), r = Math.hypot(q.x, q.z) || 1; return [q.x / r * k, q.z / r * k] } // k -1: ke tengah, 1: ke tepi terdekat
+  await masuk(X, ...arah(X, -1), 1, 500); assert.ok(b(X).mode === 1 && b(X).isi > 0.2, 'mengisi tenaga'); await masuk(X, 0, 0, 0, 100)
+  const e = X.evs.findLast((e) => e.k === 's'); assert.ok(e.a[ke(X)] > 10, 'nomor masukan yang sudah dipakai dikirim balik')
+  // Yudi berjalan lurus keluar arena: Xena menang ronde, sama di kedua layar
+  await Promise.race([masuk(Y, ...arah(Y, 1), 0, 6000), Y.ev('ronde', undefined, 8000)])
+  const [r1, r2] = await Promise.all([X.ev('ronde'), Y.ev('ronde')])
+  assert.deepEqual([r1.juara, r2.juara], [[X.st.me], [X.st.me]]); await X.until((c) => c.v().players.find((p) => p.id === X.st.me).poin >= 3, 'poin bertahan')
+  ok('bergerak, mengisi tenaga, jatuh sendiri, dan poin ronde sama di kedua layar')
+  Y.close(); await X.until((c) => c.v().players.find((p) => p.id === Y.st.me).on === false, 'terputus')
+  const Y2 = client(sc, 'Yudi', Y.token); await Y2.connect(); await Y2.ev('s'); ok('sambung ulang di tengah permainan')
+  // bot menyelesaikan satu permainan penuh beregu
+  X.send({ t: 'lobby' }); await X.until((c) => c.st.view === null, 'lobi')
+  X.send({ t: 'bots', on: true, total: 8, level: 3 }); X.send({ t: 'settings', s: { arena: 'acak', teams: '2', item: '1', bantal: '1' } })
+  await start(X); await X.until((c) => c.v()?.phase === 'main', 'main beregu', 8000); assert.ok(X.v().teams && X.v().players.length === 8)
+  X.evs.length = 0; const h = await X.ev('ronde', undefined, 100000); assert.ok(h.juara.length); ok('8 pemain beregu dengan bot menyelesaikan satu ronde')
+  X.close(); Y2.close()
+}
+
 // ---------- tipe party, PIN, maks orang, daftar & main cepat ----------
 // hanya di server lokal: party publik uji tidak boleh muncul di daftar beranda server sungguhan
 if (/127\.0\.0\.1|localhost/.test(BASE)) {

@@ -23,8 +23,8 @@ function check(js, folder, ids, calls, extra = []) {
 }
 const pages = [...list('games/'), ...list('lib/'), 'Party.svelte', 'Home.svelte'].map(read)
 const games = [...read('Party.svelte').split('const VIEWS = {')[1].split('}')[0].matchAll(/(\w+):/g)].map((m) => m[1])
-assert.equal(games.length, 28)
-check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
+assert.equal(games.length, 29)
+check(read('lib/sound.svelte.js'), 'assets/audio/', ['lobby', ...games.filter((g) => !['kart', 'gundu', 'mahyong', 'biliar', 'hoki', 'bowling', 'seruduk'].includes(g))], [...pages.map((p) => [p, /(?<![k\w])sfx\((.*?)\)/g]), [read('games/bluffEngine.js'), /sfx\?\.\((.*?)\)/g]])
 // tiap lintasan meminjam salah satu lagu balapan, punya tema gambar, dan tercantum di pilihan lobi
 const tdir = new URL('../src/games/kart_tracks/', import.meta.url), specs = readdirSync(tdir).map((f) => JSON.parse(readFileSync(new URL(f, tdir), 'utf8')))
 const rs = readFileSync(new URL('../src/games/kart.rs', import.meta.url), 'utf8').split('lintasan!(')[1].split(')')[0].trim().split(/\s+/)
@@ -72,3 +72,12 @@ for (const [, d, f] of hfx.matchAll(/'(\w+)\/(\w+)'/g)) assert(existsSync(new UR
 for (const [src, re] of [[read('games/Hoki.svelte'), /hsfx\((.*?)\)/g], [read('games/hokiEngine.js'), /sfx\?\.\((.*?)\)/g]]) for (const c of src.matchAll(re)) for (const m of c[1].matchAll(/(?:^|[?:] )'(\w+)'/g)) assert(hnama.includes(m[1]), `efek hoki ${m[1]}`)
 assert(tracks.includes(hs.match(/kartMusic\('(\w+)'\)/)[1]))
 console.log('ok hoki', hnama.length, 'efek pinjaman')
+// Seruduk!: suara pinjaman, wasm sebaru fisikanya, dan urutan arena yang sama di server, tampilan, lagu, dan lobi
+assert.equal(sidik('seruduk'), tersimpan('seruduk'), 'seruduk.wasm usang: jalankan node web/wasm/build.mjs seruduk')
+const ss = read('games/serudukSound.js'), sfx2 = ss.split('const SFX = {')[1].split('\n}')[0], snama = [...sfx2.matchAll(/(\w+): \[/g)].map((m) => m[1]), sglob = ss.split('const url')[1].split('\n')[0]
+for (const [, d, f] of sfx2.matchAll(/'(\w+)\/(\w+)'/g)) { assert(existsSync(new URL(`assets/${d}/audio/${f}.mp3`, web)), `seruduk ${d}/${f}`); assert(new RegExp(`${d}/audio/\\{[^}]*\\b${f}\\b`).test(sglob), `seruduk ${f} tidak dimuat`) }
+for (const [src, re] of [[read('games/Seruduk.svelte'), /rsfx\((.*?)\)/g], [read('games/serudukEngine.js'), /sfx\?\.\((.*?)\)/g]]) for (const c of src.matchAll(re)) for (const m of c[1].matchAll(/(?:^|[?:] )'(\w+)'/g)) assert(snama.includes(m[1]), `efek seruduk ${m[1]}`)
+const sarena = [...readFileSync(new URL('../src/games/seruduk_fisika.rs', import.meta.url), 'utf8').split(/ARENA: \[&str; \d+\] = \[/)[1].split(']')[0].matchAll(/"(\w+)"/g)].map((m) => m[1]), stema = [...read('games/serudukArena.js').split('TEMA = [')[1].matchAll(/^  \{ nama: '([^']+)'/gm)].map((m) => m[1])
+assert.deepEqual([...read('lib/catalog.js').split('\n  seruduk: {')[1].split("{ k: 'arena'")[1].split('\n')[0].matchAll(/\['(\w+)', '([^']+)'\]/g)].slice(1).map((m) => m[1] + m[2]), sarena.map((a, i) => a + stema[i]))
+const slagu = [...ss.split('LAGU = [')[1].split(']')[0].matchAll(/'(\w+)'/g)].map((m) => m[1]); assert(slagu.length === sarena.length && slagu.every((l) => tracks.includes(l)))
+console.log('ok seruduk', snama.length, 'efek pinjaman,', sarena.length, 'arena')

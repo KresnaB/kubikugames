@@ -25,6 +25,7 @@ const kartIcon = Object.values(import.meta.glob('../assets/games/kart.svg', { ea
 const hokiIcon = Object.values(import.meta.glob('../assets/games/hoki.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const biliarIcon = Object.values(import.meta.glob('../assets/games/biliar.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const bowlingIcon = Object.values(import.meta.glob('../assets/games/bowling.svg', { eager: true, query: '?url', import: 'default' }))[0]
+const serudukIcon = Object.values(import.meta.glob('../assets/games/seruduk.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const gunduIcon = Object.values(import.meta.glob('../assets/games/gundu.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const mahyongIcon = Object.values(import.meta.glob('../assets/games/mahyong.svg', { eager: true, query: '?url', import: 'default' }))[0]
 const pasar = Object.values(import.meta.glob('../assets/games/pasar.svg', { eager: true, query: '?url', import: 'default' }))[0]
@@ -405,6 +406,32 @@ export const GAMES = {
       { k: 'bantuan', label: 'Garis bantu', def: 'sedang', options: [['penuh', 'Sampai pin'], ['sedang', 'Setengah jalan'], ['mati', 'Mati']] },
       { k: 'pagar', label: 'Pagar selokan', def: '0', options: [['0', 'Tanpa pagar'], ['1', 'Ada, untuk pemula']] },
       { k: 'waktu', label: 'Waktu per lemparan', def: 30, min: 10, max: 90, unit: 'dtk' },
+    ],
+  },
+  seruduk: {
+    name: 'Seruduk!', icon: serudukIcon, min: 2, max: 8, color: 'from-orange-500 via-amber-400 to-lime-400', bots: true,
+    cat: 'papan', tag: 'Hewan gempal saling seruduk. Yang terakhir bertahan menang!',
+    desc: 'Adu seruduk 3D untuk 2 sampai 8 pemain. Dorong lawanmu sampai jatuh dari arena yang lantainya runtuh sedikit demi sedikit. Ada 16 hewan gempal dengan kelebihan dan kekurangannya masing-masing, 12 arena dengan aturan sendiri, dan item usil. Main sendiri-sendiri, beregu, atau rebutan tengah, dan kursi kosong bisa diisi bot.',
+    how: [
+      'Bergerak dengan W A S D atau panah. Di HP, sentuh arena lalu geser. Berjalan menempel ke lawan sudah cukup untuk mendorongnya pelan-pelan.',
+      'Tiap hewan punya empat angka (laju, tenaga, tahan, lincah) dan satu keahlian khas. Tidak ada yang paling kuat: kelinci lincah tetapi ringan, gajah keras tetapi lambat. Tekan C atau tombol hewan untuk melihat dan menggantinya; di tengah ronde, gantinya berlaku mulai ronde berikutnya.',
+      'Seruduk: tahan Spasi (atau tombol merah) untuk mengisi tenaga, lalu lepas untuk melesat. Makin lama ditahan, makin jauh dan makin keras. Kalau meleset, kamu kelelahan sebentar.',
+      'Kuda-kuda: tahan Shift (atau tombol biru) untuk menangkis. Yang menyeruduk dari depan malah terpental. Lamanya paling lama 1 detik, jedanya 3 detik, dan samping serta belakangmu tetap terbuka.',
+      'Tiap kena seruduk, angka olengmu naik dan kamu makin mudah terpental. Di ronde baru angkanya kembali nol.',
+      'Lantai tepi mulai runtuh di detik 25. Ubin yang memerah akan jatuh 2 detik lagi.',
+      'Poin: yang terakhir bertahan 3, urutan kedua 1 (kalau bertiga atau lebih), dan 1 untuk tiap lawan yang kamu jatuhkan. Dua orang terakhir yang jatuh bersamaan mendapat 2 masing-masing. Kalau juaranya seri, ada ronde penentuan.',
+      'Sudah jatuh? Ketuk arena untuk melempar bantal ke yang masih bertahan, tiap 8 detik.',
+      'Rebut Tengah: diam di lingkaran tanpa lawan untuk mendapat 1 poin per detik selama 60 detik. Yang jatuh muncul lagi setelah 3 detik.',
+      'Item langsung aktif saat diambil: jamur (badan besar), sepatu lengket (sulit didorong), sarung tinju (satu serudukan super), pisang (jatuh di belakangmu), dan klakson (mendorong semua lawan di dekatmu).',
+      'Beregu: kawan setim hanya terdorong setengahnya, dan poin dijumlahkan per tim.',
+    ],
+    settings: [
+      { k: 'mode', label: 'Permainan', def: 'akhir', options: [['akhir', 'Terakhir bertahan'], ['tengah', 'Rebut Tengah']] },
+      teamsOpt(8),
+      { k: 'arena', label: 'Arena', def: 'acak', options: [['acak', 'Acak, berganti tiap ronde'], ['tatami', 'Ring Tatami'], ['es', 'Kolam Es'], ['atap', 'Atap Gedung'], ['piring', 'Piring Putar'], ['jembatan', 'Jembatan Kembar'], ['kawah', 'Kawah'], ['kapal', 'Geladak Kapal'], ['permen', 'Pabrik Permen'], ['gurun', 'Reruntuhan Gurun'], ['jamur', 'Kebun Jamur'], ['panggung', 'Panggung Dangdut'], ['antariksa', 'Stasiun Antariksa']] },
+      { k: 'ronde', label: 'Jumlah ronde', def: '5', options: [['3', '3 ronde, cepat'], ['5', '5 ronde'], ['7', '7 ronde']] },
+      { k: 'item', label: 'Item', def: '1', options: [['1', 'Ada'], ['0', 'Tanpa item']] },
+      { k: 'bantal', label: 'Yang jatuh melempar bantal', def: '1', options: [['1', 'Ya'], ['0', 'Tidak']] },
     ],
   },
   biliar: {
